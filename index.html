@@ -164,6 +164,21 @@
             color: var(--primary-light);
         }
 
+        /* Danger button */
+        .sidebar-nav .danger-link {
+            color: #fca5a5;
+        }
+        .sidebar-nav .danger-link i {
+            color: #f87171;
+        }
+        .sidebar-nav .danger-link:hover {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fecaca;
+        }
+        .sidebar-nav .danger-link:hover i {
+            color: #fca5a5;
+        }
+
         .sidebar-footer {
             margin-top: auto;
             padding-top: 20px;
@@ -690,6 +705,10 @@
             </a>
             <a onclick="openModal('addAssignmentModal')">
                 <i class="fas fa-plus-circle"></i> New Assignment
+            </a>
+            <!-- DANGER: Clear All Data -->
+            <a class="danger-link" onclick="clearAllData()">
+                <i class="fas fa-trash-alt"></i> Clear All Data
             </a>
         </nav>
         <div class="sidebar-footer">
@@ -1246,6 +1265,22 @@
         function logActivity(msg) {
             activityLog.unshift({ msg, date: new Date().toISOString() });
             if (activityLog.length > 50) activityLog.pop();
+        }
+
+        // ── Clear All Data ──
+        function clearAllData() {
+            if (confirm("⚠️ Are you sure you want to permanently delete ALL data?\n\nThis action cannot be undone!")) {
+                if (confirm("Final confirmation: Delete all classes, students, assignments, grades, and activity log?")) {
+                    classes = [];
+                    students = [];
+                    assignments = [];
+                    grades = [];
+                    activityLog = [];
+                    logActivity('All data cleared');
+                    renderAll();
+                    alert('All data has been cleared.');
+                }
+            }
         }
 
         // ── Render ──
