@@ -804,9 +804,9 @@
             <div class="card">
                 <div class="card-body">
                     <table>
-                        <thead><tr><th>Title</th><th>Class</th><th>Due Date</th><th>Status</th><th>Submissions</th></tr></thead>
+                        <thead><tr><th>Title</th><th>Class</th><th>Due Date</th><th>Status</th><th>Submissions</th><th>Actions</th></tr></thead>
                         <tbody id="assignmentTableBody">
-                            <tr><td colspan="5" class="text-center text-muted" style="padding:24px 0;">No assignments yet.</td></tr>
+                            <tr><td colspan="6" class="text-center text-muted" style="padding:24px 0;">No assignments yet.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -931,6 +931,35 @@
         </div>
     </div>
 
+    <!-- Edit Assignment -->
+    <div class="modal-overlay" id="editAssignmentModal">
+        <div class="modal">
+            <h3><i class="fas fa-edit" style="color:var(--primary);margin-right:8px;"></i> Edit Assignment</h3>
+            <p class="sub">Update assignment details.</p>
+            <input type="hidden" id="editAssignmentId" />
+            <div class="form-group">
+                <label>Title</label>
+                <input id="editAssignmentTitle" placeholder="Assignment title" />
+            </div>
+            <div class="form-group">
+                <label>Class</label>
+                <select id="editAssignmentClass"></select>
+            </div>
+            <div class="form-group">
+                <label>Due Date</label>
+                <input id="editAssignmentDue" type="date" />
+            </div>
+            <div class="form-group">
+                <label>Description (optional)</label>
+                <textarea id="editAssignmentDesc" placeholder="Topics covered, page numbers, etc."></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-outline" onclick="closeModal('editAssignmentModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="updateAssignment()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ─── JAVASCRIPT ─── -->
     <script>
         // ── Data Store ──
@@ -994,6 +1023,7 @@
             if (id === 'addStudentModal') populateClassSelect('newStudentClass');
             if (id === 'addAssignmentModal') populateClassSelect('newAssignmentClass');
             if (id === 'editStudentModal') populateClassSelect('editStudentClass');
+            if (id === 'editAssignmentModal') populateClassSelect('editAssignmentClass');
         }
 
         function closeModal(id) {
@@ -1068,14 +1098,12 @@
             renderAll();
         }
 
-        // Edit student: open modal with data
         function editStudent(id) {
             const student = students.find(s => s.id === id);
             if (!student) return;
             document.getElementById('editStudentId').value = id;
             document.getElementById('editStudentName').value = student.name;
             populateClassSelect('editStudentClass');
-            // set selected class
             const sel = document.getElementById('editStudentClass');
             for (let i = 0; i < sel.options.length; i++) {
                 if (sel.options[i].value === student.classId) {
@@ -1094,11 +1122,8 @@
             if (!classId) { alert('Select a class.'); return; }
             const student = students.find(s => s.id === id);
             if (!student) return;
-            // If class changed, update grades' classId?
-            const oldClass = student.classId;
             student.name = name;
             student.classId = classId;
-            // update grades that belong to this student to new class
             grades.forEach(g => {
                 if (g.studentId === id) {
                     g.classId = classId;
@@ -1136,12 +1161,56 @@
             renderAll();
         }
 
+        function editAssignment(id) {
+            const assignment = assignments.find(a => a.id === id);
+            if (!assignment) return;
+            document.getElementById('editAssignmentId').value = id;
+            document.getElementById('editAssignmentTitle').value = assignment.title;
+            document.getElementById('editAssignmentDue').value = assignment.due || '';
+            document.getElementById('editAssignmentDesc').value = assignment.desc || '';
+            populateClassSelect('editAssignmentClass');
+            const sel = document.getElementById('editAssignmentClass');
+            for (let i = 0; i < sel.options.length; i++) {
+                if (sel.options[i].value === assignment.classId) {
+                    sel.selectedIndex = i;
+                    break;
+                }
+            }
+            openModal('editAssignmentModal');
+        }
+
+        function updateAssignment() {
+            const id = document.getElementById('editAssignmentId').value;
+            const title = document.getElementById('editAssignmentTitle').value.trim();
+            const classId = document.getElementById('editAssignmentClass').value;
+            const due = document.getElementById('editAssignmentDue').value;
+            const desc = document.getElementById('editAssignmentDesc').value.trim();
+            if (!title) { alert('Enter a title.'); return; }
+            if (!classId) { alert('Select a class.'); return; }
+            if (!due) { alert('Pick a due date.'); return; }
+            const assignment = assignments.find(a => a.id === id);
+            if (!assignment) return;
+            const oldClass = assignment.classId;
+            assignment.title = title;
+            assignment.classId = classId;
+            assignment.due = due;
+            assignment.desc = desc;
+            // Update grades that belong to this assignment to new class
+            grades.forEach(g => {
+                if (g.assignmentId === id) {
+                    g.classId = classId;
+                }
+            });
+            logActivity('Updated assignment: ' + title);
+            closeModal('editAssignmentModal');
+            renderAll();
+        }
+
         // ── Grades ──
         function addGrade(studentId, assignmentId, score) {
             const student = students.find(s => s.id === studentId);
             const assignment = assignments.find(a => a.id === assignmentId);
             if (!student || !assignment) return;
-            // Remove existing grade for this student+assignment
             grades = grades.filter(g => !(g.studentId === studentId && g.assignmentId === assignmentId));
             grades.push({
                 id: uid(),
@@ -1150,7 +1219,6 @@
                 classId: assignment.classId,
                 score: Math.min(100, Math.max(0, score))
             });
-            // update submission count
             const uniqueSubmissions = new Set(grades.filter(g => g.assignmentId === assignmentId).map(g => g.studentId));
             assignment.submissions = uniqueSubmissions.size;
             renderAll();
@@ -1164,7 +1232,6 @@
             assignments.forEach(a => {
                 students.forEach(s => {
                     if (s.classId === a.classId) {
-                        // 70% chance of having a grade
                         if (Math.random() < 0.7) {
                             addGrade(s.id, a.id, randomScore());
                         }
@@ -1189,10 +1256,10 @@
             renderAssignments();
             renderGrades();
             renderActivity();
-            // update dropdowns
             populateClassSelect('newStudentClass');
             populateClassSelect('newAssignmentClass');
             populateClassSelect('editStudentClass');
+            populateClassSelect('editAssignmentClass');
         }
 
         function renderStats() {
@@ -1201,7 +1268,6 @@
             const allScores = grades.map(g => g.score);
             const avg = allScores.length ? (allScores.reduce((a, b) => a + b, 0) / allScores.length) : 0;
             document.getElementById('statAvgGrade').textContent = allScores.length ? avg.toFixed(1) + '%' : '—';
-            // pending: assignments with fewer submissions than students in that class
             let pending = 0;
             assignments.forEach(a => {
                 const cls = classes.find(c => c.id === a.classId);
@@ -1269,7 +1335,7 @@
             const tbody = document.getElementById('assignmentTableBody');
             if (assignments.length === 0) {
                 tbody.innerHTML =
-                    '<tr><td colspan="5" class="text-center text-muted" style="padding:24px 0;">No assignments yet.</td></tr>';
+                    '<tr><td colspan="6" class="text-center text-muted" style="padding:24px 0;">No assignments yet.</td></tr>';
                 return;
             }
             tbody.innerHTML = assignments.map(a => {
@@ -1285,6 +1351,10 @@
               <td>${formatDate(a.due)}</td>
               <td><span class="badge ${badgeCls}">${status}</span></td>
               <td>${submitted}/${enrolled}</td>
+              <td>
+                <button class="btn btn-primary btn-sm" onclick="editAssignment('${a.id}')" style="margin-right:4px;"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-danger btn-sm" onclick="deleteAssignment('${a.id}')"><i class="fas fa-trash"></i></button>
+              </td>
             </tr>`;
             }).join('');
         }
@@ -1296,7 +1366,6 @@
                     '<tr><td colspan="5" class="text-center text-muted" style="padding:24px 0;">No grades recorded.</td></tr>';
                 return;
             }
-            // Show latest first
             const sorted = [...grades].reverse();
             tbody.innerHTML = sorted.map(g => {
                 const student = students.find(s => s.id === g.studentId);
@@ -1329,15 +1398,13 @@
 
         // ── Seed with sample data ──
         function seedSampleData() {
-            if (classes.length > 0) return; // already seeded
+            if (classes.length > 0) return;
 
-            // Create classes with grade levels
             const c1 = { id: uid(), name: 'Grade 9 Mathematics', level: 'Grade 9', students: [], assignments: [] };
             const c2 = { id: uid(), name: 'Grade 10 Mathematics', level: 'Grade 10', students: [], assignments: [] };
             const c3 = { id: uid(), name: 'Cambridge IGCSE', level: 'Cambridge', students: [], assignments: [] };
             classes.push(c1, c2, c3);
 
-            // Students
             const s1 = { id: uid(), name: 'Mia Chen', classId: c1.id };
             const s2 = { id: uid(), name: 'Liam O\'Brien', classId: c1.id };
             const s3 = { id: uid(), name: 'Sophia Patel', classId: c2.id };
@@ -1346,7 +1413,6 @@
             const s6 = { id: uid(), name: 'Ethan Williams', classId: c3.id };
             students.push(s1, s2, s3, s4, s5, s6);
 
-            // Assignments
             const a1 = { id: uid(), title: 'Algebra Basics Quiz', classId: c1.id, due: '2026-09-10',
                 desc: 'Linear equations and inequalities.', submissions: 0 };
             const a2 = { id: uid(), title: 'Geometry Proofs', classId: c1.id, due: '2026-09-17',
@@ -1361,7 +1427,6 @@
                 desc: 'Definite and indefinite integrals.', submissions: 0 };
             assignments.push(a1, a2, a3, a4, a5, a6);
 
-            // Sample grades
             addGrade(s1.id, a1.id, 85);
             addGrade(s1.id, a2.id, 78);
             addGrade(s2.id, a1.id, 92);
@@ -1395,7 +1460,6 @@
         // ── Init ──
         seedSampleData();
 
-        // Close sidebar when clicking outside on mobile
         document.addEventListener('click', function(e) {
             const sidebar = document.getElementById('sidebar');
             const hamburger = document.getElementById('hamburger');
