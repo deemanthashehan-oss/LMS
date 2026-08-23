@@ -452,21 +452,79 @@
 
         .grade {
             font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 6px;
+            display: inline-block;
         }
         .grade.a {
-            color: var(--success);
+            color: #15803d;
+            background: #dcfce7;
         }
         .grade.b {
-            color: var(--primary);
+            color: #1e40af;
+            background: #dbeafe;
         }
         .grade.c {
-            color: var(--warning);
+            color: #b45309;
+            background: #fef3c7;
         }
         .grade.d {
-            color: var(--danger);
+            color: #b91c1c;
+            background: #fee2e2;
         }
         .grade.f {
-            color: var(--danger);
+            color: #991b1b;
+            background: #fecaca;
+        }
+
+        /* Grade preview in modal */
+        .grade-preview {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            background: var(--gray-50);
+            border-radius: 8px;
+            border: 1.5px solid var(--gray-200);
+            margin-top: 4px;
+        }
+        .grade-preview .label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-600);
+        }
+        .grade-preview .letter {
+            font-size: 1.6rem;
+            font-weight: 800;
+            min-width: 44px;
+            text-align: center;
+            padding: 2px 12px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .grade-preview .letter.a {
+            color: #15803d;
+            background: #dcfce7;
+        }
+        .grade-preview .letter.b {
+            color: #1e40af;
+            background: #dbeafe;
+        }
+        .grade-preview .letter.c {
+            color: #b45309;
+            background: #fef3c7;
+        }
+        .grade-preview .letter.d {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+        .grade-preview .letter.f {
+            color: #991b1b;
+            background: #fecaca;
+        }
+        .grade-preview .letter.empty {
+            color: var(--gray-400);
+            background: var(--gray-100);
         }
 
         /* ── Hidden sections (tabs) ── */
@@ -982,7 +1040,7 @@
     <div class="modal-overlay" id="addGradeModal">
         <div class="modal">
             <h3><i class="fas fa-plus-circle" style="color:var(--primary);margin-right:8px;"></i> Add Grade</h3>
-            <p class="sub">Manually enter a grade for a student on an assignment.</p>
+            <p class="sub">Enter a score and the grade will be calculated automatically.</p>
             <div class="form-group">
                 <label>Student</label>
                 <select id="gradeStudentSelect"></select>
@@ -993,7 +1051,14 @@
             </div>
             <div class="form-group">
                 <label>Score (0–100)</label>
-                <input id="gradeScoreInput" type="number" min="0" max="100" placeholder="e.g. 85" />
+                <input id="gradeScoreInput" type="number" min="0" max="100" placeholder="e.g. 85" oninput="updateGradePreview()" />
+            </div>
+            <div class="form-group">
+                <label>Letter Grade</label>
+                <div class="grade-preview" id="gradePreview">
+                    <span class="label">→</span>
+                    <span class="letter empty" id="gradePreviewLetter">—</span>
+                </div>
             </div>
             <div class="form-actions">
                 <button class="btn btn-outline" onclick="closeModal('addGradeModal')">Cancel</button>
@@ -1037,6 +1102,21 @@
             return Math.floor(Math.random() * 41) + 55; // 55–95
         }
 
+        // ── Grade preview in modal ──
+        function updateGradePreview() {
+            const input = document.getElementById('gradeScoreInput');
+            const preview = document.getElementById('gradePreviewLetter');
+            const score = parseInt(input.value);
+            if (isNaN(score) || score < 0 || score > 100) {
+                preview.textContent = '—';
+                preview.className = 'letter empty';
+                return;
+            }
+            const info = gradeLetter(score);
+            preview.textContent = info.letter;
+            preview.className = 'letter ' + info.cls;
+        }
+
         // ── Navigation ──
         function navigateTo(page) {
             document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
@@ -1064,7 +1144,14 @@
             if (id === 'addAssignmentModal') populateClassSelect('newAssignmentClass');
             if (id === 'editStudentModal') populateClassSelect('editStudentClass');
             if (id === 'editAssignmentModal') populateClassSelect('editAssignmentClass');
-            if (id === 'addGradeModal') populateGradeDropdowns();
+            if (id === 'addGradeModal') {
+                populateGradeDropdowns();
+                // Reset preview
+                const preview = document.getElementById('gradePreviewLetter');
+                preview.textContent = '—';
+                preview.className = 'letter empty';
+                document.getElementById('gradeScoreInput').value = '';
+            }
         }
 
         function closeModal(id) {
@@ -1306,8 +1393,9 @@
             addGrade(studentId, assignmentId, score);
             const student = students.find(s => s.id === studentId);
             const assignment = assignments.find(a => a.id === assignmentId);
+            const info = gradeLetter(score);
             logActivity('Added grade: ' + (student ? student.name : '') + ' → ' + (assignment ? assignment.title : '') +
-                ' = ' + score + '%');
+                ' = ' + score + '% (' + info.letter + ')');
             document.getElementById('gradeScoreInput').value = '';
             closeModal('addGradeModal');
             renderAll();
@@ -1442,7 +1530,7 @@
                 return `<tr>
               <td><span class="fw-600">${s.name}</span></td>
               <td>${cls ? cls.name : '—'}</td>
-              <td>${avgDisplay} ${gradeInfo ? `<span class="grade ${gradeInfo.cls}">(${gradeInfo.letter})</span>` : ''}</td>
+              <td>${avgDisplay} ${gradeInfo ? `<span class="grade ${gradeInfo.cls}">${gradeInfo.letter}</span>` : ''}</td>
               <td><span class="badge ${statusBadge}">${status}</span></td>
               <td>
                 <button class="btn btn-primary btn-sm" onclick="editStudent('${s.id}')" style="margin-right:4px;"><i class="fas fa-edit"></i></button>
@@ -1492,13 +1580,13 @@
                 const student = students.find(s => s.id === g.studentId);
                 const assignment = assignments.find(a => a.id === g.assignmentId);
                 const cls = classes.find(c => c.id === g.classId);
-                const letter = gradeLetter(g.score);
+                const info = gradeLetter(g.score);
                 return `<tr>
               <td>${student ? student.name : '—'}</td>
               <td>${cls ? cls.name : '—'}</td>
               <td>${assignment ? assignment.title : '—'}</td>
               <td><span class="fw-600">${g.score}%</span></td>
-              <td><span class="grade ${letter.cls} fw-600">${letter.letter}</span></td>
+              <td><span class="grade ${info.cls}">${info.letter}</span></td>
               <td>
                 <button class="btn btn-danger btn-sm" onclick="deleteGrade('${g.id}')"><i class="fas fa-trash"></i></button>
               </td>
