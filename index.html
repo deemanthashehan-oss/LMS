@@ -45,9 +45,7 @@
             --transition: 0.25s ease;
         }
 
-        html {
-            font-size: 15px;
-        }
+        html { font-size: 15px; }
 
         body {
             font-family: 'Inter', -apple-system, sans-serif;
@@ -57,21 +55,10 @@
             min-height: 100vh;
         }
 
-        /* ── Scrollbar ── */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--gray-100);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--gray-300);
-            border-radius: 8px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--gray-400);
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--gray-100); }
+        ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
 
         /* ── Sidebar ── */
         .sidebar {
@@ -102,10 +89,7 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             margin-bottom: 24px;
         }
-        .sidebar-brand i {
-            font-size: 1.8rem;
-            color: var(--primary-light);
-        }
+        .sidebar-brand i { font-size: 1.8rem; color: var(--primary-light); }
         .sidebar-brand span {
             background: linear-gradient(135deg, #a5b4fc, #818cf8);
             -webkit-background-clip: text;
@@ -147,36 +131,21 @@
             color: var(--gray-500);
             transition: color var(--transition);
         }
-        .sidebar-nav a:hover,
-        .sidebar-nav a.active {
+        .sidebar-nav a:hover, .sidebar-nav a.active {
             background: rgba(255, 255, 255, 0.07);
             color: white;
         }
-        .sidebar-nav a:hover i,
-        .sidebar-nav a.active i {
-            color: var(--primary-light);
-        }
-        .sidebar-nav a.active {
-            background: rgba(79, 70, 229, 0.20);
-            color: white;
-        }
-        .sidebar-nav a.active i {
-            color: var(--primary-light);
-        }
+        .sidebar-nav a:hover i, .sidebar-nav a.active i { color: var(--primary-light); }
+        .sidebar-nav a.active { background: rgba(79, 70, 229, 0.20); color: white; }
+        .sidebar-nav a.active i { color: var(--primary-light); }
 
-        .sidebar-nav .danger-link {
-            color: #fca5a5;
-        }
-        .sidebar-nav .danger-link i {
-            color: #f87171;
-        }
+        .sidebar-nav .danger-link { color: #fca5a5; }
+        .sidebar-nav .danger-link i { color: #f87171; }
         .sidebar-nav .danger-link:hover {
             background: rgba(239, 68, 68, 0.15);
             color: #fecaca;
         }
-        .sidebar-nav .danger-link:hover i {
-            color: #fca5a5;
-        }
+        .sidebar-nav .danger-link:hover i { color: #fca5a5; }
 
         .sidebar-footer {
             margin-top: auto;
@@ -188,9 +157,7 @@
             align-items: center;
             gap: 10px;
         }
-        .sidebar-footer i {
-            color: var(--gray-600);
-        }
+        .sidebar-footer i { color: var(--gray-600); }
 
         /* ── Main content ── */
         .main {
@@ -295,22 +262,11 @@
             justify-content: center;
             font-size: 1.3rem;
         }
-        .icon-wrap.blue {
-            background: var(--primary-bg);
-            color: var(--primary);
-        }
-        .icon-wrap.green {
-            background: #dcfce7;
-            color: var(--success);
-        }
-        .icon-wrap.yellow {
-            background: #fef3c7;
-            color: var(--warning);
-        }
-        .icon-wrap.red {
-            background: #fee2e2;
-            color: var(--danger);
-        }
+        .icon-wrap.blue { background: var(--primary-bg); color: var(--primary); }
+        .icon-wrap.green { background: #dcfce7; color: var(--success); }
+        .icon-wrap.yellow { background: #fef3c7; color: var(--warning); }
+        .icon-wrap.red { background: #fee2e2; color: var(--danger); }
+        .icon-wrap.purple { background: #ede9fe; color: #7c3aed; }
 
         /* ── Section / Cards ── */
         .section-header {
@@ -328,9 +284,7 @@
             align-items: center;
             gap: 8px;
         }
-        .section-header h2 i {
-            color: var(--primary);
-        }
+        .section-header h2 i { color: var(--primary); }
 
         .btn {
             display: inline-flex;
@@ -347,33 +301,17 @@
             background: var(--gray-200);
             color: var(--gray-700);
         }
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
+        .btn-primary { background: var(--primary); color: white; }
         .btn-primary:hover {
             background: var(--primary-dark);
             transform: translateY(-1px);
             box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
         }
-        .btn-sm {
-            padding: 4px 14px;
-            font-size: 0.75rem;
-        }
-        .btn-success {
-            background: var(--success);
-            color: white;
-        }
-        .btn-success:hover {
-            background: #16a34a;
-        }
-        .btn-danger {
-            background: var(--danger);
-            color: white;
-        }
-        .btn-danger:hover {
-            background: #dc2626;
-        }
+        .btn-sm { padding: 4px 14px; font-size: 0.75rem; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { background: #16a34a; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-danger:hover { background: #dc2626; }
         .btn-outline {
             background: transparent;
             border: 1.5px solid var(--gray-300);
@@ -384,6 +322,28 @@
             color: var(--primary);
             background: var(--primary-bg);
         }
+
+        /* Sub-tabs inside grade pages */
+        .sub-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--gray-200);
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .sub-tabs .btn {
+            border-radius: 30px;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            padding: 6px 18px;
+        }
+        .sub-tabs .btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        .sub-tab-content { display: none; animation: fadeUp 0.25s ease; }
+        .sub-tab-content.active { display: block; }
 
         /* ── Table card ── */
         .card {
@@ -418,9 +378,7 @@
             border-bottom: 1px solid var(--gray-100);
             vertical-align: middle;
         }
-        .card-body table tr:last-child td {
-            border-bottom: none;
-        }
+        .card-body table tr:last-child td { border-bottom: none; }
 
         .badge {
             display: inline-block;
@@ -429,26 +387,12 @@
             font-size: 0.75rem;
             font-weight: 600;
         }
-        .badge-green {
-            background: #dcfce7;
-            color: #15803d;
-        }
-        .badge-yellow {
-            background: #fef3c7;
-            color: #b45309;
-        }
-        .badge-red {
-            background: #fee2e2;
-            color: #b91c1c;
-        }
-        .badge-blue {
-            background: var(--primary-bg);
-            color: var(--primary);
-        }
-        .badge-gray {
-            background: var(--gray-200);
-            color: var(--gray-600);
-        }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .badge-yellow { background: #fef3c7; color: #b45309; }
+        .badge-red { background: #fee2e2; color: #b91c1c; }
+        .badge-blue { background: var(--primary-bg); color: var(--primary); }
+        .badge-gray { background: var(--gray-200); color: var(--gray-600); }
+        .badge-purple { background: #ede9fe; color: #7c3aed; }
 
         .grade {
             font-weight: 700;
@@ -456,95 +400,19 @@
             border-radius: 6px;
             display: inline-block;
         }
-        .grade.a {
-            color: #15803d;
-            background: #dcfce7;
-        }
-        .grade.b {
-            color: #1e40af;
-            background: #dbeafe;
-        }
-        .grade.c {
-            color: #b45309;
-            background: #fef3c7;
-        }
-        .grade.d {
-            color: #b91c1c;
-            background: #fee2e2;
-        }
-        .grade.f {
-            color: #991b1b;
-            background: #fecaca;
-        }
-
-        /* Grade preview in modal */
-        .grade-preview {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 14px;
-            background: var(--gray-50);
-            border-radius: 8px;
-            border: 1.5px solid var(--gray-200);
-            margin-top: 4px;
-        }
-        .grade-preview .label {
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--gray-600);
-        }
-        .grade-preview .letter {
-            font-size: 1.6rem;
-            font-weight: 800;
-            min-width: 44px;
-            text-align: center;
-            padding: 2px 12px;
-            border-radius: 8px;
-            transition: all 0.2s;
-        }
-        .grade-preview .letter.a {
-            color: #15803d;
-            background: #dcfce7;
-        }
-        .grade-preview .letter.b {
-            color: #1e40af;
-            background: #dbeafe;
-        }
-        .grade-preview .letter.c {
-            color: #b45309;
-            background: #fef3c7;
-        }
-        .grade-preview .letter.d {
-            color: #b91c1c;
-            background: #fee2e2;
-        }
-        .grade-preview .letter.f {
-            color: #991b1b;
-            background: #fecaca;
-        }
-        .grade-preview .letter.empty {
-            color: var(--gray-400);
-            background: var(--gray-100);
-        }
+        .grade.a { color: #15803d; background: #dcfce7; }
+        .grade.b { color: #1e40af; background: #dbeafe; }
+        .grade.c { color: #b45309; background: #fef3c7; }
+        .grade.d { color: #b91c1c; background: #fee2e2; }
+        .grade.f { color: #991b1b; background: #fecaca; }
 
         /* ── Hidden sections (tabs) ── */
-        .page-section {
-            display: none;
-            animation: fadeUp 0.3s ease;
-        }
-        .page-section.active {
-            display: block;
-        }
+        .page-section { display: none; animation: fadeUp 0.3s ease; }
+        .page-section.active { display: block; }
 
         @keyframes fadeUp {
-            0% {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
 
         /* ── Modal ── */
@@ -559,9 +427,7 @@
             justify-content: center;
             padding: 20px;
         }
-        .modal-overlay.open {
-            display: flex;
-        }
+        .modal-overlay.open { display: flex; }
         .modal {
             background: white;
             border-radius: var(--radius);
@@ -572,14 +438,8 @@
             animation: modalIn 0.25s ease;
         }
         @keyframes modalIn {
-            0% {
-                opacity: 0;
-                transform: scale(0.95) translateY(10px);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
         }
         .modal h3 {
             font-size: 1.2rem;
@@ -591,9 +451,7 @@
             font-size: 0.9rem;
             margin-bottom: 20px;
         }
-        .modal .form-group {
-            margin-bottom: 16px;
-        }
+        .modal .form-group { margin-bottom: 16px; }
         .modal .form-group label {
             display: block;
             font-weight: 600;
@@ -621,19 +479,14 @@
             background: white;
             box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.10);
         }
-        .modal .form-group textarea {
-            resize: vertical;
-            min-height: 70px;
-        }
+        .modal .form-group textarea { resize: vertical; min-height: 70px; }
         .modal .form-actions {
             display: flex;
             gap: 10px;
             justify-content: flex-end;
             margin-top: 24px;
         }
-        .modal .form-actions .btn {
-            padding: 10px 28px;
-        }
+        .modal .form-actions .btn { padding: 10px 28px; }
 
         /* ── Responsive ── */
         .hamburger {
@@ -651,84 +504,41 @@
                 transform: translateX(-100%);
                 width: 280px;
             }
-            .sidebar.open {
-                transform: translateX(0);
-            }
+            .sidebar.open { transform: translateX(0); }
             .main {
                 margin-left: 0;
                 padding: 20px 18px 30px;
             }
-            .hamburger {
-                display: block;
-            }
-            .topbar h1 {
-                font-size: 1.2rem;
-            }
+            .hamburger { display: block; }
+            .topbar h1 { font-size: 1.2rem; }
             .topbar h1 small {
                 display: block;
                 margin-left: 0;
                 font-size: 0.8rem;
             }
-            .stats-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .modal {
-                padding: 24px 20px;
-                margin: 10px;
-            }
-            .card-body {
-                padding: 14px 16px;
-            }
-            .card-body table {
-                font-size: 0.8rem;
-            }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .modal { padding: 24px 20px; margin: 10px; }
+            .card-body { padding: 14px 16px; }
+            .card-body table { font-size: 0.8rem; }
             .card-body table th,
-            .card-body table td {
-                padding: 8px 6px 8px 0;
-            }
+            .card-body table td { padding: 8px 6px 8px 0; }
         }
 
         @media (max-width: 480px) {
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-            .topbar-actions .date-badge {
-                display: none;
-            }
-            .section-header {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .section-header .btn {
-                justify-content: center;
-            }
+            .stats-grid { grid-template-columns: 1fr; }
+            .topbar-actions .date-badge { display: none; }
+            .section-header { flex-direction: column; align-items: stretch; }
+            .section-header .btn { justify-content: center; }
         }
 
-        /* ── Utility ── */
-        .text-center {
-            text-align: center;
-        }
-        .mt-8 {
-            margin-top: 8px;
-        }
-        .mb-8 {
-            margin-bottom: 8px;
-        }
-        .flex {
-            display: flex;
-        }
-        .gap-8 {
-            gap: 8px;
-        }
-        .items-center {
-            align-items: center;
-        }
-        .text-muted {
-            color: var(--gray-500);
-        }
-        .fw-600 {
-            font-weight: 600;
-        }
+        .text-center { text-align: center; }
+        .mt-8 { margin-top: 8px; }
+        .mb-8 { margin-bottom: 8px; }
+        .flex { display: flex; }
+        .gap-8 { gap: 8px; }
+        .items-center { align-items: center; }
+        .text-muted { color: var(--gray-500); }
+        .fw-600 { font-weight: 600; }
     </style>
 </head>
 <body>
@@ -750,18 +560,30 @@
             <a data-page="students" onclick="navigateTo('students')">
                 <i class="fas fa-user-graduate"></i> Students
             </a>
-            <a data-page="assignments" onclick="navigateTo('assignments')">
-                <i class="fas fa-pencil"></i> Assignments
-            </a>
-            <a data-page="grades" onclick="navigateTo('grades')">
+            <a data-page="gradebook" onclick="navigateTo('gradebook')">
                 <i class="fas fa-table"></i> Gradebook
             </a>
+
+            <div class="nav-label" style="margin-top:12px;">By Grade</div>
+            <a data-page="grade-9" onclick="navigateTo('grade-9')">
+                <i class="fas fa-layer-group"></i> Grade 9
+            </a>
+            <a data-page="grade-10" onclick="navigateTo('grade-10')">
+                <i class="fas fa-layer-group"></i> Grade 10
+            </a>
+            <a data-page="grade-11" onclick="navigateTo('grade-11')">
+                <i class="fas fa-layer-group"></i> Grade 11
+            </a>
+            <a data-page="grade-cambridge" onclick="navigateTo('grade-cambridge')">
+                <i class="fas fa-layer-group"></i> Cambridge
+            </a>
+
             <div class="nav-label" style="margin-top:12px;">Tools</div>
             <a onclick="openModal('addStudentModal')">
                 <i class="fas fa-user-plus"></i> Add Student
             </a>
-            <a onclick="openModal('addAssignmentModal')">
-                <i class="fas fa-plus-circle"></i> New Assignment
+            <a onclick="openModal('addClassModal')">
+                <i class="fas fa-plus-circle"></i> New Class
             </a>
             <a class="danger-link" onclick="clearAllData()">
                 <i class="fas fa-trash-alt"></i> Clear All Data
@@ -792,7 +614,7 @@
 
         <!-- ─── PAGE: DASHBOARD ─── -->
         <section id="page-dashboard" class="page-section active">
-            <div class="stats-grid" id="statsGrid">
+            <div class="stats-grid">
                 <div class="stat-card">
                     <div class="icon-wrap blue"><i class="fas fa-users"></i></div>
                     <div class="label">Total Students</div>
@@ -800,22 +622,22 @@
                     <div class="sub">across all classes</div>
                 </div>
                 <div class="stat-card">
+                    <div class="icon-wrap purple"><i class="fas fa-question-circle"></i></div>
+                    <div class="label">Quizzes</div>
+                    <div class="value" id="statQuizzes">0</div>
+                    <div class="sub">total</div>
+                </div>
+                <div class="stat-card">
                     <div class="icon-wrap green"><i class="fas fa-pencil-alt"></i></div>
-                    <div class="label">Assignments</div>
-                    <div class="value" id="statAssignments">0</div>
-                    <div class="sub">total posted</div>
+                    <div class="label">Unit Tests</div>
+                    <div class="value" id="statUnitTests">0</div>
+                    <div class="sub">total</div>
                 </div>
                 <div class="stat-card">
-                    <div class="icon-wrap yellow"><i class="fas fa-check-circle"></i></div>
-                    <div class="label">Avg. Grade</div>
-                    <div class="value" id="statAvgGrade">—</div>
-                    <div class="sub">class average</div>
-                </div>
-                <div class="stat-card">
-                    <div class="icon-wrap red"><i class="fas fa-clock"></i></div>
-                    <div class="label">Pending</div>
-                    <div class="value" id="statPending">0</div>
-                    <div class="sub">assignments to grade</div>
+                    <div class="icon-wrap red"><i class="fas fa-check-double"></i></div>
+                    <div class="label">Term Exams</div>
+                    <div class="value" id="statTermExams">0</div>
+                    <div class="sub">total</div>
                 </div>
             </div>
 
@@ -843,9 +665,9 @@
             <div class="card">
                 <div class="card-body">
                     <table>
-                        <thead><tr><th>Class Name</th><th>Level</th><th>Students</th><th>Assignments</th><th>Avg Grade</th></tr></thead>
+                        <thead><tr><th>Class Name</th><th>Level</th><th>Students</th><th>Quizzes</th><th>Unit Tests</th><th>Term Exams</th><th>Avg Grade</th></tr></thead>
                         <tbody id="classTableBody">
-                            <tr><td colspan="5" class="text-center text-muted" style="padding:24px 0;">No classes yet. Create one!</td></tr>
+                            <tr><td colspan="7" class="text-center text-muted" style="padding:24px 0;">No classes yet. Create one!</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -870,42 +692,203 @@
             </div>
         </section>
 
-        <!-- ─── PAGE: ASSIGNMENTS ─── -->
-        <section id="page-assignments" class="page-section">
+        <!-- ─── PAGE: GRADES (Gradebook) ─── -->
+        <section id="page-gradebook" class="page-section">
             <div class="section-header">
-                <h2><i class="fas fa-pencil"></i> Assignments</h2>
-                <button class="btn btn-primary" onclick="openModal('addAssignmentModal')"><i class="fas fa-plus"></i> New Assignment</button>
+                <h2><i class="fas fa-table"></i> Gradebook</h2>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:0.85rem;font-weight:500;">
+                        <i class="fas fa-filter"></i> Class:
+                        <select id="gradeFilterClass" onchange="renderGradebook()">
+                            <option value="all">All Classes</option>
+                        </select>
+                    </label>
+                    <button class="btn btn-outline btn-sm" onclick="generateSampleData()"><i class="fas fa-rotate"></i> Sample Data</button>
+                </div>
             </div>
             <div class="card">
                 <div class="card-body">
                     <table>
-                        <thead><tr><th>Title</th><th>Class</th><th>Due Date</th><th>Status</th><th>Submissions</th><th>Actions</th></tr></thead>
-                        <tbody id="assignmentTableBody">
-                            <tr><td colspan="6" class="text-center text-muted" style="padding:24px 0;">No assignments yet.</td></tr>
+                        <thead><tr><th>Student</th><th>Class</th><th>Assessment</th><th>Type</th><th>Score</th><th>Grade</th><th>Actions</th></tr></thead>
+                        <tbody id="gradebookTableBody">
+                            <tr><td colspan="7" class="text-center text-muted" style="padding:24px 0;">No grades recorded.</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- ─── PAGE: GRADES ─── -->
-        <section id="page-grades" class="page-section">
+        <!-- ════════════════════════════════════════════════════ -->
+        <!-- PAGE: GRADE 9                                         -->
+        <!-- ════════════════════════════════════════════════════════ -->
+        <section id="page-grade-9" class="page-section">
             <div class="section-header">
-                <h2><i class="fas fa-table"></i> Gradebook</h2>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button class="btn btn-primary" onclick="openModal('addGradeModal')"><i class="fas fa-plus"></i> Add Grade</button>
-                    <button class="btn btn-outline btn-sm" onclick="generateSampleGrades()"><i class="fas fa-rotate"></i> Sample Data</button>
+                <h2><i class="fas fa-layer-group"></i> Grade 9</h2>
+                <span id="grade9-classes-badge" class="badge badge-blue">0 classes</span>
+            </div>
+            <div class="sub-tabs">
+                <button class="btn active" onclick="showGradeSubTab('grade-9', 'quizzes')"><i class="fas fa-question-circle"></i> Quizzes</button>
+                <button class="btn" onclick="showGradeSubTab('grade-9', 'unit-tests')"><i class="fas fa-pencil-alt"></i> Unit Tests</button>
+                <button class="btn" onclick="showGradeSubTab('grade-9', 'exams')"><i class="fas fa-check-double"></i> Term Exams</button>
+            </div>
+
+            <!-- Grade 9 Quizzes -->
+            <div id="grade-9-quizzes" class="sub-tab-content active">
+                <div class="section-header" style="margin-top:0;">
+                    <h3 style="font-size:1rem;">Quizzes</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addQuizModal', 'Grade 9')"><i class="fas fa-plus"></i> Add Quiz</button>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <table>
+                            <thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead>
+                            <tbody id="grade9-quiz-table"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
-            <div class="card">
-                <div class="card-body">
-                    <table>
-                        <thead><tr><th>Student</th><th>Class</th><th>Assignment</th><th>Score</th><th>Grade</th><th>Actions</th></tr></thead>
-                        <tbody id="gradeTableBody">
-                            <tr><td colspan="6" class="text-center text-muted" style="padding:24px 0;">No grades recorded.</td></tr>
-                        </tbody>
-                    </table>
+
+            <!-- Grade 9 Unit Tests -->
+            <div id="grade-9-unit-tests" class="sub-tab-content">
+                <div class="section-header" style="margin-top:0;">
+                    <h3 style="font-size:1rem;">Unit Tests</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addUnitTestModal', 'Grade 9')"><i class="fas fa-plus"></i> Add Unit Test</button>
                 </div>
+                <div class="card">
+                    <div class="card-body">
+                        <table>
+                            <thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead>
+                            <tbody id="grade9-unit-test-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade 9 Exams -->
+            <div id="grade-9-exams" class="sub-tab-content">
+                <div class="section-header" style="margin-top:0;">
+                    <h3 style="font-size:1rem;">Term Exams</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addTermExamModal', 'Grade 9')"><i class="fas fa-plus"></i> Add Term Exam</button>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <table>
+                            <thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead>
+                            <tbody id="grade9-exam-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════════════════════════════════════════ -->
+        <!-- PAGE: GRADE 10                                        -->
+        <!-- ════════════════════════════════════════════════════════ -->
+        <section id="page-grade-10" class="page-section">
+            <div class="section-header">
+                <h2><i class="fas fa-layer-group"></i> Grade 10</h2>
+                <span id="grade10-classes-badge" class="badge badge-blue">0 classes</span>
+            </div>
+            <div class="sub-tabs">
+                <button class="btn active" onclick="showGradeSubTab('grade-10', 'quizzes')"><i class="fas fa-question-circle"></i> Quizzes</button>
+                <button class="btn" onclick="showGradeSubTab('grade-10', 'unit-tests')"><i class="fas fa-pencil-alt"></i> Unit Tests</button>
+                <button class="btn" onclick="showGradeSubTab('grade-10', 'exams')"><i class="fas fa-check-double"></i> Term Exams</button>
+            </div>
+
+            <div id="grade-10-quizzes" class="sub-tab-content active">
+                <div class="section-header" style="margin-top:0;">
+                    <h3 style="font-size:1rem;">Quizzes</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addQuizModal', 'Grade 10')"><i class="fas fa-plus"></i> Add Quiz</button>
+                </div>
+                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade10-quiz-table"></tbody></table></div></div>
+            </div>
+            <div id="grade-10-unit-tests" class="sub-tab-content">
+                <div class="section-header" style="margin-top:0;">
+                    <h3 style="font-size:1rem;">Unit Tests</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addUnitTestModal', 'Grade 10')"><i class="fas fa-plus"></i> Add Unit Test</button>
+                </div>
+                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade10-unit-test-table"></tbody></table></div></div>
+            </div>
+            <div id="grade-10-exams" class="sub-tab-content">
+                <div class="section-header" style="margin-top:0;">
+                    <h3 style="font-size:1rem;">Term Exams</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addTermExamModal', 'Grade 10')"><i class="fas fa-plus"></i> Add Term Exam</button>
+                </div>
+                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade10-exam-table"></tbody></table></div></div>
+            </div>
+        </section>
+
+        <!-- ════════════════════════════════════════════════════ -->
+        <!-- PAGE: GRADE 11                                        -->
+        <!-- ════════════════════════════════════════════════════════ -->
+        <section id="page-grade-11" class="page-section">
+            <div class="section-header">
+                <h2><i class="fas fa-layer-group"></i> Grade 11</h2>
+                <span id="grade11-classes-badge" class="badge badge-blue">0 classes</span>
+            </div>
+            <div class="sub-tabs">
+                <button class="btn active" onclick="showGradeSubTab('grade-11', 'quizzes')"><i class="fas fa-question-circle"></i> Quizzes</button>
+                <button class="btn" onclick="showGradeSubTab('grade-11', 'unit-tests')"><i class="fas fa-pencil-alt"></i> Unit Tests</button>
+                <button class="btn" onclick="showGradeSubTab('grade-11', 'exams')"><i class="fas fa-check-double"></i> Term Exams</button>
+            </div>
+
+            <div id="grade-11-quizzes" class="sub-tab-content active">
+                <div class="section-header" style="margin-top:0;">
+                    <h3 style="font-size:1rem;">Quizzes</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addQuizModal', 'Grade 11')"><i class="fas fa-plus"></i> Add Quiz</button>
+                </div>
+                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade11-quiz-table"></tbody></table></div></div>
+            </div>
+            <div id="grade-11-unit-tests" class="sub-tab-content">
+                <div class="section-header" style="margin-top:0;">
+                    <h3 style="font-size:1rem;">Unit Tests</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addUnitTestModal', 'Grade 11')"><i class="fas fa-plus"></i> Add Unit Test</button>
+                </div>
+                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade11-unit-test-table"></tbody></table></div></div>
+            </div>
+            <div id="grade-11-exams" class="sub-tab-content">
+                <div class="section-header" style="margin-top:0;">
+                    <h3 style="font-size:1rem;">Term Exams</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addTermExamModal', 'Grade 11')"><i class="fas fa-plus"></i> Add Term Exam</button>
+                </div>
+                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade11-exam-table"></tbody></table></div></div>
+            </div>
+        </section>
+
+        <!-- ════════════════════════════════════════════════════ -->
+        <!-- PAGE: CAMBRIDGE                                       -->
+        <!-- ════════════════════════════════════════════════════════ -->
+        <section id="page-grade-cambridge" class="page-section">
+            <div class="section-header">
+                <h2><i class="fas fa-layer-group"></i> Cambridge</h2>
+                <span id="grade-cambridge-classes-badge" class="badge badge-blue">0 classes</span>
+            </div>
+            <div class="sub-tabs">
+                <button class="btn active" onclick="showGradeSubTab('grade-cambridge', 'quizzes')"><i class="fas fa-question-circle"></i> Quizzes</button>
+                <button class="btn" onclick="showGradeSubTab('grade-cambridge', 'unit-tests')"><i class="fas fa-pencil-alt"></i> Unit Tests</button>
+                <button class="btn" onclick="showGradeSubTab('grade-cambridge', 'exams')"><i class="fas fa-check-double"></i> Term Exams</button>
+            </div>
+
+            <div id="grade-cambridge-quizzes" class="sub-tab-content active">
+                <div class="section-header" style="margin-top:0;">
+                    <h3 style="font-size:1rem;">Quizzes</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addQuizModal', 'Cambridge')"><i class="fas fa-plus"></i> Add Quiz</button>
+                </div>
+                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade-cambridge-quiz-table"></tbody></table></div></div>
+            </div>
+            <div id="grade-cambridge-unit-tests" class="sub-tab-content">
+                <div class="section-header" style="margin-top:0;">
+                    <h3 style="font-size:1rem;">Unit Tests</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addUnitTestModal', 'Cambridge')"><i class="fas fa-plus"></i> Add Unit Test</button>
+                </div>
+                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade-cambridge-unit-test-table"></tbody></table></div></div>
+            </div>
+            <div id="grade-cambridge-exams" class="sub-tab-content">
+                <div class="section-header" style="margin-top:0;">
+                    <h3 style="font-size:1rem;">Term Exams</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('addTermExamModal', 'Cambridge')"><i class="fas fa-plus"></i> Add Term Exam</button>
+                </div>
+                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade-cambridge-exam-table"></tbody></table></div></div>
             </div>
         </section>
 
@@ -920,7 +903,7 @@
             <p class="sub">Create a new math class section.</p>
             <div class="form-group">
                 <label>Class Name</label>
-                <input id="newClassName" placeholder="e.g. Grade 10 Math" />
+                <input id="newClassName" placeholder="e.g. Grade 10A" />
             </div>
             <div class="form-group">
                 <label>Level</label>
@@ -928,7 +911,7 @@
                     <option value="Grade 9">Grade 9</option>
                     <option value="Grade 10">Grade 10</option>
                     <option value="Grade 11">Grade 11</option>
-                    <option value="Cambridge" selected>Cambridge</option>
+                    <option value="Cambridge">Cambridge</option>
                 </select>
             </div>
             <div class="form-actions">
@@ -981,9 +964,6 @@
                     <option value="Needs Support">📚 Needs Support</option>
                     <option value="At Risk">⚠️ At Risk</option>
                 </select>
-                <p style="font-size:0.75rem; color:var(--gray-500); margin-top:4px;">
-                    <i class="fas fa-info-circle"></i> Select a status to override the automatic calculation, or leave it on "Auto".
-                </p>
             </div>
             <div class="form-actions">
                 <button class="btn btn-outline" onclick="closeModal('editStudentModal')">Cancel</button>
@@ -992,90 +972,269 @@
         </div>
     </div>
 
-    <!-- Add Assignment -->
-    <div class="modal-overlay" id="addAssignmentModal">
+    <!-- Add Quiz Modal -->
+    <div class="modal-overlay" id="addQuizModal">
         <div class="modal">
-            <h3><i class="fas fa-plus-circle" style="color:var(--primary);margin-right:8px;"></i> New Assignment</h3>
-            <p class="sub">Create a new assignment for a class.</p>
+            <h3><i class="fas fa-plus-circle" style="color:var(--primary);margin-right:8px;"></i> New Quiz</h3>
+            <p class="sub">Create a new quiz for a class.</p>
             <div class="form-group">
                 <label>Title</label>
-                <input id="newAssignmentTitle" placeholder="e.g. Quadratic Equations Quiz" />
+                <input id="newQuizTitle" placeholder="e.g. Chapter 5 Quiz" />
             </div>
             <div class="form-group">
                 <label>Class</label>
-                <select id="newAssignmentClass"></select>
+                <select id="newQuizClass"></select>
             </div>
             <div class="form-group">
-                <label>Due Date</label>
-                <input id="newAssignmentDue" type="date" />
+                <label>Date</label>
+                <input id="newQuizDate" type="date" />
+            </div>
+            <div class="form-group">
+                <label>Total Points</label>
+                <input id="newQuizTotal" type="number" min="1" placeholder="e.g. 20" />
             </div>
             <div class="form-group">
                 <label>Description (optional)</label>
-                <textarea id="newAssignmentDesc" placeholder="Topics covered, page numbers, etc."></textarea>
+                <textarea id="newQuizDesc" placeholder="Topics covered, chapters, etc."></textarea>
             </div>
             <div class="form-actions">
-                <button class="btn btn-outline" onclick="closeModal('addAssignmentModal')">Cancel</button>
-                <button class="btn btn-primary" onclick="addAssignment()">Create Assignment</button>
+                <button class="btn btn-outline" onclick="closeModal('addQuizModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="addQuiz()">Create Quiz</button>
             </div>
         </div>
     </div>
 
-    <!-- Edit Assignment -->
-    <div class="modal-overlay" id="editAssignmentModal">
+    <!-- Add Unit Test Modal -->
+    <div class="modal-overlay" id="addUnitTestModal">
         <div class="modal">
-            <h3><i class="fas fa-edit" style="color:var(--primary);margin-right:8px;"></i> Edit Assignment</h3>
-            <p class="sub">Update assignment details.</p>
-            <input type="hidden" id="editAssignmentId" />
+            <h3><i class="fas fa-plus-circle" style="color:var(--primary);margin-right:8px;"></i> New Unit Test</h3>
+            <p class="sub">Create a new unit test for a class.</p>
             <div class="form-group">
                 <label>Title</label>
-                <input id="editAssignmentTitle" placeholder="Assignment title" />
+                <input id="newUnitTestTitle" placeholder="e.g. Unit 3 Test" />
             </div>
             <div class="form-group">
                 <label>Class</label>
-                <select id="editAssignmentClass"></select>
+                <select id="newUnitTestClass"></select>
             </div>
             <div class="form-group">
-                <label>Due Date</label>
-                <input id="editAssignmentDue" type="date" />
+                <label>Date</label>
+                <input id="newUnitTestDate" type="date" />
+            </div>
+            <div class="form-group">
+                <label>Total Points</label>
+                <input id="newUnitTestTotal" type="number" min="1" placeholder="e.g. 50" />
             </div>
             <div class="form-group">
                 <label>Description (optional)</label>
-                <textarea id="editAssignmentDesc" placeholder="Topics covered, page numbers, etc."></textarea>
+                <textarea id="newUnitTestDesc" placeholder="Units covered, etc."></textarea>
             </div>
             <div class="form-actions">
-                <button class="btn btn-outline" onclick="closeModal('editAssignmentModal')">Cancel</button>
-                <button class="btn btn-primary" onclick="updateAssignment()">Save Changes</button>
+                <button class="btn btn-outline" onclick="closeModal('addUnitTestModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="addUnitTest()">Create Unit Test</button>
             </div>
         </div>
     </div>
 
-    <!-- Add Grade -->
-    <div class="modal-overlay" id="addGradeModal">
+    <!-- Add Term Exam Modal -->
+    <div class="modal-overlay" id="addTermExamModal">
         <div class="modal">
-            <h3><i class="fas fa-plus-circle" style="color:var(--primary);margin-right:8px;"></i> Add Grade</h3>
-            <p class="sub">Enter a score and the grade will be calculated automatically.</p>
+            <h3><i class="fas fa-plus-circle" style="color:var(--primary);margin-right:8px;"></i> New Term Exam</h3>
+            <p class="sub">Create a new term exam for a class.</p>
+            <div class="form-group">
+                <label>Title</label>
+                <input id="newTermExamTitle" placeholder="e.g. Mid-Term Exam" />
+            </div>
+            <div class="form-group">
+                <label>Class</label>
+                <select id="newTermExamClass"></select>
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                <input id="newTermExamDate" type="date" />
+            </div>
+            <div class="form-group">
+                <label>Total Points</label>
+                <input id="newTermExamTotal" type="number" min="1" placeholder="e.g. 100" />
+            </div>
+            <div class="form-group">
+                <label>Description (optional)</label>
+                <textarea id="newTermExamDesc" placeholder="Term coverage, etc."></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-outline" onclick="closeModal('addTermExamModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="addTermExam()">Create Term Exam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Quiz Modal -->
+    <div class="modal-overlay" id="editQuizModal">
+        <div class="modal">
+            <h3><i class="fas fa-edit" style="color:var(--primary);margin-right:8px;"></i> Edit Quiz</h3>
+            <p class="sub">Update quiz details.</p>
+            <input type="hidden" id="editQuizId" />
+            <div class="form-group">
+                <label>Title</label>
+                <input id="editQuizTitle" placeholder="Quiz title" />
+            </div>
+            <div class="form-group">
+                <label>Class</label>
+                <select id="editQuizClass"></select>
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                <input id="editQuizDate" type="date" />
+            </div>
+            <div class="form-group">
+                <label>Total Points</label>
+                <input id="editQuizTotal" type="number" min="1" placeholder="e.g. 20" />
+            </div>
+            <div class="form-group">
+                <label>Description (optional)</label>
+                <textarea id="editQuizDesc" placeholder="Topics covered, chapters, etc."></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-outline" onclick="closeModal('editQuizModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="updateQuiz()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Unit Test Modal -->
+    <div class="modal-overlay" id="editUnitTestModal">
+        <div class="modal">
+            <h3><i class="fas fa-edit" style="color:var(--primary);margin-right:8px;"></i> Edit Unit Test</h3>
+            <p class="sub">Update unit test details.</p>
+            <input type="hidden" id="editUnitTestId" />
+            <div class="form-group">
+                <label>Title</label>
+                <input id="editUnitTestTitle" placeholder="Unit Test title" />
+            </div>
+            <div class="form-group">
+                <label>Class</label>
+                <select id="editUnitTestClass"></select>
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                <input id="editUnitTestDate" type="date" />
+            </div>
+            <div class="form-group">
+                <label>Total Points</label>
+                <input id="editUnitTestTotal" type="number" min="1" placeholder="e.g. 50" />
+            </div>
+            <div class="form-group">
+                <label>Description (optional)</label>
+                <textarea id="editUnitTestDesc" placeholder="Units covered, etc."></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-outline" onclick="closeModal('editUnitTestModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="updateUnitTest()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Term Exam Modal -->
+    <div class="modal-overlay" id="editTermExamModal">
+        <div class="modal">
+            <h3><i class="fas fa-edit" style="color:var(--primary);margin-right:8px;"></i> Edit Term Exam</h3>
+            <p class="sub">Update term exam details.</p>
+            <input type="hidden" id="editTermExamId" />
+            <div class="form-group">
+                <label>Title</label>
+                <input id="editTermExamTitle" placeholder="Term Exam title" />
+            </div>
+            <div class="form-group">
+                <label>Class</label>
+                <select id="editTermExamClass"></select>
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                <input id="editTermExamDate" type="date" />
+            </div>
+            <div class="form-group">
+                <label>Total Points</label>
+                <input id="editTermExamTotal" type="number" min="1" placeholder="e.g. 100" />
+            </div>
+            <div class="form-group">
+                <label>Description (optional)</label>
+                <textarea id="editTermExamDesc" placeholder="Term coverage, etc."></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-outline" onclick="closeModal('editTermExamModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="updateTermExam()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Quiz Score Modal -->
+    <div class="modal-overlay" id="addQuizScoreModal">
+        <div class="modal">
+            <h3><i class="fas fa-pen" style="color:var(--primary);margin-right:8px;"></i> Enter Quiz Score</h3>
+            <p class="sub">Record a student's score on a quiz.</p>
+            <div class="form-group">
+                <label>Quiz</label>
+                <select id="quizScoreQuizSelect"></select>
+            </div>
             <div class="form-group">
                 <label>Student</label>
-                <select id="gradeStudentSelect"></select>
+                <select id="quizScoreStudentSelect"></select>
             </div>
             <div class="form-group">
-                <label>Assignment</label>
-                <select id="gradeAssignmentSelect"></select>
-            </div>
-            <div class="form-group">
-                <label>Score (0–100)</label>
-                <input id="gradeScoreInput" type="number" min="0" max="100" placeholder="e.g. 85" oninput="updateGradePreview()" />
-            </div>
-            <div class="form-group">
-                <label>Letter Grade</label>
-                <div class="grade-preview" id="gradePreview">
-                    <span class="label">→</span>
-                    <span class="letter empty" id="gradePreviewLetter">—</span>
-                </div>
+                <label>Score (out of total points)</label>
+                <input id="quizScoreInput" type="number" min="0" placeholder="e.g. 18" />
             </div>
             <div class="form-actions">
-                <button class="btn btn-outline" onclick="closeModal('addGradeModal')">Cancel</button>
-                <button class="btn btn-primary" onclick="submitGrade()">Save Grade</button>
+                <button class="btn btn-outline" onclick="closeModal('addQuizScoreModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitQuizScore()">Save Score</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Unit Test Score Modal -->
+    <div class="modal-overlay" id="addUnitTestScoreModal">
+        <div class="modal">
+            <h3><i class="fas fa-pen" style="color:var(--primary);margin-right:8px;"></i> Enter Unit Test Score</h3>
+            <p class="sub">Record a student's score on a unit test.</p>
+            <div class="form-group">
+                <label>Unit Test</label>
+                <select id="unitTestScoreTestSelect"></select>
+            </div>
+            <div class="form-group">
+                <label>Student</label>
+                <select id="unitTestScoreStudentSelect"></select>
+            </div>
+            <div class="form-group">
+                <label>Score (out of total points)</label>
+                <input id="unitTestScoreInput" type="number" min="0" placeholder="e.g. 42" />
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-outline" onclick="closeModal('addUnitTestScoreModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitUnitTestScore()">Save Score</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Term Exam Score Modal -->
+    <div class="modal-overlay" id="addTermExamScoreModal">
+        <div class="modal">
+            <h3><i class="fas fa-pen" style="color:var(--primary);margin-right:8px;"></i> Enter Term Exam Score</h3>
+            <p class="sub">Record a student's score on a term exam.</p>
+            <div class="form-group">
+                <label>Term Exam</label>
+                <select id="termExamScoreExamSelect"></select>
+            </div>
+            <div class="form-group">
+                <label>Student</label>
+                <select id="termExamScoreStudentSelect"></select>
+            </div>
+            <div class="form-group">
+                <label>Score (out of total points)</label>
+                <input id="termExamScoreInput" type="number" min="0" placeholder="e.g. 85" />
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-outline" onclick="closeModal('addTermExamScoreModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitTermExamScore()">Save Score</button>
             </div>
         </div>
     </div>
@@ -1085,8 +1244,12 @@
         // ── Data Store ──
         let classes = [];
         let students = [];
-        let assignments = [];
-        let grades = [];
+        let quizzes = [];
+        let unitTests = [];
+        let termExams = [];
+        let quizScores = [];
+        let unitTestScores = [];
+        let termExamScores = [];
         let activityLog = [];
 
         // ── Helpers ──
@@ -1111,63 +1274,140 @@
             return { letter: 'F', cls: 'f' };
         }
 
-        function randomScore() {
-            return Math.floor(Math.random() * 41) + 55; // 55–95
+        function randomScore(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
         }
 
-        // ── Grade preview in modal ──
-        function updateGradePreview() {
-            const input = document.getElementById('gradeScoreInput');
-            const preview = document.getElementById('gradePreviewLetter');
-            const score = parseInt(input.value);
-            if (isNaN(score) || score < 0 || score > 100) {
-                preview.textContent = '—';
-                preview.className = 'letter empty';
-                return;
-            }
-            const info = gradeLetter(score);
-            preview.textContent = info.letter;
-            preview.className = 'letter ' + info.cls;
+        function getClassesByLevel(level) {
+            return classes.filter(c => c.level === level);
+        }
+
+        function getClassIdsByLevel(level) {
+            return getClassesByLevel(level).map(c => c.id);
+        }
+
+        function getStudentAvg(studentId) {
+            let total = 0,
+                count = 0;
+            quizScores.forEach(qs => {
+                if (qs.studentId === studentId) {
+                    const quiz = quizzes.find(q => q.id === qs.quizId);
+                    if (quiz) { total += (qs.score / quiz.totalPoints) * 100;
+                        count++; }
+                }
+            });
+            unitTestScores.forEach(us => {
+                if (us.studentId === studentId) {
+                    const test = unitTests.find(t => t.id === us.unitTestId);
+                    if (test) { total += (us.score / test.totalPoints) * 100;
+                        count++; }
+                }
+            });
+            termExamScores.forEach(es => {
+                if (es.studentId === studentId) {
+                    const exam = termExams.find(e => e.id === es.termExamId);
+                    if (exam) { total += (es.score / exam.totalPoints) * 100;
+                        count++; }
+                }
+            });
+            return count > 0 ? total / count : null;
+        }
+
+        function getClassAverage(classId) {
+            const classStudents = students.filter(s => s.classId === classId);
+            let total = 0,
+                count = 0;
+            classStudents.forEach(s => {
+                const avg = getStudentAvg(s.id);
+                if (avg !== null) { total += avg;
+                    count++; }
+            });
+            return count > 0 ? total / count : null;
+        }
+
+        function getAssessmentAvg(scores, items, idKey) {
+            let total = 0,
+                count = 0;
+            scores.forEach(sc => {
+                const item = items.find(i => i.id === sc[idKey]);
+                if (item) {
+                    total += (sc.score / item.totalPoints) * 100;
+                    count++;
+                }
+            });
+            return count > 0 ? total / count : null;
         }
 
         // ── Navigation ──
         function navigateTo(page) {
             document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
-            document.getElementById('page-' + page).classList.add('active');
+            const target = document.getElementById('page-' + page);
+            if (target) target.classList.add('active');
 
             document.querySelectorAll('.sidebar-nav a').forEach(el => el.classList.remove('active'));
-            document.querySelector(`.sidebar-nav a[data-page="${page}"]`)?.classList.add('active');
+            const link = document.querySelector(`.sidebar-nav a[data-page="${page}"]`);
+            if (link) link.classList.add('active');
 
             const titles = {
                 dashboard: 'Dashboard <small>overview</small>',
                 classes: 'Classes <small>manage sections</small>',
                 students: 'Students <small>roster</small>',
-                assignments: 'Assignments <small>all tasks</small>',
-                grades: 'Gradebook <small>scores &amp; averages</small>'
+                gradebook: 'Gradebook <small>all assessments</small>',
+                'grade-9': 'Grade 9 <small>assessments</small>',
+                'grade-10': 'Grade 10 <small>assessments</small>',
+                'grade-11': 'Grade 11 <small>assessments</small>',
+                'grade-cambridge': 'Cambridge <small>assessments</small>'
             };
             document.getElementById('pageTitle').innerHTML = titles[page] || 'Dashboard';
-
             document.getElementById('sidebar').classList.remove('open');
+
+            // If navigating to a grade page, render it
+            if (page.startsWith('grade-')) {
+                const level = page.replace('grade-', '').replace('-', ' ');
+                renderGradePage(level);
+            }
+            if (page === 'gradebook') renderGradebook();
+        }
+
+        // ── Sub-tab switching within grade pages ──
+        function showGradeSubTab(gradeId, tab) {
+            const container = document.getElementById('page-' + gradeId);
+            if (!container) return;
+
+            // Update button states
+            const buttons = container.querySelectorAll('.sub-tabs .btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Find and activate the correct button
+            const tabMap = { 'quizzes': 0, 'unit-tests': 1, 'exams': 2 };
+            if (buttons[tabMap[tab]]) buttons[tabMap[tab]].classList.add('active');
+
+            // Show/hide content
+            const contents = container.querySelectorAll('.sub-tab-content');
+            contents.forEach(el => el.classList.remove('active'));
+
+            const targetContent = document.getElementById(`${gradeId}-${tab}`);
+            if (targetContent) targetContent.classList.add('active');
         }
 
         // ── Modal controls ──
-        function openModal(id) {
+        function openModal(id, filterLevel) {
             document.getElementById(id).classList.add('open');
+
             if (id === 'addStudentModal') populateClassSelect('newStudentClass');
-            if (id === 'addAssignmentModal') populateClassSelect('newAssignmentClass');
-            if (id === 'editStudentModal') {
-                populateClassSelect('editStudentClass');
-                // Populate status dropdown in edit modal
-                // Actual value setting is done in editStudent() function
+            if (id === 'editStudentModal') populateClassSelect('editStudentClass');
+
+            if (id === 'addQuizModal' || id === 'addUnitTestModal' || id === 'addTermExamModal') {
+                const classSelect = document.getElementById(id.replace('add', 'new').replace('Modal', 'Class'));
+                populateClassSelect(classSelect.id, filterLevel);
             }
-            if (id === 'editAssignmentModal') populateClassSelect('editAssignmentClass');
-            if (id === 'addGradeModal') {
-                populateGradeDropdowns();
-                const preview = document.getElementById('gradePreviewLetter');
-                preview.textContent = '—';
-                preview.className = 'letter empty';
-                document.getElementById('gradeScoreInput').value = '';
-            }
+            if (id === 'editQuizModal') populateClassSelect('editQuizClass');
+            if (id === 'editUnitTestModal') populateClassSelect('editUnitTestClass');
+            if (id === 'editTermExamModal') populateClassSelect('editTermExamClass');
+
+            if (id === 'addQuizScoreModal') populateQuizScoreDropdowns();
+            if (id === 'addUnitTestScoreModal') populateUnitTestScoreDropdowns();
+            if (id === 'addTermExamScoreModal') populateTermExamScoreDropdowns();
         }
 
         function closeModal(id) {
@@ -1180,14 +1420,19 @@
             });
         });
 
-        function populateClassSelect(id) {
+        function populateClassSelect(id, filterLevel) {
             const sel = document.getElementById(id);
+            if (!sel) return;
             sel.innerHTML = '';
-            if (classes.length === 0) {
+            let classList = classes;
+            if (filterLevel) {
+                classList = classes.filter(c => c.level === filterLevel);
+            }
+            if (classList.length === 0) {
                 sel.innerHTML = '<option value="">— No classes —</option>';
                 return;
             }
-            classes.forEach(c => {
+            classList.forEach(c => {
                 const opt = document.createElement('option');
                 opt.value = c.id;
                 opt.textContent = c.name + ' (' + c.level + ')';
@@ -1195,9 +1440,22 @@
             });
         }
 
-        function populateGradeDropdowns() {
-            // Student dropdown
-            const studentSel = document.getElementById('gradeStudentSelect');
+        // ── Dropdowns for score entry ──
+        function populateQuizScoreDropdowns() {
+            const quizSel = document.getElementById('quizScoreQuizSelect');
+            quizSel.innerHTML = '';
+            if (quizzes.length === 0) {
+                quizSel.innerHTML = '<option value="">— No quizzes —</option>';
+            } else {
+                quizzes.forEach(q => {
+                    const cls = classes.find(c => c.id === q.classId);
+                    const opt = document.createElement('option');
+                    opt.value = q.id;
+                    opt.textContent = q.title + (cls ? ' (' + cls.name + ')' : '');
+                    quizSel.appendChild(opt);
+                });
+            }
+            const studentSel = document.getElementById('quizScoreStudentSelect');
             studentSel.innerHTML = '';
             if (students.length === 0) {
                 studentSel.innerHTML = '<option value="">— No students —</option>';
@@ -1210,19 +1468,62 @@
                     studentSel.appendChild(opt);
                 });
             }
+        }
 
-            // Assignment dropdown
-            const assignSel = document.getElementById('gradeAssignmentSelect');
-            assignSel.innerHTML = '';
-            if (assignments.length === 0) {
-                assignSel.innerHTML = '<option value="">— No assignments —</option>';
+        function populateUnitTestScoreDropdowns() {
+            const testSel = document.getElementById('unitTestScoreTestSelect');
+            testSel.innerHTML = '';
+            if (unitTests.length === 0) {
+                testSel.innerHTML = '<option value="">— No unit tests —</option>';
             } else {
-                assignments.forEach(a => {
-                    const cls = classes.find(c => c.id === a.classId);
+                unitTests.forEach(t => {
+                    const cls = classes.find(c => c.id === t.classId);
                     const opt = document.createElement('option');
-                    opt.value = a.id;
-                    opt.textContent = a.title + (cls ? ' (' + cls.name + ')' : '');
-                    assignSel.appendChild(opt);
+                    opt.value = t.id;
+                    opt.textContent = t.title + (cls ? ' (' + cls.name + ')' : '');
+                    testSel.appendChild(opt);
+                });
+            }
+            const studentSel = document.getElementById('unitTestScoreStudentSelect');
+            studentSel.innerHTML = '';
+            if (students.length === 0) {
+                studentSel.innerHTML = '<option value="">— No students —</option>';
+            } else {
+                students.forEach(s => {
+                    const cls = classes.find(c => c.id === s.classId);
+                    const opt = document.createElement('option');
+                    opt.value = s.id;
+                    opt.textContent = s.name + (cls ? ' (' + cls.name + ')' : '');
+                    studentSel.appendChild(opt);
+                });
+            }
+        }
+
+        function populateTermExamScoreDropdowns() {
+            const examSel = document.getElementById('termExamScoreExamSelect');
+            examSel.innerHTML = '';
+            if (termExams.length === 0) {
+                examSel.innerHTML = '<option value="">— No term exams —</option>';
+            } else {
+                termExams.forEach(e => {
+                    const cls = classes.find(c => c.id === e.classId);
+                    const opt = document.createElement('option');
+                    opt.value = e.id;
+                    opt.textContent = e.title + (cls ? ' (' + cls.name + ')' : '');
+                    examSel.appendChild(opt);
+                });
+            }
+            const studentSel = document.getElementById('termExamScoreStudentSelect');
+            studentSel.innerHTML = '';
+            if (students.length === 0) {
+                studentSel.innerHTML = '<option value="">— No students —</option>';
+            } else {
+                students.forEach(s => {
+                    const cls = classes.find(c => c.id === s.classId);
+                    const opt = document.createElement('option');
+                    opt.value = s.id;
+                    opt.textContent = s.name + (cls ? ' (' + cls.name + ')' : '');
+                    studentSel.appendChild(opt);
                 });
             }
         }
@@ -1232,7 +1533,7 @@
             const name = document.getElementById('newClassName').value.trim();
             const level = document.getElementById('newClassLevel').value;
             if (!name) { alert('Please enter a class name.'); return; }
-            const newClass = { id: uid(), name, level, students: [], assignments: [] };
+            const newClass = { id: uid(), name, level };
             classes.push(newClass);
             logActivity('Created class: ' + name);
             document.getElementById('newClassName').value = '';
@@ -1245,8 +1546,21 @@
             const cls = classes.find(c => c.id === id);
             classes = classes.filter(c => c.id !== id);
             students = students.filter(s => s.classId !== id);
-            assignments = assignments.filter(a => a.classId !== id);
-            grades = grades.filter(g => g.classId !== id);
+            quizzes = quizzes.filter(q => q.classId !== id);
+            unitTests = unitTests.filter(t => t.classId !== id);
+            termExams = termExams.filter(e => e.classId !== id);
+            quizScores = quizScores.filter(qs => {
+                const quiz = quizzes.find(q => q.id === qs.quizId);
+                return quiz && quiz.classId !== id;
+            });
+            unitTestScores = unitTestScores.filter(us => {
+                const test = unitTests.find(t => t.id === us.unitTestId);
+                return test && test.classId !== id;
+            });
+            termExamScores = termExamScores.filter(es => {
+                const exam = termExams.find(e => e.id === es.termExamId);
+                return exam && exam.classId !== id;
+            });
             if (cls) logActivity('Deleted class: ' + cls.name);
             renderAll();
         }
@@ -1269,7 +1583,9 @@
             if (!confirm('Remove this student?')) return;
             const s = students.find(st => st.id === id);
             students = students.filter(st => st.id !== id);
-            grades = grades.filter(g => g.studentId !== id);
+            quizScores = quizScores.filter(qs => qs.studentId !== id);
+            unitTestScores = unitTestScores.filter(us => us.studentId !== id);
+            termExamScores = termExamScores.filter(es => es.studentId !== id);
             if (s) logActivity('Removed student: ' + s.name);
             renderAll();
         }
@@ -1287,13 +1603,8 @@
                     break;
                 }
             }
-            // Set status dropdown
             const statusSel = document.getElementById('editStudentStatus');
-            if (student.status) {
-                statusSel.value = student.status;
-            } else {
-                statusSel.value = '';
-            }
+            statusSel.value = student.status || '';
             openModal('editStudentModal');
         }
 
@@ -1309,154 +1620,313 @@
             student.name = name;
             student.classId = classId;
             student.status = status === '' ? null : status;
-            grades.forEach(g => {
-                if (g.studentId === id) {
-                    g.classId = classId;
-                }
-            });
             logActivity('Updated student: ' + name + ' (Status: ' + (student.status || 'Auto') + ')');
             closeModal('editStudentModal');
             renderAll();
         }
 
-        // ── CRUD: Assignments ──
-        function addAssignment() {
-            const title = document.getElementById('newAssignmentTitle').value.trim();
-            const classId = document.getElementById('newAssignmentClass').value;
-            const due = document.getElementById('newAssignmentDue').value;
-            const desc = document.getElementById('newAssignmentDesc').value.trim();
-            if (!title) { alert('Enter assignment title.'); return; }
+        // ── CRUD: Quizzes ──
+        function addQuiz() {
+            const title = document.getElementById('newQuizTitle').value.trim();
+            const classId = document.getElementById('newQuizClass').value;
+            const date = document.getElementById('newQuizDate').value;
+            const total = parseInt(document.getElementById('newQuizTotal').value);
+            const desc = document.getElementById('newQuizDesc').value.trim();
+            if (!title) { alert('Enter quiz title.'); return; }
             if (!classId) { alert('Select a class.'); return; }
-            if (!due) { alert('Pick a due date.'); return; }
-            const newAss = { id: uid(), title, classId, due, desc, submissions: 0 };
-            assignments.push(newAss);
-            logActivity('Created assignment: ' + title);
-            document.getElementById('newAssignmentTitle').value = '';
-            document.getElementById('newAssignmentDesc').value = '';
-            closeModal('addAssignmentModal');
+            if (!date) { alert('Pick a date.'); return; }
+            if (isNaN(total) || total < 1) { alert('Enter total points (minimum 1).'); return; }
+            const newQuiz = { id: uid(), title, classId, date, totalPoints: total, desc };
+            quizzes.push(newQuiz);
+            logActivity('Created quiz: ' + title);
+            document.getElementById('newQuizTitle').value = '';
+            document.getElementById('newQuizTotal').value = '';
+            document.getElementById('newQuizDesc').value = '';
+            closeModal('addQuizModal');
             renderAll();
         }
 
-        function deleteAssignment(id) {
-            if (!confirm('Delete this assignment?')) return;
-            const a = assignments.find(x => x.id === id);
-            assignments = assignments.filter(x => x.id !== id);
-            grades = grades.filter(g => g.assignmentId !== id);
-            if (a) logActivity('Deleted assignment: ' + a.title);
+        function deleteQuiz(id) {
+            if (!confirm('Delete this quiz?')) return;
+            const q = quizzes.find(x => x.id === id);
+            quizzes = quizzes.filter(x => x.id !== id);
+            quizScores = quizScores.filter(qs => qs.quizId !== id);
+            if (q) logActivity('Deleted quiz: ' + q.title);
             renderAll();
         }
 
-        function editAssignment(id) {
-            const assignment = assignments.find(a => a.id === id);
-            if (!assignment) return;
-            document.getElementById('editAssignmentId').value = id;
-            document.getElementById('editAssignmentTitle').value = assignment.title;
-            document.getElementById('editAssignmentDue').value = assignment.due || '';
-            document.getElementById('editAssignmentDesc').value = assignment.desc || '';
-            populateClassSelect('editAssignmentClass');
-            const sel = document.getElementById('editAssignmentClass');
+        function editQuiz(id) {
+            const quiz = quizzes.find(q => q.id === id);
+            if (!quiz) return;
+            document.getElementById('editQuizId').value = id;
+            document.getElementById('editQuizTitle').value = quiz.title;
+            document.getElementById('editQuizDate').value = quiz.date || '';
+            document.getElementById('editQuizTotal').value = quiz.totalPoints || '';
+            document.getElementById('editQuizDesc').value = quiz.desc || '';
+            populateClassSelect('editQuizClass');
+            const sel = document.getElementById('editQuizClass');
             for (let i = 0; i < sel.options.length; i++) {
-                if (sel.options[i].value === assignment.classId) {
+                if (sel.options[i].value === quiz.classId) {
                     sel.selectedIndex = i;
                     break;
                 }
             }
-            openModal('editAssignmentModal');
+            openModal('editQuizModal');
         }
 
-        function updateAssignment() {
-            const id = document.getElementById('editAssignmentId').value;
-            const title = document.getElementById('editAssignmentTitle').value.trim();
-            const classId = document.getElementById('editAssignmentClass').value;
-            const due = document.getElementById('editAssignmentDue').value;
-            const desc = document.getElementById('editAssignmentDesc').value.trim();
+        function updateQuiz() {
+            const id = document.getElementById('editQuizId').value;
+            const title = document.getElementById('editQuizTitle').value.trim();
+            const classId = document.getElementById('editQuizClass').value;
+            const date = document.getElementById('editQuizDate').value;
+            const total = parseInt(document.getElementById('editQuizTotal').value);
+            const desc = document.getElementById('editQuizDesc').value.trim();
             if (!title) { alert('Enter a title.'); return; }
             if (!classId) { alert('Select a class.'); return; }
-            if (!due) { alert('Pick a due date.'); return; }
-            const assignment = assignments.find(a => a.id === id);
-            if (!assignment) return;
-            assignment.title = title;
-            assignment.classId = classId;
-            assignment.due = due;
-            assignment.desc = desc;
-            grades.forEach(g => {
-                if (g.assignmentId === id) {
-                    g.classId = classId;
+            if (!date) { alert('Pick a date.'); return; }
+            if (isNaN(total) || total < 1) { alert('Enter total points (minimum 1).'); return; }
+            const quiz = quizzes.find(q => q.id === id);
+            if (!quiz) return;
+            quiz.title = title;
+            quiz.classId = classId;
+            quiz.date = date;
+            quiz.totalPoints = total;
+            quiz.desc = desc;
+            logActivity('Updated quiz: ' + title);
+            closeModal('editQuizModal');
+            renderAll();
+        }
+
+        // ── CRUD: Unit Tests ──
+        function addUnitTest() {
+            const title = document.getElementById('newUnitTestTitle').value.trim();
+            const classId = document.getElementById('newUnitTestClass').value;
+            const date = document.getElementById('newUnitTestDate').value;
+            const total = parseInt(document.getElementById('newUnitTestTotal').value);
+            const desc = document.getElementById('newUnitTestDesc').value.trim();
+            if (!title) { alert('Enter unit test title.'); return; }
+            if (!classId) { alert('Select a class.'); return; }
+            if (!date) { alert('Pick a date.'); return; }
+            if (isNaN(total) || total < 1) { alert('Enter total points (minimum 1).'); return; }
+            const newTest = { id: uid(), title, classId, date, totalPoints: total, desc };
+            unitTests.push(newTest);
+            logActivity('Created unit test: ' + title);
+            document.getElementById('newUnitTestTitle').value = '';
+            document.getElementById('newUnitTestTotal').value = '';
+            document.getElementById('newUnitTestDesc').value = '';
+            closeModal('addUnitTestModal');
+            renderAll();
+        }
+
+        function deleteUnitTest(id) {
+            if (!confirm('Delete this unit test?')) return;
+            const t = unitTests.find(x => x.id === id);
+            unitTests = unitTests.filter(x => x.id !== id);
+            unitTestScores = unitTestScores.filter(us => us.unitTestId !== id);
+            if (t) logActivity('Deleted unit test: ' + t.title);
+            renderAll();
+        }
+
+        function editUnitTest(id) {
+            const test = unitTests.find(t => t.id === id);
+            if (!test) return;
+            document.getElementById('editUnitTestId').value = id;
+            document.getElementById('editUnitTestTitle').value = test.title;
+            document.getElementById('editUnitTestDate').value = test.date || '';
+            document.getElementById('editUnitTestTotal').value = test.totalPoints || '';
+            document.getElementById('editUnitTestDesc').value = test.desc || '';
+            populateClassSelect('editUnitTestClass');
+            const sel = document.getElementById('editUnitTestClass');
+            for (let i = 0; i < sel.options.length; i++) {
+                if (sel.options[i].value === test.classId) {
+                    sel.selectedIndex = i;
+                    break;
                 }
-            });
-            logActivity('Updated assignment: ' + title);
-            closeModal('editAssignmentModal');
-            renderAll();
-        }
-
-        // ── Grades ──
-        function addGrade(studentId, assignmentId, score) {
-            const student = students.find(s => s.id === studentId);
-            const assignment = assignments.find(a => a.id === assignmentId);
-            if (!student || !assignment) return;
-            // Remove existing grade for this student+assignment (overwrite)
-            grades = grades.filter(g => !(g.studentId === studentId && g.assignmentId === assignmentId));
-            grades.push({
-                id: uid(),
-                studentId,
-                assignmentId,
-                classId: assignment.classId,
-                score: Math.min(100, Math.max(0, score))
-            });
-            const uniqueSubmissions = new Set(grades.filter(g => g.assignmentId === assignmentId).map(g => g.studentId));
-            assignment.submissions = uniqueSubmissions.size;
-            renderAll();
-        }
-
-        function submitGrade() {
-            const studentId = document.getElementById('gradeStudentSelect').value;
-            const assignmentId = document.getElementById('gradeAssignmentSelect').value;
-            const score = parseInt(document.getElementById('gradeScoreInput').value);
-            if (!studentId) { alert('Please select a student.'); return; }
-            if (!assignmentId) { alert('Please select an assignment.'); return; }
-            if (isNaN(score) || score < 0 || score > 100) { alert('Enter a valid score between 0 and 100.'); return; }
-            addGrade(studentId, assignmentId, score);
-            const student = students.find(s => s.id === studentId);
-            const assignment = assignments.find(a => a.id === assignmentId);
-            const info = gradeLetter(score);
-            logActivity('Added grade: ' + (student ? student.name : '') + ' → ' + (assignment ? assignment.title : '') +
-                ' = ' + score + '% (' + info.letter + ')');
-            document.getElementById('gradeScoreInput').value = '';
-            closeModal('addGradeModal');
-            renderAll();
-        }
-
-        function deleteGrade(id) {
-            if (!confirm('Remove this grade entry?')) return;
-            const g = grades.find(gr => gr.id === id);
-            grades = grades.filter(gr => gr.id !== id);
-            if (g) {
-                const assignment = assignments.find(a => a.id === g.assignmentId);
-                if (assignment) {
-                    const uniqueSubmissions = new Set(grades.filter(gr => gr.assignmentId === g.assignmentId).map(gr => gr
-                        .studentId));
-                    assignment.submissions = uniqueSubmissions.size;
-                }
-                logActivity('Removed grade entry');
             }
+            openModal('editUnitTestModal');
+        }
+
+        function updateUnitTest() {
+            const id = document.getElementById('editUnitTestId').value;
+            const title = document.getElementById('editUnitTestTitle').value.trim();
+            const classId = document.getElementById('editUnitTestClass').value;
+            const date = document.getElementById('editUnitTestDate').value;
+            const total = parseInt(document.getElementById('editUnitTestTotal').value);
+            const desc = document.getElementById('editUnitTestDesc').value.trim();
+            if (!title) { alert('Enter a title.'); return; }
+            if (!classId) { alert('Select a class.'); return; }
+            if (!date) { alert('Pick a date.'); return; }
+            if (isNaN(total) || total < 1) { alert('Enter total points (minimum 1).'); return; }
+            const test = unitTests.find(t => t.id === id);
+            if (!test) return;
+            test.title = title;
+            test.classId = classId;
+            test.date = date;
+            test.totalPoints = total;
+            test.desc = desc;
+            logActivity('Updated unit test: ' + title);
+            closeModal('editUnitTestModal');
             renderAll();
         }
 
-        function generateSampleGrades() {
-            if (assignments.length === 0 || students.length === 0) {
-                alert('Add some students and assignments first.');
+        // ── CRUD: Term Exams ──
+        function addTermExam() {
+            const title = document.getElementById('newTermExamTitle').value.trim();
+            const classId = document.getElementById('newTermExamClass').value;
+            const date = document.getElementById('newTermExamDate').value;
+            const total = parseInt(document.getElementById('newTermExamTotal').value);
+            const desc = document.getElementById('newTermExamDesc').value.trim();
+            if (!title) { alert('Enter term exam title.'); return; }
+            if (!classId) { alert('Select a class.'); return; }
+            if (!date) { alert('Pick a date.'); return; }
+            if (isNaN(total) || total < 1) { alert('Enter total points (minimum 1).'); return; }
+            const newExam = { id: uid(), title, classId, date, totalPoints: total, desc };
+            termExams.push(newExam);
+            logActivity('Created term exam: ' + title);
+            document.getElementById('newTermExamTitle').value = '';
+            document.getElementById('newTermExamTotal').value = '';
+            document.getElementById('newTermExamDesc').value = '';
+            closeModal('addTermExamModal');
+            renderAll();
+        }
+
+        function deleteTermExam(id) {
+            if (!confirm('Delete this term exam?')) return;
+            const e = termExams.find(x => x.id === id);
+            termExams = termExams.filter(x => x.id !== id);
+            termExamScores = termExamScores.filter(es => es.termExamId !== id);
+            if (e) logActivity('Deleted term exam: ' + e.title);
+            renderAll();
+        }
+
+        function editTermExam(id) {
+            const exam = termExams.find(e => e.id === id);
+            if (!exam) return;
+            document.getElementById('editTermExamId').value = id;
+            document.getElementById('editTermExamTitle').value = exam.title;
+            document.getElementById('editTermExamDate').value = exam.date || '';
+            document.getElementById('editTermExamTotal').value = exam.totalPoints || '';
+            document.getElementById('editTermExamDesc').value = exam.desc || '';
+            populateClassSelect('editTermExamClass');
+            const sel = document.getElementById('editTermExamClass');
+            for (let i = 0; i < sel.options.length; i++) {
+                if (sel.options[i].value === exam.classId) {
+                    sel.selectedIndex = i;
+                    break;
+                }
+            }
+            openModal('editTermExamModal');
+        }
+
+        function updateTermExam() {
+            const id = document.getElementById('editTermExamId').value;
+            const title = document.getElementById('editTermExamTitle').value.trim();
+            const classId = document.getElementById('editTermExamClass').value;
+            const date = document.getElementById('editTermExamDate').value;
+            const total = parseInt(document.getElementById('editTermExamTotal').value);
+            const desc = document.getElementById('editTermExamDesc').value.trim();
+            if (!title) { alert('Enter a title.'); return; }
+            if (!classId) { alert('Select a class.'); return; }
+            if (!date) { alert('Pick a date.'); return; }
+            if (isNaN(total) || total < 1) { alert('Enter total points (minimum 1).'); return; }
+            const exam = termExams.find(e => e.id === id);
+            if (!exam) return;
+            exam.title = title;
+            exam.classId = classId;
+            exam.date = date;
+            exam.totalPoints = total;
+            exam.desc = desc;
+            logActivity('Updated term exam: ' + title);
+            closeModal('editTermExamModal');
+            renderAll();
+        }
+
+        // ── Score submission functions ──
+        function submitQuizScore() {
+            const quizId = document.getElementById('quizScoreQuizSelect').value;
+            const studentId = document.getElementById('quizScoreStudentSelect').value;
+            const score = parseFloat(document.getElementById('quizScoreInput').value);
+            if (!quizId) { alert('Select a quiz.'); return; }
+            if (!studentId) { alert('Select a student.'); return; }
+            if (isNaN(score) || score < 0) { alert('Enter a valid score.'); return; }
+            const quiz = quizzes.find(q => q.id === quizId);
+            if (score > quiz.totalPoints) {
+                alert('Score cannot exceed total points (' + quiz.totalPoints + ').');
                 return;
             }
-            assignments.forEach(a => {
-                students.forEach(s => {
-                    if (s.classId === a.classId) {
-                        if (Math.random() < 0.7) {
-                            addGrade(s.id, a.id, randomScore());
-                        }
-                    }
-                });
-            });
-            logActivity('Generated sample grades');
+            quizScores = quizScores.filter(qs => !(qs.quizId === quizId && qs.studentId === studentId));
+            quizScores.push({ id: uid(), quizId, studentId, score });
+            const student = students.find(s => s.id === studentId);
+            logActivity('Recorded quiz score: ' + (student ? student.name : '') + ' → ' + quiz.title + ' = ' + score + '/' +
+                quiz.totalPoints);
+            document.getElementById('quizScoreInput').value = '';
+            closeModal('addQuizScoreModal');
+            renderAll();
+        }
+
+        function submitUnitTestScore() {
+            const testId = document.getElementById('unitTestScoreTestSelect').value;
+            const studentId = document.getElementById('unitTestScoreStudentSelect').value;
+            const score = parseFloat(document.getElementById('unitTestScoreInput').value);
+            if (!testId) { alert('Select a unit test.'); return; }
+            if (!studentId) { alert('Select a student.'); return; }
+            if (isNaN(score) || score < 0) { alert('Enter a valid score.'); return; }
+            const test = unitTests.find(t => t.id === testId);
+            if (score > test.totalPoints) {
+                alert('Score cannot exceed total points (' + test.totalPoints + ').');
+                return;
+            }
+            unitTestScores = unitTestScores.filter(us => !(us.unitTestId === testId && us.studentId === studentId));
+            unitTestScores.push({ id: uid(), unitTestId: testId, studentId, score });
+            const student = students.find(s => s.id === studentId);
+            logActivity('Recorded unit test score: ' + (student ? student.name : '') + ' → ' + test.title + ' = ' + score +
+                '/' + test.totalPoints);
+            document.getElementById('unitTestScoreInput').value = '';
+            closeModal('addUnitTestScoreModal');
+            renderAll();
+        }
+
+        function submitTermExamScore() {
+            const examId = document.getElementById('termExamScoreExamSelect').value;
+            const studentId = document.getElementById('termExamScoreStudentSelect').value;
+            const score = parseFloat(document.getElementById('termExamScoreInput').value);
+            if (!examId) { alert('Select a term exam.'); return; }
+            if (!studentId) { alert('Select a student.'); return; }
+            if (isNaN(score) || score < 0) { alert('Enter a valid score.'); return; }
+            const exam = termExams.find(e => e.id === examId);
+            if (score > exam.totalPoints) {
+                alert('Score cannot exceed total points (' + exam.totalPoints + ').');
+                return;
+            }
+            termExamScores = termExamScores.filter(es => !(es.termExamId === examId && es.studentId === studentId));
+            termExamScores.push({ id: uid(), termExamId: examId, studentId, score });
+            const student = students.find(s => s.id === studentId);
+            logActivity('Recorded term exam score: ' + (student ? student.name : '') + ' → ' + exam.title + ' = ' + score +
+                '/' + exam.totalPoints);
+            document.getElementById('termExamScoreInput').value = '';
+            closeModal('addTermExamScoreModal');
+            renderAll();
+        }
+
+        // ── Delete scores ──
+        function deleteQuizScore(quizId, studentId) {
+            if (!confirm('Remove this quiz score?')) return;
+            quizScores = quizScores.filter(qs => !(qs.quizId === quizId && qs.studentId === studentId));
+            logActivity('Removed quiz score');
+            renderAll();
+        }
+
+        function deleteUnitTestScore(unitTestId, studentId) {
+            if (!confirm('Remove this unit test score?')) return;
+            unitTestScores = unitTestScores.filter(us => !(us.unitTestId === unitTestId && us.studentId === studentId));
+            logActivity('Removed unit test score');
+            renderAll();
+        }
+
+        function deleteTermExamScore(termExamId, studentId) {
+            if (!confirm('Remove this term exam score?')) return;
+            termExamScores = termExamScores.filter(es => !(es.termExamId === termExamId && es.studentId === studentId));
+            logActivity('Removed term exam score');
             renderAll();
         }
 
@@ -1469,11 +1939,15 @@
         // ── Clear All Data ──
         function clearAllData() {
             if (confirm("⚠️ Are you sure you want to permanently delete ALL data?\n\nThis action cannot be undone!")) {
-                if (confirm("Final confirmation: Delete all classes, students, assignments, grades, and activity log?")) {
+                if (confirm("Final confirmation: Delete all classes, students, assessments, and scores?")) {
                     classes = [];
                     students = [];
-                    assignments = [];
-                    grades = [];
+                    quizzes = [];
+                    unitTests = [];
+                    termExams = [];
+                    quizScores = [];
+                    unitTestScores = [];
+                    termExamScores = [];
                     activityLog = [];
                     logActivity('All data cleared');
                     renderAll();
@@ -1482,55 +1956,69 @@
             }
         }
 
-        // ── Render ──
+        // ── Render Functions ──
         function renderAll() {
             renderStats();
             renderClasses();
             renderStudents();
-            renderAssignments();
-            renderGrades();
+            renderGradebook();
+            renderGradePage('Grade 9');
+            renderGradePage('Grade 10');
+            renderGradePage('Grade 11');
+            renderGradePage('Cambridge');
             renderActivity();
+
+            // Populate dropdowns
             populateClassSelect('newStudentClass');
-            populateClassSelect('newAssignmentClass');
             populateClassSelect('editStudentClass');
-            populateClassSelect('editAssignmentClass');
+            populateClassSelect('newQuizClass');
+            populateClassSelect('newUnitTestClass');
+            populateClassSelect('newTermExamClass');
+            populateClassSelect('editQuizClass');
+            populateClassSelect('editUnitTestClass');
+            populateClassSelect('editTermExamClass');
+
+            // Update class filter in gradebook
+            const filterSel = document.getElementById('gradeFilterClass');
+            const currentVal = filterSel.value;
+            filterSel.innerHTML = '<option value="all">All Classes</option>';
+            classes.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.textContent = c.name + ' (' + c.level + ')';
+                filterSel.appendChild(opt);
+            });
+            if (currentVal) filterSel.value = currentVal;
         }
 
         function renderStats() {
             document.getElementById('statStudents').textContent = students.length;
-            document.getElementById('statAssignments').textContent = assignments.length;
-            const allScores = grades.map(g => g.score);
-            const avg = allScores.length ? (allScores.reduce((a, b) => a + b, 0) / allScores.length) : 0;
-            document.getElementById('statAvgGrade').textContent = allScores.length ? avg.toFixed(1) + '%' : '—';
-            let pending = 0;
-            assignments.forEach(a => {
-                const cls = classes.find(c => c.id === a.classId);
-                if (!cls) return;
-                const enrolled = students.filter(s => s.classId === a.classId).length;
-                const subs = grades.filter(g => g.assignmentId === a.id).length;
-                if (subs < enrolled) pending += (enrolled - subs);
-            });
-            document.getElementById('statPending').textContent = pending;
+            document.getElementById('statQuizzes').textContent = quizzes.length;
+            document.getElementById('statUnitTests').textContent = unitTests.length;
+            document.getElementById('statTermExams').textContent = termExams.length;
         }
 
         function renderClasses() {
             const tbody = document.getElementById('classTableBody');
             if (classes.length === 0) {
                 tbody.innerHTML =
-                    '<tr><td colspan="5" class="text-center text-muted" style="padding:24px 0;">No classes yet. Create one!</td></tr>';
+                    '<tr><td colspan="7" class="text-center text-muted" style="padding:24px 0;">No classes yet. Create one!</td></tr>';
                 return;
             }
             tbody.innerHTML = classes.map(c => {
                 const studentCount = students.filter(s => s.classId === c.id).length;
-                const assignCount = assignments.filter(a => a.classId === c.id).length;
-                const classGrades = grades.filter(g => g.classId === c.id);
-                const avg = classGrades.length ? (classGrades.reduce((a, b) => a + b.score, 0) / classGrades.length) : 0;
-                const avgStr = classGrades.length ? avg.toFixed(1) + '%' : '—';
+                const quizCount = quizzes.filter(q => q.classId === c.id).length;
+                const unitTestCount = unitTests.filter(t => t.classId === c.id).length;
+                const termExamCount = termExams.filter(e => e.classId === c.id).length;
+                const avg = getClassAverage(c.id);
+                const avgStr = avg !== null ? avg.toFixed(1) + '%' : '—';
                 return `<tr>
               <td><span class="fw-600">${c.name}</span></td>
               <td><span class="badge badge-blue">${c.level}</span></td>
               <td>${studentCount}</td>
-              <td>${assignCount}</td>
+              <td>${quizCount}</td>
+              <td>${unitTestCount}</td>
+              <td>${termExamCount}</td>
               <td>${avgStr}</td>
             </tr>`;
             }).join('');
@@ -1545,13 +2033,10 @@
             }
             tbody.innerHTML = students.map(s => {
                 const cls = classes.find(c => c.id === s.classId);
-                const studentGrades = grades.filter(g => g.studentId === s.id);
-                const avg = studentGrades.length ? (studentGrades.reduce((a, b) => a + b.score, 0) / studentGrades
-                .length) : 0;
-                const gradeInfo = studentGrades.length ? gradeLetter(avg) : null;
-                const avgDisplay = studentGrades.length ? avg.toFixed(0) + '%' : '—';
-                
-                // Determine status and badge class
+                const avg = getStudentAvg(s.id);
+                const avgDisplay = avg !== null ? avg.toFixed(0) + '%' : '—';
+                const gradeInfo = avg !== null ? gradeLetter(avg) : null;
+
                 let statusText, statusBadgeClass;
                 if (s.status) {
                     statusText = s.status;
@@ -1572,8 +2057,7 @@
                             statusBadgeClass = 'badge-gray';
                     }
                 } else {
-                    // Automatic calculation
-                    if (studentGrades.length === 0) {
+                    if (avg === null) {
                         statusText = 'No grades';
                         statusBadgeClass = 'badge-gray';
                     } else if (avg >= 70) {
@@ -1601,58 +2085,208 @@
             }).join('');
         }
 
-        function renderAssignments() {
-            const tbody = document.getElementById('assignmentTableBody');
-            if (assignments.length === 0) {
-                tbody.innerHTML =
-                    '<tr><td colspan="6" class="text-center text-muted" style="padding:24px 0;">No assignments yet.</td></tr>';
-                return;
+        function renderGradePage(level) {
+            const pageId = 'page-grade-' + level.replace(' ', '-').toLowerCase();
+            const container = document.getElementById(pageId);
+            if (!container) return;
+
+            const gradeClasses = getClassesByLevel(level);
+            const classIds = gradeClasses.map(c => c.id);
+
+            // Update badge
+            const badge = container.querySelector('.section-header .badge');
+            if (badge) badge.textContent = gradeClasses.length + ' classes';
+
+            // Quizzes
+            const quizTable = document.getElementById(pageId.replace('page-', '') + '-quiz-table');
+            if (quizTable) {
+                const gradeQuizzes = quizzes.filter(q => classIds.includes(q.classId));
+                if (gradeQuizzes.length === 0) {
+                    quizTable.innerHTML =
+                        '<tr><td colspan="7" class="text-center text-muted" style="padding:24px 0;">No quizzes for this grade.</td></tr>';
+                } else {
+                    quizTable.innerHTML = gradeQuizzes.map(q => {
+                        const cls = classes.find(c => c.id === q.classId);
+                        const enrolled = students.filter(s => s.classId === q.classId).length;
+                        const scores = quizScores.filter(qs => qs.quizId === q.id);
+                        const avg = scores.length ? (scores.reduce((a, b) => a + b.score, 0) / scores.length)
+                            .toFixed(1) : '—';
+                        const scoreDisplay = scores.length ? avg + '/' + q.totalPoints : '—';
+                        const studentsWithScores = new Set(scores.map(qs => qs.studentId)).size;
+                        return `<tr>
+                      <td><span class="fw-600">${q.title}</span></td>
+                      <td>${cls ? cls.name : '—'}</td>
+                      <td>${formatDate(q.date)}</td>
+                      <td><span class="badge badge-blue">${q.totalPoints}</span></td>
+                      <td>${studentsWithScores}/${enrolled}</td>
+                      <td>${scoreDisplay}</td>
+                      <td>
+                        <button class="btn btn-primary btn-sm" onclick="editQuiz('${q.id}')" style="margin-right:4px;"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteQuiz('${q.id}')"><i class="fas fa-trash"></i></button>
+                      </td>
+                    </tr>`;
+                    }).join('');
+                }
             }
-            tbody.innerHTML = assignments.map(a => {
-                const cls = classes.find(c => c.id === a.classId);
-                const enrolled = students.filter(s => s.classId === a.classId).length;
-                const submitted = grades.filter(g => g.assignmentId === a.id).length;
-                const status = submitted === 0 ? 'Not Started' : (submitted < enrolled ? 'In Progress' : 'Complete');
-                const badgeCls = status === 'Complete' ? 'badge-green' : (status === 'In Progress' ? 'badge-yellow' :
-                    'badge-gray');
-                return `<tr>
-              <td><span class="fw-600">${a.title}</span></td>
-              <td>${cls ? cls.name : '—'}</td>
-              <td>${formatDate(a.due)}</td>
-              <td><span class="badge ${badgeCls}">${status}</span></td>
-              <td>${submitted}/${enrolled}</td>
-              <td>
-                <button class="btn btn-primary btn-sm" onclick="editAssignment('${a.id}')" style="margin-right:4px;"><i class="fas fa-edit"></i></button>
-                <button class="btn btn-danger btn-sm" onclick="deleteAssignment('${a.id}')"><i class="fas fa-trash"></i></button>
-              </td>
-            </tr>`;
-            }).join('');
+
+            // Unit Tests
+            const unitTestTable = document.getElementById(pageId.replace('page-', '') + '-unit-test-table');
+            if (unitTestTable) {
+                const gradeTests = unitTests.filter(t => classIds.includes(t.classId));
+                if (gradeTests.length === 0) {
+                    unitTestTable.innerHTML =
+                        '<tr><td colspan="7" class="text-center text-muted" style="padding:24px 0;">No unit tests for this grade.</td></tr>';
+                } else {
+                    unitTestTable.innerHTML = gradeTests.map(t => {
+                        const cls = classes.find(c => c.id === t.classId);
+                        const enrolled = students.filter(s => s.classId === t.classId).length;
+                        const scores = unitTestScores.filter(us => us.unitTestId === t.id);
+                        const avg = scores.length ? (scores.reduce((a, b) => a + b.score, 0) / scores.length)
+                            .toFixed(1) : '—';
+                        const scoreDisplay = scores.length ? avg + '/' + t.totalPoints : '—';
+                        const studentsWithScores = new Set(scores.map(us => us.studentId)).size;
+                        return `<tr>
+                      <td><span class="fw-600">${t.title}</span></td>
+                      <td>${cls ? cls.name : '—'}</td>
+                      <td>${formatDate(t.date)}</td>
+                      <td><span class="badge badge-blue">${t.totalPoints}</span></td>
+                      <td>${studentsWithScores}/${enrolled}</td>
+                      <td>${scoreDisplay}</td>
+                      <td>
+                        <button class="btn btn-primary btn-sm" onclick="editUnitTest('${t.id}')" style="margin-right:4px;"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteUnitTest('${t.id}')"><i class="fas fa-trash"></i></button>
+                      </td>
+                    </tr>`;
+                    }).join('');
+                }
+            }
+
+            // Term Exams
+            const examTable = document.getElementById(pageId.replace('page-', '') + '-exam-table');
+            if (examTable) {
+                const gradeExams = termExams.filter(e => classIds.includes(e.classId));
+                if (gradeExams.length === 0) {
+                    examTable.innerHTML =
+                        '<tr><td colspan="7" class="text-center text-muted" style="padding:24px 0;">No term exams for this grade.</td></tr>';
+                } else {
+                    examTable.innerHTML = gradeExams.map(e => {
+                        const cls = classes.find(c => c.id === e.classId);
+                        const enrolled = students.filter(s => s.classId === e.classId).length;
+                        const scores = termExamScores.filter(es => es.termExamId === e.id);
+                        const avg = scores.length ? (scores.reduce((a, b) => a + b.score, 0) / scores.length)
+                            .toFixed(1) : '—';
+                        const scoreDisplay = scores.length ? avg + '/' + e.totalPoints : '—';
+                        const studentsWithScores = new Set(scores.map(es => es.studentId)).size;
+                        return `<tr>
+                      <td><span class="fw-600">${e.title}</span></td>
+                      <td>${cls ? cls.name : '—'}</td>
+                      <td>${formatDate(e.date)}</td>
+                      <td><span class="badge badge-blue">${e.totalPoints}</span></td>
+                      <td>${studentsWithScores}/${enrolled}</td>
+                      <td>${scoreDisplay}</td>
+                      <td>
+                        <button class="btn btn-primary btn-sm" onclick="editTermExam('${e.id}')" style="margin-right:4px;"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteTermExam('${e.id}')"><i class="fas fa-trash"></i></button>
+                      </td>
+                    </tr>`;
+                    }).join('');
+                }
+            }
         }
 
-        function renderGrades() {
-            const tbody = document.getElementById('gradeTableBody');
-            if (grades.length === 0) {
+        function renderGradebook() {
+            const tbody = document.getElementById('gradebookTableBody');
+            const filterClass = document.getElementById('gradeFilterClass').value;
+
+            let entries = [];
+
+            // Quizzes
+            quizScores.forEach(qs => {
+                const student = students.find(s => s.id === qs.studentId);
+                const quiz = quizzes.find(q => q.id === qs.quizId);
+                if (!student || !quiz) return;
+                if (filterClass !== 'all' && student.classId !== filterClass) return;
+                const pct = (qs.score / quiz.totalPoints) * 100;
+                const info = gradeLetter(pct);
+                entries.push({
+                    studentName: student.name,
+                    className: classes.find(c => c.id === student.classId)?.name || '—',
+                    assessmentTitle: quiz.title,
+                    type: 'Quiz',
+                    typeBadge: 'badge-purple',
+                    scoreDisplay: qs.score + '/' + quiz.totalPoints,
+                    grade: info.letter,
+                    gradeClass: info.cls,
+                    date: quiz.date,
+                    deleteHandler: `deleteQuizScore('${qs.quizId}','${qs.studentId}')`
+                });
+            });
+
+            // Unit Tests
+            unitTestScores.forEach(us => {
+                const student = students.find(s => s.id === us.studentId);
+                const test = unitTests.find(t => t.id === us.unitTestId);
+                if (!student || !test) return;
+                if (filterClass !== 'all' && student.classId !== filterClass) return;
+                const pct = (us.score / test.totalPoints) * 100;
+                const info = gradeLetter(pct);
+                entries.push({
+                    studentName: student.name,
+                    className: classes.find(c => c.id === student.classId)?.name || '—',
+                    assessmentTitle: test.title,
+                    type: 'Unit Test',
+                    typeBadge: 'badge-green',
+                    scoreDisplay: us.score + '/' + test.totalPoints,
+                    grade: info.letter,
+                    gradeClass: info.cls,
+                    date: test.date,
+                    deleteHandler: `deleteUnitTestScore('${us.unitTestId}','${us.studentId}')`
+                });
+            });
+
+            // Term Exams
+            termExamScores.forEach(es => {
+                const student = students.find(s => s.id === es.studentId);
+                const exam = termExams.find(e => e.id === es.termExamId);
+                if (!student || !exam) return;
+                if (filterClass !== 'all' && student.classId !== filterClass) return;
+                const pct = (es.score / exam.totalPoints) * 100;
+                const info = gradeLetter(pct);
+                entries.push({
+                    studentName: student.name,
+                    className: classes.find(c => c.id === student.classId)?.name || '—',
+                    assessmentTitle: exam.title,
+                    type: 'Term Exam',
+                    typeBadge: 'badge-red',
+                    scoreDisplay: es.score + '/' + exam.totalPoints,
+                    grade: info.letter,
+                    gradeClass: info.cls,
+                    date: exam.date,
+                    deleteHandler: `deleteTermExamScore('${es.termExamId}','${es.studentId}')`
+                });
+            });
+
+            entries.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+            if (entries.length === 0) {
                 tbody.innerHTML =
-                    '<tr><td colspan="6" class="text-center text-muted" style="padding:24px 0;">No grades recorded.</td></tr>';
+                    '<tr><td colspan="7" class="text-center text-muted" style="padding:24px 0;">No grades recorded.</td></tr>';
                 return;
             }
-            const sorted = [...grades].reverse();
-            tbody.innerHTML = sorted.map(g => {
-                const student = students.find(s => s.id === g.studentId);
-                const assignment = assignments.find(a => a.id === g.assignmentId);
-                const cls = classes.find(c => c.id === g.classId);
-                const info = gradeLetter(g.score);
-                return `<tr>
-              <td>${student ? student.name : '—'}</td>
-              <td>${cls ? cls.name : '—'}</td>
-              <td>${assignment ? assignment.title : '—'}</td>
-              <td><span class="fw-600">${g.score}%</span></td>
-              <td><span class="grade ${info.cls}">${info.letter}</span></td>
+
+            tbody.innerHTML = entries.map(e => `
+            <tr>
+              <td><span class="fw-600">${e.studentName}</span></td>
+              <td>${e.className}</td>
+              <td>${e.assessmentTitle}</td>
+              <td><span class="badge ${e.typeBadge}">${e.type}</span></td>
+              <td><span class="fw-600">${e.scoreDisplay}</span></td>
+              <td><span class="grade ${e.gradeClass}">${e.grade}</span></td>
               <td>
-                <button class="btn btn-danger btn-sm" onclick="deleteGrade('${g.id}')"><i class="fas fa-trash"></i></button>
+                <button class="btn btn-danger btn-sm" onclick="${e.deleteHandler}"><i class="fas fa-trash"></i></button>
               </td>
-            </tr>`;
-            }).join('');
+            </tr>
+          `).join('');
         }
 
         function renderActivity() {
@@ -1669,49 +2303,154 @@
             }).join('');
         }
 
-        // ── Seed with sample data ──
-        function seedSampleData() {
-            if (classes.length > 0) return;
+        // ── Generate Sample Data ──
+        function generateSampleData() {
+            if (classes.length === 0) {
+                alert('Please create a class first.');
+                return;
+            }
 
-            const c1 = { id: uid(), name: 'Grade 9 Mathematics', level: 'Grade 9', students: [], assignments: [] };
-            const c2 = { id: uid(), name: 'Grade 10 Mathematics', level: 'Grade 10', students: [], assignments: [] };
-            const c3 = { id: uid(), name: 'Cambridge IGCSE', level: 'Cambridge', students: [], assignments: [] };
-            classes.push(c1, c2, c3);
+            // Add sample students if none
+            if (students.length === 0) {
+                const classIds = classes.map(c => c.id);
+                classIds.forEach(cid => {
+                    const cls = classes.find(c => c.id === cid);
+                    const names = ['Emma', 'Liam', 'Sophia', 'Noah', 'Ava', 'Ethan', 'Mia', 'James'];
+                    const surnames = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis'];
+                    for (let i = 0; i < 3; i++) {
+                        const name = names[i % names.length] + ' ' + surnames[i % surnames.length];
+                        students.push({ id: uid(), name, classId: cid, status: null });
+                    }
+                });
+                logActivity('Added sample students');
+            }
+
+            // Add sample assessments if none
+            const classIds = classes.map(c => c.id);
+            classIds.forEach(cid => {
+                const cls = classes.find(c => c.id === cid);
+                if (quizzes.filter(q => q.classId === cid).length === 0) {
+                    const q = { id: uid(), title: 'Quiz 1', classId: cid, date: today(), totalPoints: 20,
+                        desc: 'Sample quiz' };
+                    quizzes.push(q);
+                }
+                if (unitTests.filter(t => t.classId === cid).length === 0) {
+                    const t = { id: uid(), title: 'Unit Test 1', classId: cid, date: today(), totalPoints: 50,
+                        desc: 'Sample unit test' };
+                    unitTests.push(t);
+                }
+                if (termExams.filter(e => e.classId === cid).length === 0) {
+                    const e = { id: uid(), title: 'Term Exam 1', classId: cid, date: today(), totalPoints: 100,
+                        desc: 'Sample term exam' };
+                    termExams.push(e);
+                }
+            });
+
+            // Generate random scores
+            const allStudents = students;
+            quizzes.forEach(q => {
+                allStudents.forEach(s => {
+                    if (s.classId === q.classId && Math.random() < 0.7) {
+                        const score = randomScore(Math.floor(q.totalPoints * 0.4), q.totalPoints);
+                        quizScores = quizScores.filter(qs => !(qs.quizId === q.id && qs.studentId === s.id));
+                        quizScores.push({ id: uid(), quizId: q.id, studentId: s.id, score });
+                    }
+                });
+            });
+            unitTests.forEach(t => {
+                allStudents.forEach(s => {
+                    if (s.classId === t.classId && Math.random() < 0.7) {
+                        const score = randomScore(Math.floor(t.totalPoints * 0.4), t.totalPoints);
+                        unitTestScores = unitTestScores.filter(us => !(us.unitTestId === t.id && us.studentId === s
+                        .id));
+                        unitTestScores.push({ id: uid(), unitTestId: t.id, studentId: s.id, score });
+                    }
+                });
+            });
+            termExams.forEach(e => {
+                allStudents.forEach(s => {
+                    if (s.classId === e.classId && Math.random() < 0.7) {
+                        const score = randomScore(Math.floor(e.totalPoints * 0.4), e.totalPoints);
+                        termExamScores = termExamScores.filter(es => !(es.termExamId === e.id && es.studentId === s
+                        .id));
+                        termExamScores.push({ id: uid(), termExamId: e.id, studentId: s.id, score });
+                    }
+                });
+            });
+
+            logActivity('Generated sample data');
+            renderAll();
+        }
+
+        // ── Seed initial data ──
+        function seedInitialData() {
+            if (classes.length > 0) return;
+            const c1 = { id: uid(), name: 'Grade 9A', level: 'Grade 9' };
+            const c2 = { id: uid(), name: 'Grade 9B', level: 'Grade 9' };
+            const c3 = { id: uid(), name: 'Grade 10A', level: 'Grade 10' };
+            const c4 = { id: uid(), name: 'Grade 10B', level: 'Grade 10' };
+            const c5 = { id: uid(), name: 'Grade 11A', level: 'Grade 11' };
+            const c6 = { id: uid(), name: 'Cambridge AS', level: 'Cambridge' };
+            classes.push(c1, c2, c3, c4, c5, c6);
 
             const s1 = { id: uid(), name: 'Mia Chen', classId: c1.id, status: null };
             const s2 = { id: uid(), name: 'Liam O\'Brien', classId: c1.id, status: null };
-            const s3 = { id: uid(), name: 'Sophia Patel', classId: c2.id, status: null };
-            const s4 = { id: uid(), name: 'Noah Kim', classId: c2.id, status: null };
-            const s5 = { id: uid(), name: 'Ava Martinez', classId: c3.id, status: null };
-            const s6 = { id: uid(), name: 'Ethan Williams', classId: c3.id, status: null };
+            const s3 = { id: uid(), name: 'Sophia Patel', classId: c3.id, status: null };
+            const s4 = { id: uid(), name: 'Noah Kim', classId: c3.id, status: null };
+            const s5 = { id: uid(), name: 'Ava Martinez', classId: c5.id, status: null };
+            const s6 = { id: uid(), name: 'Ethan Williams', classId: c6.id, status: null };
             students.push(s1, s2, s3, s4, s5, s6);
 
-            const a1 = { id: uid(), title: 'Algebra Basics Quiz', classId: c1.id, due: '2026-09-10',
-                desc: 'Linear equations and inequalities.', submissions: 0 };
-            const a2 = { id: uid(), title: 'Geometry Proofs', classId: c1.id, due: '2026-09-17',
-                desc: 'Triangle congruence proofs.', submissions: 0 };
-            const a3 = { id: uid(), title: 'Quadratic Equations', classId: c2.id, due: '2026-09-22',
-                desc: 'Solving quadratics by factoring.', submissions: 0 };
-            const a4 = { id: uid(), title: 'Trigonometry Introduction', classId: c2.id, due: '2026-09-30',
-                desc: 'Sine, cosine, tangent ratios.', submissions: 0 };
-            const a5 = { id: uid(), title: 'Differentiation Basics', classId: c3.id, due: '2026-10-05',
-                desc: 'First principles and rules.', submissions: 0 };
-            const a6 = { id: uid(), title: 'Integration Practice', classId: c3.id, due: '2026-10-12',
-                desc: 'Definite and indefinite integrals.', submissions: 0 };
-            assignments.push(a1, a2, a3, a4, a5, a6);
+            const q1 = { id: uid(), title: 'Chapter 1 Quiz', classId: c1.id, date: '2026-09-08', totalPoints: 15,
+                desc: '' };
+            const q2 = { id: uid(), title: 'Chapter 2 Quiz', classId: c3.id, date: '2026-09-15', totalPoints: 20,
+                desc: '' };
+            const q3 = { id: uid(), title: 'Mid-term Quiz', classId: c5.id, date: '2026-09-20', totalPoints: 25,
+                desc: '' };
+            const q4 = { id: uid(), title: 'Trig Quiz', classId: c6.id, date: '2026-09-28', totalPoints: 15, desc: '' };
+            quizzes.push(q1, q2, q3, q4);
 
-            addGrade(s1.id, a1.id, 85);
-            addGrade(s1.id, a2.id, 78);
-            addGrade(s2.id, a1.id, 92);
-            addGrade(s2.id, a2.id, 88);
-            addGrade(s3.id, a3.id, 70);
-            addGrade(s3.id, a4.id, 65);
-            addGrade(s4.id, a3.id, 95);
-            addGrade(s4.id, a4.id, 91);
-            addGrade(s5.id, a5.id, 74);
-            addGrade(s5.id, a6.id, 68);
-            addGrade(s6.id, a5.id, 82);
-            addGrade(s6.id, a6.id, 79);
+            const t1 = { id: uid(), title: 'Unit 1 Test', classId: c1.id, date: '2026-09-12', totalPoints: 50, desc: '' };
+            const t2 = { id: uid(), title: 'Unit 2 Test', classId: c3.id, date: '2026-09-19', totalPoints: 50, desc: '' };
+            const t3 = { id: uid(), title: 'Unit 3 Test', classId: c5.id, date: '2026-09-25', totalPoints: 60, desc: '' };
+            const t4 = { id: uid(), title: 'Unit 4 Test', classId: c6.id, date: '2026-10-02', totalPoints: 60, desc: '' };
+            unitTests.push(t1, t2, t3, t4);
+
+            const e1 = { id: uid(), title: 'Mid-Term Exam', classId: c1.id, date: '2026-10-01', totalPoints: 100,
+                desc: '' };
+            const e2 = { id: uid(), title: 'Mid-Term Exam', classId: c3.id, date: '2026-10-05', totalPoints: 100,
+                desc: '' };
+            const e3 = { id: uid(), title: 'Mid-Term Exam', classId: c5.id, date: '2026-10-10', totalPoints: 100,
+                desc: '' };
+            const e4 = { id: uid(), title: 'Mid-Term Exam', classId: c6.id, date: '2026-10-12', totalPoints: 100,
+                desc: '' };
+            termExams.push(e1, e2, e3, e4);
+
+            const allStudents = [s1, s2, s3, s4, s5, s6];
+            quizzes.forEach(q => {
+                allStudents.forEach(s => {
+                    if (s.classId === q.classId && Math.random() < 0.7) {
+                        const score = randomScore(Math.floor(q.totalPoints * 0.4), q.totalPoints);
+                        quizScores.push({ id: uid(), quizId: q.id, studentId: s.id, score });
+                    }
+                });
+            });
+            unitTests.forEach(t => {
+                allStudents.forEach(s => {
+                    if (s.classId === t.classId && Math.random() < 0.7) {
+                        const score = randomScore(Math.floor(t.totalPoints * 0.4), t.totalPoints);
+                        unitTestScores.push({ id: uid(), unitTestId: t.id, studentId: s.id, score });
+                    }
+                });
+            });
+            termExams.forEach(e => {
+                allStudents.forEach(s => {
+                    if (s.classId === e.classId && Math.random() < 0.7) {
+                        const score = randomScore(Math.floor(e.totalPoints * 0.4), e.totalPoints);
+                        termExamScores.push({ id: uid(), termExamId: e.id, studentId: s.id, score });
+                    }
+                });
+            });
 
             logActivity('Sample data loaded');
             renderAll();
@@ -1722,7 +2461,6 @@
             document.getElementById('sidebar').classList.toggle('open');
         });
 
-        // ── Today's date ──
         document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-US', {
             weekday: 'short',
             month: 'short',
@@ -1730,8 +2468,7 @@
             year: 'numeric'
         });
 
-        // ── Init ──
-        seedSampleData();
+        seedInitialData();
 
         document.addEventListener('click', function(e) {
             const sidebar = document.getElementById('sidebar');
