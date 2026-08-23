@@ -962,7 +962,7 @@
     <div class="modal-overlay" id="editStudentModal">
         <div class="modal">
             <h3><i class="fas fa-user-edit" style="color:var(--primary);margin-right:8px;"></i> Edit Student</h3>
-            <p class="sub">Update student details.</p>
+            <p class="sub">Update student details and status.</p>
             <input type="hidden" id="editStudentId" />
             <div class="form-group">
                 <label>Full Name</label>
@@ -971,6 +971,19 @@
             <div class="form-group">
                 <label>Class</label>
                 <select id="editStudentClass"></select>
+            </div>
+            <div class="form-group">
+                <label>Status</label>
+                <select id="editStudentStatus">
+                    <option value="">Auto (based on grade)</option>
+                    <option value="Excellent">🌟 Excellent</option>
+                    <option value="On Track">✅ On Track</option>
+                    <option value="Needs Support">📚 Needs Support</option>
+                    <option value="At Risk">⚠️ At Risk</option>
+                </select>
+                <p style="font-size:0.75rem; color:var(--gray-500); margin-top:4px;">
+                    <i class="fas fa-info-circle"></i> Select a status to override the automatic calculation, or leave it on "Auto".
+                </p>
             </div>
             <div class="form-actions">
                 <button class="btn btn-outline" onclick="closeModal('editStudentModal')">Cancel</button>
@@ -1142,11 +1155,14 @@
             document.getElementById(id).classList.add('open');
             if (id === 'addStudentModal') populateClassSelect('newStudentClass');
             if (id === 'addAssignmentModal') populateClassSelect('newAssignmentClass');
-            if (id === 'editStudentModal') populateClassSelect('editStudentClass');
+            if (id === 'editStudentModal') {
+                populateClassSelect('editStudentClass');
+                // Populate status dropdown in edit modal
+                // Actual value setting is done in editStudent() function
+            }
             if (id === 'editAssignmentModal') populateClassSelect('editAssignmentClass');
             if (id === 'addGradeModal') {
                 populateGradeDropdowns();
-                // Reset preview
                 const preview = document.getElementById('gradePreviewLetter');
                 preview.textContent = '—';
                 preview.className = 'letter empty';
@@ -1241,7 +1257,7 @@
             const classId = document.getElementById('newStudentClass').value;
             if (!name) { alert('Enter student name.'); return; }
             if (!classId) { alert('Please select a class.'); return; }
-            const newStudent = { id: uid(), name, classId };
+            const newStudent = { id: uid(), name, classId, status: null };
             students.push(newStudent);
             logActivity('Enrolled ' + name);
             document.getElementById('newStudentName').value = '';
@@ -1271,6 +1287,13 @@
                     break;
                 }
             }
+            // Set status dropdown
+            const statusSel = document.getElementById('editStudentStatus');
+            if (student.status) {
+                statusSel.value = student.status;
+            } else {
+                statusSel.value = '';
+            }
             openModal('editStudentModal');
         }
 
@@ -1278,18 +1301,20 @@
             const id = document.getElementById('editStudentId').value;
             const name = document.getElementById('editStudentName').value.trim();
             const classId = document.getElementById('editStudentClass').value;
+            const status = document.getElementById('editStudentStatus').value;
             if (!name) { alert('Enter a name.'); return; }
             if (!classId) { alert('Select a class.'); return; }
             const student = students.find(s => s.id === id);
             if (!student) return;
             student.name = name;
             student.classId = classId;
+            student.status = status === '' ? null : status;
             grades.forEach(g => {
                 if (g.studentId === id) {
                     g.classId = classId;
                 }
             });
-            logActivity('Updated student: ' + name);
+            logActivity('Updated student: ' + name + ' (Status: ' + (student.status || 'Auto') + ')');
             closeModal('editStudentModal');
             renderAll();
         }
@@ -1525,13 +1550,49 @@
                 .length) : 0;
                 const gradeInfo = studentGrades.length ? gradeLetter(avg) : null;
                 const avgDisplay = studentGrades.length ? avg.toFixed(0) + '%' : '—';
-                const status = studentGrades.length ? (avg >= 70 ? 'On Track' : 'Needs Support') : 'No grades';
-                const statusBadge = avg >= 70 ? 'badge-green' : (avg >= 60 ? 'badge-yellow' : 'badge-red');
+                
+                // Determine status and badge class
+                let statusText, statusBadgeClass;
+                if (s.status) {
+                    statusText = s.status;
+                    switch (s.status) {
+                        case 'Excellent':
+                            statusBadgeClass = 'badge-green';
+                            break;
+                        case 'On Track':
+                            statusBadgeClass = 'badge-blue';
+                            break;
+                        case 'Needs Support':
+                            statusBadgeClass = 'badge-yellow';
+                            break;
+                        case 'At Risk':
+                            statusBadgeClass = 'badge-red';
+                            break;
+                        default:
+                            statusBadgeClass = 'badge-gray';
+                    }
+                } else {
+                    // Automatic calculation
+                    if (studentGrades.length === 0) {
+                        statusText = 'No grades';
+                        statusBadgeClass = 'badge-gray';
+                    } else if (avg >= 70) {
+                        statusText = 'On Track';
+                        statusBadgeClass = 'badge-green';
+                    } else if (avg >= 60) {
+                        statusText = 'Needs Support';
+                        statusBadgeClass = 'badge-yellow';
+                    } else {
+                        statusText = 'At Risk';
+                        statusBadgeClass = 'badge-red';
+                    }
+                }
+
                 return `<tr>
               <td><span class="fw-600">${s.name}</span></td>
               <td>${cls ? cls.name : '—'}</td>
               <td>${avgDisplay} ${gradeInfo ? `<span class="grade ${gradeInfo.cls}">${gradeInfo.letter}</span>` : ''}</td>
-              <td><span class="badge ${statusBadge}">${status}</span></td>
+              <td><span class="badge ${statusBadgeClass}">${statusText}</span></td>
               <td>
                 <button class="btn btn-primary btn-sm" onclick="editStudent('${s.id}')" style="margin-right:4px;"><i class="fas fa-edit"></i></button>
                 <button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')"><i class="fas fa-trash"></i></button>
@@ -1617,12 +1678,12 @@
             const c3 = { id: uid(), name: 'Cambridge IGCSE', level: 'Cambridge', students: [], assignments: [] };
             classes.push(c1, c2, c3);
 
-            const s1 = { id: uid(), name: 'Mia Chen', classId: c1.id };
-            const s2 = { id: uid(), name: 'Liam O\'Brien', classId: c1.id };
-            const s3 = { id: uid(), name: 'Sophia Patel', classId: c2.id };
-            const s4 = { id: uid(), name: 'Noah Kim', classId: c2.id };
-            const s5 = { id: uid(), name: 'Ava Martinez', classId: c3.id };
-            const s6 = { id: uid(), name: 'Ethan Williams', classId: c3.id };
+            const s1 = { id: uid(), name: 'Mia Chen', classId: c1.id, status: null };
+            const s2 = { id: uid(), name: 'Liam O\'Brien', classId: c1.id, status: null };
+            const s3 = { id: uid(), name: 'Sophia Patel', classId: c2.id, status: null };
+            const s4 = { id: uid(), name: 'Noah Kim', classId: c2.id, status: null };
+            const s5 = { id: uid(), name: 'Ava Martinez', classId: c3.id, status: null };
+            const s6 = { id: uid(), name: 'Ethan Williams', classId: c3.id, status: null };
             students.push(s1, s2, s3, s4, s5, s6);
 
             const a1 = { id: uid(), title: 'Algebra Basics Quiz', classId: c1.id, due: '2026-09-10',
