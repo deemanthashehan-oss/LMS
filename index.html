@@ -786,7 +786,7 @@
             <div class="card">
                 <div class="card-body">
                     <table>
-                        <thead><tr><th>Name</th><th>Class</th><th>Avg Grade</th><th>Status</th><th></th></tr></thead>
+                        <thead><tr><th>Name</th><th>Class</th><th>Avg Grade</th><th>Status</th><th>Actions</th></tr></thead>
                         <tbody id="studentTableBody">
                             <tr><td colspan="5" class="text-center text-muted" style="padding:24px 0;">No students enrolled.</td></tr>
                         </tbody>
@@ -844,17 +844,15 @@
             <p class="sub">Create a new math class section.</p>
             <div class="form-group">
                 <label>Class Name</label>
-                <input id="newClassName" placeholder="e.g. Algebra II - Period 3" />
+                <input id="newClassName" placeholder="e.g. Grade 10 Math" />
             </div>
             <div class="form-group">
                 <label>Level</label>
                 <select id="newClassLevel">
-                    <option value="Algebra I">Algebra I</option>
-                    <option value="Geometry">Geometry</option>
-                    <option value="Algebra II" selected>Algebra II</option>
-                    <option value="Pre-Calculus">Pre-Calculus</option>
-                    <option value="Calculus">Calculus</option>
-                    <option value="Statistics">Statistics</option>
+                    <option value="Grade 9">Grade 9</option>
+                    <option value="Grade 10">Grade 10</option>
+                    <option value="Grade 11">Grade 11</option>
+                    <option value="Cambridge" selected>Cambridge</option>
                 </select>
             </div>
             <div class="form-actions">
@@ -880,6 +878,27 @@
             <div class="form-actions">
                 <button class="btn btn-outline" onclick="closeModal('addStudentModal')">Cancel</button>
                 <button class="btn btn-primary" onclick="addStudent()">Enroll Student</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Student -->
+    <div class="modal-overlay" id="editStudentModal">
+        <div class="modal">
+            <h3><i class="fas fa-user-edit" style="color:var(--primary);margin-right:8px;"></i> Edit Student</h3>
+            <p class="sub">Update student details.</p>
+            <input type="hidden" id="editStudentId" />
+            <div class="form-group">
+                <label>Full Name</label>
+                <input id="editStudentName" placeholder="Student name" />
+            </div>
+            <div class="form-group">
+                <label>Class</label>
+                <select id="editStudentClass"></select>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-outline" onclick="closeModal('editStudentModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="updateStudent()">Save Changes</button>
             </div>
         </div>
     </div>
@@ -974,6 +993,7 @@
             // Populate class dropdowns
             if (id === 'addStudentModal') populateClassSelect('newStudentClass');
             if (id === 'addAssignmentModal') populateClassSelect('newAssignmentClass');
+            if (id === 'editStudentModal') populateClassSelect('editStudentClass');
         }
 
         function closeModal(id) {
@@ -1045,6 +1065,47 @@
             students = students.filter(st => st.id !== id);
             grades = grades.filter(g => g.studentId !== id);
             if (s) logActivity('Removed student: ' + s.name);
+            renderAll();
+        }
+
+        // Edit student: open modal with data
+        function editStudent(id) {
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+            document.getElementById('editStudentId').value = id;
+            document.getElementById('editStudentName').value = student.name;
+            populateClassSelect('editStudentClass');
+            // set selected class
+            const sel = document.getElementById('editStudentClass');
+            for (let i = 0; i < sel.options.length; i++) {
+                if (sel.options[i].value === student.classId) {
+                    sel.selectedIndex = i;
+                    break;
+                }
+            }
+            openModal('editStudentModal');
+        }
+
+        function updateStudent() {
+            const id = document.getElementById('editStudentId').value;
+            const name = document.getElementById('editStudentName').value.trim();
+            const classId = document.getElementById('editStudentClass').value;
+            if (!name) { alert('Enter a name.'); return; }
+            if (!classId) { alert('Select a class.'); return; }
+            const student = students.find(s => s.id === id);
+            if (!student) return;
+            // If class changed, update grades' classId?
+            const oldClass = student.classId;
+            student.name = name;
+            student.classId = classId;
+            // update grades that belong to this student to new class
+            grades.forEach(g => {
+                if (g.studentId === id) {
+                    g.classId = classId;
+                }
+            });
+            logActivity('Updated student: ' + name);
+            closeModal('editStudentModal');
             renderAll();
         }
 
@@ -1131,6 +1192,7 @@
             // update dropdowns
             populateClassSelect('newStudentClass');
             populateClassSelect('newAssignmentClass');
+            populateClassSelect('editStudentClass');
         }
 
         function renderStats() {
@@ -1195,7 +1257,10 @@
               <td>${cls ? cls.name : '—'}</td>
               <td>${avgDisplay} ${gradeInfo ? `<span class="grade ${gradeInfo.cls}">(${gradeInfo.letter})</span>` : ''}</td>
               <td><span class="badge ${statusBadge}">${status}</span></td>
-              <td><button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')"><i class="fas fa-trash"></i></button></td>
+              <td>
+                <button class="btn btn-primary btn-sm" onclick="editStudent('${s.id}')" style="margin-right:4px;"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-danger btn-sm" onclick="deleteStudent('${s.id}')"><i class="fas fa-trash"></i></button>
+              </td>
             </tr>`;
             }).join('');
         }
@@ -1266,38 +1331,49 @@
         function seedSampleData() {
             if (classes.length > 0) return; // already seeded
 
-            const c1 = { id: uid(), name: 'Algebra II', level: 'Algebra II', students: [], assignments: [] };
-            const c2 = { id: uid(), name: 'Pre-Calculus', level: 'Pre-Calculus', students: [], assignments: [] };
-            classes.push(c1, c2);
+            // Create classes with grade levels
+            const c1 = { id: uid(), name: 'Grade 9 Mathematics', level: 'Grade 9', students: [], assignments: [] };
+            const c2 = { id: uid(), name: 'Grade 10 Mathematics', level: 'Grade 10', students: [], assignments: [] };
+            const c3 = { id: uid(), name: 'Cambridge IGCSE', level: 'Cambridge', students: [], assignments: [] };
+            classes.push(c1, c2, c3);
 
+            // Students
             const s1 = { id: uid(), name: 'Mia Chen', classId: c1.id };
             const s2 = { id: uid(), name: 'Liam O\'Brien', classId: c1.id };
-            const s3 = { id: uid(), name: 'Sophia Patel', classId: c1.id };
+            const s3 = { id: uid(), name: 'Sophia Patel', classId: c2.id };
             const s4 = { id: uid(), name: 'Noah Kim', classId: c2.id };
-            const s5 = { id: uid(), name: 'Ava Martinez', classId: c2.id };
-            students.push(s1, s2, s3, s4, s5);
+            const s5 = { id: uid(), name: 'Ava Martinez', classId: c3.id };
+            const s6 = { id: uid(), name: 'Ethan Williams', classId: c3.id };
+            students.push(s1, s2, s3, s4, s5, s6);
 
-            const a1 = { id: uid(), title: 'Quadratic Equations Quiz', classId: c1.id, due: '2026-09-10',
-                desc: 'Solve 10 quadratic equations.', submissions: 0 };
-            const a2 = { id: uid(), title: 'Polynomial Functions HW', classId: c1.id, due: '2026-09-17',
-                desc: 'Pages 45–48, odd problems.', submissions: 0 };
-            const a3 = { id: uid(), title: 'Trig Identities Exam', classId: c2.id, due: '2026-09-22',
-                desc: 'Chapters 5 & 6.', submissions: 0 };
-            const a4 = { id: uid(), title: 'Limits Introduction', classId: c2.id, due: '2026-09-30',
-                desc: 'Watch video & complete worksheet.', submissions: 0 };
-            assignments.push(a1, a2, a3, a4);
+            // Assignments
+            const a1 = { id: uid(), title: 'Algebra Basics Quiz', classId: c1.id, due: '2026-09-10',
+                desc: 'Linear equations and inequalities.', submissions: 0 };
+            const a2 = { id: uid(), title: 'Geometry Proofs', classId: c1.id, due: '2026-09-17',
+                desc: 'Triangle congruence proofs.', submissions: 0 };
+            const a3 = { id: uid(), title: 'Quadratic Equations', classId: c2.id, due: '2026-09-22',
+                desc: 'Solving quadratics by factoring.', submissions: 0 };
+            const a4 = { id: uid(), title: 'Trigonometry Introduction', classId: c2.id, due: '2026-09-30',
+                desc: 'Sine, cosine, tangent ratios.', submissions: 0 };
+            const a5 = { id: uid(), title: 'Differentiation Basics', classId: c3.id, due: '2026-10-05',
+                desc: 'First principles and rules.', submissions: 0 };
+            const a6 = { id: uid(), title: 'Integration Practice', classId: c3.id, due: '2026-10-12',
+                desc: 'Definite and indefinite integrals.', submissions: 0 };
+            assignments.push(a1, a2, a3, a4, a5, a6);
 
-            // some grades
-            addGrade(s1.id, a1.id, 88);
-            addGrade(s1.id, a2.id, 92);
-            addGrade(s2.id, a1.id, 73);
-            addGrade(s2.id, a2.id, 65);
-            addGrade(s3.id, a1.id, 94);
-            addGrade(s3.id, a2.id, 89);
-            addGrade(s4.id, a3.id, 78);
-            addGrade(s4.id, a4.id, 81);
-            addGrade(s5.id, a3.id, 55);
-            addGrade(s5.id, a4.id, 62);
+            // Sample grades
+            addGrade(s1.id, a1.id, 85);
+            addGrade(s1.id, a2.id, 78);
+            addGrade(s2.id, a1.id, 92);
+            addGrade(s2.id, a2.id, 88);
+            addGrade(s3.id, a3.id, 70);
+            addGrade(s3.id, a4.id, 65);
+            addGrade(s4.id, a3.id, 95);
+            addGrade(s4.id, a4.id, 91);
+            addGrade(s5.id, a5.id, 74);
+            addGrade(s5.id, a6.id, 68);
+            addGrade(s6.id, a5.id, 82);
+            addGrade(s6.id, a6.id, 79);
 
             logActivity('Sample data loaded');
             renderAll();
