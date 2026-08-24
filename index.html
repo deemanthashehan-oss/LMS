@@ -60,7 +60,6 @@
         ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 8px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
 
-        /* ── Sidebar ── */
         .sidebar {
             width: var(--sidebar-width);
             background: var(--gray-900);
@@ -159,7 +158,6 @@
         }
         .sidebar-footer i { color: var(--gray-600); }
 
-        /* ── Main content ── */
         .main {
             margin-left: var(--sidebar-width);
             flex: 1;
@@ -167,7 +165,6 @@
             min-height: 100vh;
         }
 
-        /* ── Top bar ── */
         .topbar {
             display: flex;
             justify-content: space-between;
@@ -215,7 +212,6 @@
             font-size: 1rem;
         }
 
-        /* ── Dashboard stats ── */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -268,7 +264,6 @@
         .icon-wrap.red { background: #fee2e2; color: var(--danger); }
         .icon-wrap.purple { background: #ede9fe; color: #7c3aed; }
 
-        /* ── Section / Cards ── */
         .section-header {
             display: flex;
             justify-content: space-between;
@@ -323,7 +318,6 @@
             background: var(--primary-bg);
         }
 
-        /* ── Table card ── */
         .card {
             background: white;
             border-radius: var(--radius);
@@ -387,7 +381,6 @@
         .grade.d { color: #b91c1c; background: #fee2e2; }
         .grade.f { color: #991b1b; background: #fecaca; }
 
-        /* ── Hidden sections (tabs) ── */
         .page-section { display: none; animation: fadeUp 0.3s ease; }
         .page-section.active { display: block; }
 
@@ -396,7 +389,6 @@
             100% { opacity: 1; transform: translateY(0); }
         }
 
-        /* ── Modal ── */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -469,7 +461,6 @@
         }
         .modal .form-actions .btn { padding: 10px 28px; }
 
-        /* ── Responsive ── */
         .hamburger {
             display: none;
             background: none;
@@ -521,7 +512,6 @@
         .text-muted { color: var(--gray-500); }
         .fw-600 { font-weight: 600; }
 
-        /* Sub-tabs inside medium pages */
         .sub-tabs {
             display: flex;
             gap: 6px;
@@ -722,9 +712,7 @@
             </div>
         </section>
 
-        <!-- ════════════════════════════════════════════════════ -->
-        <!-- PAGE: SINHALA MEDIUM (Dynamic)                     -->
-        <!-- ════════════════════════════════════════════════════════ -->
+        <!-- ─── PAGE: SINHALA MEDIUM ─── -->
         <section id="page-sinhala" class="page-section">
             <div class="section-header">
                 <h2><i class="fas fa-language"></i> Sinhala Medium</h2>
@@ -734,9 +722,7 @@
             <div class="sub-tab-content-container" id="sinhala-grade-content"></div>
         </section>
 
-        <!-- ════════════════════════════════════════════════════ -->
-        <!-- PAGE: ENGLISH MEDIUM (Dynamic)                     -->
-        <!-- ════════════════════════════════════════════════════════ -->
+        <!-- ─── PAGE: ENGLISH MEDIUM ─── -->
         <section id="page-english" class="page-section">
             <div class="section-header">
                 <h2><i class="fas fa-language"></i> English Medium</h2>
@@ -746,9 +732,7 @@
             <div class="sub-tab-content-container" id="english-grade-content"></div>
         </section>
 
-        <!-- ════════════════════════════════════════════════════ -->
-        <!-- PAGE: CAMBRIDGE (Dynamic)                           -->
-        <!-- ════════════════════════════════════════════════════════ -->
+        <!-- ─── PAGE: CAMBRIDGE ─── -->
         <section id="page-cambridge" class="page-section">
             <div class="section-header">
                 <h2><i class="fas fa-graduation-cap"></i> Cambridge</h2>
@@ -1158,7 +1142,11 @@
             return classes.filter(c => c.medium === medium && c.level === level).map(c => c.id);
         }
 
-        function getClassIdsByCategory(medium) {
+        function getClassIdsByLevel(level) {
+            return classes.filter(c => c.level === level).map(c => c.id);
+        }
+
+        function getClassIdsByMedium(medium) {
             return classes.filter(c => c.medium === medium).map(c => c.id);
         }
 
@@ -1211,7 +1199,7 @@
             if (level === 'Cambridge') {
                 mediumGroup.style.display = 'none';
                 cambridgeNote.style.display = 'block';
-                mediumSelect.value = 'English'; // Auto-set to English
+                mediumSelect.value = 'English';
             } else {
                 mediumGroup.style.display = 'block';
                 cambridgeNote.style.display = 'none';
@@ -1269,7 +1257,6 @@
             renderAssessmentTables(medium, grade);
         }
 
-        // ── Cambridge sub-tab switching ──
         function showCambridgeSubTab(tab) {
             const container = document.getElementById('page-cambridge');
             if (!container) return;
@@ -1304,15 +1291,18 @@
 
         // ── Modal controls ──
         function openModal(id, filterMedium, filterLevel) {
-            document.getElementById(id).classList.add('open');
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('open');
+
+            // For add assessment modals, populate class dropdown
+            if (id === 'addQuizModal' || id === 'addUnitTestModal' || id === 'addTermExamModal') {
+                const classSelectId = id.replace('add', 'new').replace('Modal', 'Class');
+                populateClassSelect(classSelectId, filterMedium, filterLevel);
+            }
 
             if (id === 'addStudentModal') populateClassSelect('newStudentClass');
             if (id === 'editStudentModal') populateClassSelect('editStudentClass');
-
-            if (id === 'addQuizModal' || id === 'addUnitTestModal' || id === 'addTermExamModal') {
-                const classSelect = document.getElementById(id.replace('add', 'new').replace('Modal', 'Class'));
-                populateClassSelect(classSelect.id, filterMedium, filterLevel);
-            }
             if (id === 'editQuizModal') populateClassSelect('editQuizClass');
             if (id === 'editUnitTestModal') populateClassSelect('editUnitTestClass');
             if (id === 'editTermExamModal') populateClassSelect('editTermExamClass');
@@ -1321,12 +1311,12 @@
             if (id === 'addUnitTestScoreModal') populateUnitTestScoreDropdowns();
             if (id === 'addTermExamScoreModal') populateTermExamScoreDropdowns();
 
-            // Toggle medium field for Cambridge
             if (id === 'addClassModal') toggleMediumField();
         }
 
         function closeModal(id) {
-            document.getElementById(id).classList.remove('open');
+            const modal = document.getElementById(id);
+            if (modal) modal.classList.remove('open');
         }
 
         document.querySelectorAll('.modal-overlay').forEach(el => {
@@ -1344,13 +1334,14 @@
             if (filterLevel) classList = classList.filter(c => c.level === filterLevel);
 
             if (classList.length === 0) {
-                sel.innerHTML = '<option value="">— No classes —</option>';
+                sel.innerHTML = '<option value="">— No classes available —</option>';
                 return;
             }
             classList.forEach(c => {
                 const opt = document.createElement('option');
                 opt.value = c.id;
-                opt.textContent = c.name + (c.medium ? ' (' + c.medium + ')' : ' (Cambridge)');
+                const label = c.level === 'Cambridge' ? c.name + ' (Cambridge)' : c.name + ' (' + c.medium + ')';
+                opt.textContent = label;
                 sel.appendChild(opt);
             });
         }
@@ -1449,7 +1440,6 @@
             const level = document.getElementById('newClassLevel').value;
             let medium = document.getElementById('newClassMedium').value;
 
-            // If Cambridge, force medium to English
             if (level === 'Cambridge') medium = 'English';
 
             if (!name) { alert('Please enter a class name.'); return; }
@@ -1552,10 +1542,12 @@
             const date = document.getElementById('newQuizDate').value;
             const total = parseInt(document.getElementById('newQuizTotal').value);
             const desc = document.getElementById('newQuizDesc').value.trim();
+
             if (!title) { alert('Enter quiz title.'); return; }
             if (!classId) { alert('Select a class.'); return; }
             if (!date) { alert('Pick a date.'); return; }
             if (isNaN(total) || total < 1) { alert('Enter total points (minimum 1).'); return; }
+
             const newQuiz = { id: uid(), title, classId, date, totalPoints: total, desc };
             quizzes.push(newQuiz);
             logActivity('Created quiz: ' + title);
@@ -1624,10 +1616,12 @@
             const date = document.getElementById('newUnitTestDate').value;
             const total = parseInt(document.getElementById('newUnitTestTotal').value);
             const desc = document.getElementById('newUnitTestDesc').value.trim();
+
             if (!title) { alert('Enter unit test title.'); return; }
             if (!classId) { alert('Select a class.'); return; }
             if (!date) { alert('Pick a date.'); return; }
             if (isNaN(total) || total < 1) { alert('Enter total points (minimum 1).'); return; }
+
             const newTest = { id: uid(), title, classId, date, totalPoints: total, desc };
             unitTests.push(newTest);
             logActivity('Created unit test: ' + title);
@@ -1696,10 +1690,12 @@
             const date = document.getElementById('newTermExamDate').value;
             const total = parseInt(document.getElementById('newTermExamTotal').value);
             const desc = document.getElementById('newTermExamDesc').value.trim();
+
             if (!title) { alert('Enter term exam title.'); return; }
             if (!classId) { alert('Select a class.'); return; }
             if (!date) { alert('Pick a date.'); return; }
             if (isNaN(total) || total < 1) { alert('Enter total points (minimum 1).'); return; }
+
             const newExam = { id: uid(), title, classId, date, totalPoints: total, desc };
             termExams.push(newExam);
             logActivity('Created term exam: ' + title);
@@ -1770,6 +1766,7 @@
             if (!studentId) { alert('Select a student.'); return; }
             if (isNaN(score) || score < 0) { alert('Enter a valid score.'); return; }
             const quiz = quizzes.find(q => q.id === quizId);
+            if (!quiz) { alert('Quiz not found.'); return; }
             if (score > quiz.totalPoints) {
                 alert('Score cannot exceed total points (' + quiz.totalPoints + ').');
                 return;
@@ -1792,6 +1789,7 @@
             if (!studentId) { alert('Select a student.'); return; }
             if (isNaN(score) || score < 0) { alert('Enter a valid score.'); return; }
             const test = unitTests.find(t => t.id === testId);
+            if (!test) { alert('Unit test not found.'); return; }
             if (score > test.totalPoints) {
                 alert('Score cannot exceed total points (' + test.totalPoints + ').');
                 return;
@@ -1814,6 +1812,7 @@
             if (!studentId) { alert('Select a student.'); return; }
             if (isNaN(score) || score < 0) { alert('Enter a valid score.'); return; }
             const exam = termExams.find(e => e.id === examId);
+            if (!exam) { alert('Term exam not found.'); return; }
             if (score > exam.totalPoints) {
                 alert('Score cannot exceed total points (' + exam.totalPoints + ').');
                 return;
@@ -1902,7 +1901,8 @@
             classes.forEach(c => {
                 const opt = document.createElement('option');
                 opt.value = c.id;
-                opt.textContent = c.name + (c.medium ? ' (' + c.medium + ')' : ' (Cambridge)');
+                const label = c.level === 'Cambridge' ? c.name + ' (Cambridge)' : c.name + ' (' + c.medium + ')';
+                opt.textContent = label;
                 filterSel.appendChild(opt);
             });
             if (currentVal) filterSel.value = currentVal;
@@ -2019,7 +2019,7 @@
             if (!container) return;
 
             const grades = ['Grade 9', 'Grade 10', 'Grade 11'];
-            const classIds = getClassIdsByCategory(medium);
+            const classIds = getClassIdsByMedium(medium);
 
             const badge = container.querySelector('.section-header .badge');
             if (badge) badge.textContent = classIds.length + ' classes';
@@ -2082,7 +2082,6 @@
             const badge = container.querySelector('.section-header .badge');
             if (badge) badge.textContent = classIds.length + ' classes';
 
-            // Build tabs: Quizzes, Unit Tests, Term Exams for Cambridge
             const tabsHtml = `
                 <button class="btn active" onclick="showCambridgeSubTab('quizzes')"><i class="fas fa-question-circle"></i> Quizzes</button>
                 <button class="btn" onclick="showCambridgeSubTab('unit-tests')"><i class="fas fa-pencil-alt"></i> Unit Tests</button>
@@ -2513,22 +2512,23 @@
         function seedInitialData() {
             if (classes.length > 0) return;
 
-            // Sinhala Medium classes
+            // Sinhala Medium
             const c1 = { id: uid(), name: 'Grade 9 - Sinhala', medium: 'Sinhala', level: 'Grade 9' };
             const c2 = { id: uid(), name: 'Grade 10 - Sinhala', medium: 'Sinhala', level: 'Grade 10' };
             const c3 = { id: uid(), name: 'Grade 11 - Sinhala', medium: 'Sinhala', level: 'Grade 11' };
 
-            // English Medium classes
+            // English Medium
             const c4 = { id: uid(), name: 'Grade 9 - English', medium: 'English', level: 'Grade 9' };
             const c5 = { id: uid(), name: 'Grade 10 - English', medium: 'English', level: 'Grade 10' };
             const c6 = { id: uid(), name: 'Grade 11 - English', medium: 'English', level: 'Grade 11' };
 
-            // Cambridge classes (only English, no medium selection)
+            // Cambridge
             const c7 = { id: uid(), name: 'Cambridge AS', medium: 'English', level: 'Cambridge' };
             const c8 = { id: uid(), name: 'Cambridge A2', medium: 'English', level: 'Cambridge' };
 
             classes.push(c1, c2, c3, c4, c5, c6, c7, c8);
 
+            // Students
             const s1 = { id: uid(), name: 'Mia Chen', classId: c1.id, status: null };
             const s2 = { id: uid(), name: 'Liam O\'Brien', classId: c4.id, status: null };
             const s3 = { id: uid(), name: 'Sophia Patel', classId: c2.id, status: null };
@@ -2538,6 +2538,7 @@
             const s7 = { id: uid(), name: 'Isabella Garcia', classId: c8.id, status: null };
             students.push(s1, s2, s3, s4, s5, s6, s7);
 
+            // Quizzes
             const q1 = { id: uid(), title: 'Chapter 1 Quiz', classId: c1.id, date: '2026-09-08', totalPoints: 15,
                 desc: '' };
             const q2 = { id: uid(), title: 'Chapter 2 Quiz', classId: c4.id, date: '2026-09-15', totalPoints: 20,
@@ -2549,12 +2550,14 @@
                 desc: '' };
             quizzes.push(q1, q2, q3, q4, q5);
 
+            // Unit Tests
             const t1 = { id: uid(), title: 'Unit 1 Test', classId: c1.id, date: '2026-09-12', totalPoints: 50, desc: '' };
             const t2 = { id: uid(), title: 'Unit 2 Test', classId: c4.id, date: '2026-09-19', totalPoints: 50, desc: '' };
             const t3 = { id: uid(), title: 'Unit 3 Test', classId: c2.id, date: '2026-09-25', totalPoints: 60, desc: '' };
             const t4 = { id: uid(), title: 'Unit 4 Test', classId: c7.id, date: '2026-10-02', totalPoints: 60, desc: '' };
             unitTests.push(t1, t2, t3, t4);
 
+            // Term Exams
             const e1 = { id: uid(), title: 'Mid-Term Exam', classId: c1.id, date: '2026-10-01', totalPoints: 100,
                 desc: '' };
             const e2 = { id: uid(), title: 'Mid-Term Exam', classId: c4.id, date: '2026-10-05', totalPoints: 100,
@@ -2565,6 +2568,7 @@
                 desc: '' };
             termExams.push(e1, e2, e3, e4);
 
+            // Random scores
             const allStudents = [s1, s2, s3, s4, s5, s6, s7];
             quizzes.forEach(q => {
                 allStudents.forEach(s => {
