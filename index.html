@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>MathLMS — Math Class Manager</title>
+    <title>MathLMS — Sinhala/English Medium + Cambridge</title>
 
     <!-- Font Awesome 6 (free) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
@@ -323,28 +323,6 @@
             background: var(--primary-bg);
         }
 
-        /* Sub-tabs inside grade pages */
-        .sub-tabs {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid var(--gray-200);
-            padding-bottom: 10px;
-            flex-wrap: wrap;
-        }
-        .sub-tabs .btn {
-            border-radius: 30px;
-            background: var(--gray-100);
-            color: var(--gray-600);
-            padding: 6px 18px;
-        }
-        .sub-tabs .btn.active {
-            background: var(--primary);
-            color: white;
-        }
-        .sub-tab-content { display: none; animation: fadeUp 0.25s ease; }
-        .sub-tab-content.active { display: block; }
-
         /* ── Table card ── */
         .card {
             background: white;
@@ -393,6 +371,9 @@
         .badge-blue { background: var(--primary-bg); color: var(--primary); }
         .badge-gray { background: var(--gray-200); color: var(--gray-600); }
         .badge-purple { background: #ede9fe; color: #7c3aed; }
+        .badge-sinhala { background: #fce7f3; color: #be185d; }
+        .badge-english { background: #dbeafe; color: #1e40af; }
+        .badge-cambridge { background: #d1fae5; color: #065f46; }
 
         .grade {
             font-weight: 700;
@@ -539,6 +520,30 @@
         .items-center { align-items: center; }
         .text-muted { color: var(--gray-500); }
         .fw-600 { font-weight: 600; }
+
+        /* Sub-tabs inside medium pages */
+        .sub-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--gray-200);
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .sub-tabs .btn, .sub-sub-tabs .btn {
+            border-radius: 30px;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            padding: 6px 18px;
+        }
+        .sub-tabs .btn.active, .sub-sub-tabs .btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        .sub-sub-tab-content { display: none; animation: fadeUp 0.25s ease; }
+        .sub-sub-tab-content.active { display: block; }
+        .sub-tab-content { display: none; animation: fadeUp 0.25s ease; }
+        .sub-tab-content.active { display: block; }
     </style>
 </head>
 <body>
@@ -564,18 +569,17 @@
                 <i class="fas fa-table"></i> Gradebook
             </a>
 
-            <div class="nav-label" style="margin-top:12px;">By Grade</div>
-            <a data-page="grade-9" onclick="navigateTo('grade-9')">
-                <i class="fas fa-layer-group"></i> Grade 9
+            <div class="nav-label" style="margin-top:12px;">By Medium</div>
+            <a data-page="sinhala" onclick="navigateTo('sinhala')">
+                <i class="fas fa-language"></i> Sinhala Medium
             </a>
-            <a data-page="grade-10" onclick="navigateTo('grade-10')">
-                <i class="fas fa-layer-group"></i> Grade 10
+            <a data-page="english" onclick="navigateTo('english')">
+                <i class="fas fa-language"></i> English Medium
             </a>
-            <a data-page="grade-11" onclick="navigateTo('grade-11')">
-                <i class="fas fa-layer-group"></i> Grade 11
-            </a>
-            <a data-page="grade-cambridge" onclick="navigateTo('grade-cambridge')">
-                <i class="fas fa-layer-group"></i> Cambridge
+
+            <div class="nav-label" style="margin-top:12px;">Cambridge</div>
+            <a data-page="cambridge" onclick="navigateTo('cambridge')">
+                <i class="fas fa-graduation-cap"></i> Cambridge
             </a>
 
             <div class="nav-label" style="margin-top:12px;">Tools</div>
@@ -665,9 +669,9 @@
             <div class="card">
                 <div class="card-body">
                     <table>
-                        <thead><tr><th>Class Name</th><th>Level</th><th>Students</th><th>Quizzes</th><th>Unit Tests</th><th>Term Exams</th><th>Avg Grade</th></tr></thead>
+                        <thead><tr><th>Class Name</th><th>Category</th><th>Level</th><th>Students</th><th>Quizzes</th><th>Unit Tests</th><th>Term Exams</th><th>Avg Grade</th></tr></thead>
                         <tbody id="classTableBody">
-                            <tr><td colspan="7" class="text-center text-muted" style="padding:24px 0;">No classes yet. Create one!</td></tr>
+                            <tr><td colspan="8" class="text-center text-muted" style="padding:24px 0;">No classes yet. Create one!</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -692,7 +696,7 @@
             </div>
         </section>
 
-        <!-- ─── PAGE: GRADES (Gradebook) ─── -->
+        <!-- ─── PAGE: GRADEBOOK ─── -->
         <section id="page-gradebook" class="page-section">
             <div class="section-header">
                 <h2><i class="fas fa-table"></i> Gradebook</h2>
@@ -719,177 +723,39 @@
         </section>
 
         <!-- ════════════════════════════════════════════════════ -->
-        <!-- PAGE: GRADE 9                                         -->
+        <!-- PAGE: SINHALA MEDIUM (Dynamic)                     -->
         <!-- ════════════════════════════════════════════════════════ -->
-        <section id="page-grade-9" class="page-section">
+        <section id="page-sinhala" class="page-section">
             <div class="section-header">
-                <h2><i class="fas fa-layer-group"></i> Grade 9</h2>
-                <span id="grade9-classes-badge" class="badge badge-blue">0 classes</span>
+                <h2><i class="fas fa-language"></i> Sinhala Medium</h2>
+                <span id="sinhala-classes-badge" class="badge badge-sinhala">0 classes</span>
             </div>
-            <div class="sub-tabs">
-                <button class="btn active" onclick="showGradeSubTab('grade-9', 'quizzes')"><i class="fas fa-question-circle"></i> Quizzes</button>
-                <button class="btn" onclick="showGradeSubTab('grade-9', 'unit-tests')"><i class="fas fa-pencil-alt"></i> Unit Tests</button>
-                <button class="btn" onclick="showGradeSubTab('grade-9', 'exams')"><i class="fas fa-check-double"></i> Term Exams</button>
-            </div>
-
-            <!-- Grade 9 Quizzes -->
-            <div id="grade-9-quizzes" class="sub-tab-content active">
-                <div class="section-header" style="margin-top:0;">
-                    <h3 style="font-size:1rem;">Quizzes</h3>
-                    <button class="btn btn-primary btn-sm" onclick="openModal('addQuizModal', 'Grade 9')"><i class="fas fa-plus"></i> Add Quiz</button>
-                </div>
-                <div class="card">
-                    <div class="card-body">
-                        <table>
-                            <thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead>
-                            <tbody id="grade9-quiz-table"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Grade 9 Unit Tests -->
-            <div id="grade-9-unit-tests" class="sub-tab-content">
-                <div class="section-header" style="margin-top:0;">
-                    <h3 style="font-size:1rem;">Unit Tests</h3>
-                    <button class="btn btn-primary btn-sm" onclick="openModal('addUnitTestModal', 'Grade 9')"><i class="fas fa-plus"></i> Add Unit Test</button>
-                </div>
-                <div class="card">
-                    <div class="card-body">
-                        <table>
-                            <thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead>
-                            <tbody id="grade9-unit-test-table"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Grade 9 Exams -->
-            <div id="grade-9-exams" class="sub-tab-content">
-                <div class="section-header" style="margin-top:0;">
-                    <h3 style="font-size:1rem;">Term Exams</h3>
-                    <button class="btn btn-primary btn-sm" onclick="openModal('addTermExamModal', 'Grade 9')"><i class="fas fa-plus"></i> Add Term Exam</button>
-                </div>
-                <div class="card">
-                    <div class="card-body">
-                        <table>
-                            <thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead>
-                            <tbody id="grade9-exam-table"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+            <div class="sub-tabs" id="sinhala-grade-tabs"></div>
+            <div class="sub-tab-content-container" id="sinhala-grade-content"></div>
         </section>
 
         <!-- ════════════════════════════════════════════════════ -->
-        <!-- PAGE: GRADE 10                                        -->
+        <!-- PAGE: ENGLISH MEDIUM (Dynamic)                     -->
         <!-- ════════════════════════════════════════════════════════ -->
-        <section id="page-grade-10" class="page-section">
+        <section id="page-english" class="page-section">
             <div class="section-header">
-                <h2><i class="fas fa-layer-group"></i> Grade 10</h2>
-                <span id="grade10-classes-badge" class="badge badge-blue">0 classes</span>
+                <h2><i class="fas fa-language"></i> English Medium</h2>
+                <span id="english-classes-badge" class="badge badge-english">0 classes</span>
             </div>
-            <div class="sub-tabs">
-                <button class="btn active" onclick="showGradeSubTab('grade-10', 'quizzes')"><i class="fas fa-question-circle"></i> Quizzes</button>
-                <button class="btn" onclick="showGradeSubTab('grade-10', 'unit-tests')"><i class="fas fa-pencil-alt"></i> Unit Tests</button>
-                <button class="btn" onclick="showGradeSubTab('grade-10', 'exams')"><i class="fas fa-check-double"></i> Term Exams</button>
-            </div>
-
-            <div id="grade-10-quizzes" class="sub-tab-content active">
-                <div class="section-header" style="margin-top:0;">
-                    <h3 style="font-size:1rem;">Quizzes</h3>
-                    <button class="btn btn-primary btn-sm" onclick="openModal('addQuizModal', 'Grade 10')"><i class="fas fa-plus"></i> Add Quiz</button>
-                </div>
-                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade10-quiz-table"></tbody></table></div></div>
-            </div>
-            <div id="grade-10-unit-tests" class="sub-tab-content">
-                <div class="section-header" style="margin-top:0;">
-                    <h3 style="font-size:1rem;">Unit Tests</h3>
-                    <button class="btn btn-primary btn-sm" onclick="openModal('addUnitTestModal', 'Grade 10')"><i class="fas fa-plus"></i> Add Unit Test</button>
-                </div>
-                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade10-unit-test-table"></tbody></table></div></div>
-            </div>
-            <div id="grade-10-exams" class="sub-tab-content">
-                <div class="section-header" style="margin-top:0;">
-                    <h3 style="font-size:1rem;">Term Exams</h3>
-                    <button class="btn btn-primary btn-sm" onclick="openModal('addTermExamModal', 'Grade 10')"><i class="fas fa-plus"></i> Add Term Exam</button>
-                </div>
-                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade10-exam-table"></tbody></table></div></div>
-            </div>
+            <div class="sub-tabs" id="english-grade-tabs"></div>
+            <div class="sub-tab-content-container" id="english-grade-content"></div>
         </section>
 
         <!-- ════════════════════════════════════════════════════ -->
-        <!-- PAGE: GRADE 11                                        -->
+        <!-- PAGE: CAMBRIDGE (Dynamic)                           -->
         <!-- ════════════════════════════════════════════════════════ -->
-        <section id="page-grade-11" class="page-section">
+        <section id="page-cambridge" class="page-section">
             <div class="section-header">
-                <h2><i class="fas fa-layer-group"></i> Grade 11</h2>
-                <span id="grade11-classes-badge" class="badge badge-blue">0 classes</span>
+                <h2><i class="fas fa-graduation-cap"></i> Cambridge</h2>
+                <span id="cambridge-classes-badge" class="badge badge-cambridge">0 classes</span>
             </div>
-            <div class="sub-tabs">
-                <button class="btn active" onclick="showGradeSubTab('grade-11', 'quizzes')"><i class="fas fa-question-circle"></i> Quizzes</button>
-                <button class="btn" onclick="showGradeSubTab('grade-11', 'unit-tests')"><i class="fas fa-pencil-alt"></i> Unit Tests</button>
-                <button class="btn" onclick="showGradeSubTab('grade-11', 'exams')"><i class="fas fa-check-double"></i> Term Exams</button>
-            </div>
-
-            <div id="grade-11-quizzes" class="sub-tab-content active">
-                <div class="section-header" style="margin-top:0;">
-                    <h3 style="font-size:1rem;">Quizzes</h3>
-                    <button class="btn btn-primary btn-sm" onclick="openModal('addQuizModal', 'Grade 11')"><i class="fas fa-plus"></i> Add Quiz</button>
-                </div>
-                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade11-quiz-table"></tbody></table></div></div>
-            </div>
-            <div id="grade-11-unit-tests" class="sub-tab-content">
-                <div class="section-header" style="margin-top:0;">
-                    <h3 style="font-size:1rem;">Unit Tests</h3>
-                    <button class="btn btn-primary btn-sm" onclick="openModal('addUnitTestModal', 'Grade 11')"><i class="fas fa-plus"></i> Add Unit Test</button>
-                </div>
-                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade11-unit-test-table"></tbody></table></div></div>
-            </div>
-            <div id="grade-11-exams" class="sub-tab-content">
-                <div class="section-header" style="margin-top:0;">
-                    <h3 style="font-size:1rem;">Term Exams</h3>
-                    <button class="btn btn-primary btn-sm" onclick="openModal('addTermExamModal', 'Grade 11')"><i class="fas fa-plus"></i> Add Term Exam</button>
-                </div>
-                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade11-exam-table"></tbody></table></div></div>
-            </div>
-        </section>
-
-        <!-- ════════════════════════════════════════════════════ -->
-        <!-- PAGE: CAMBRIDGE                                       -->
-        <!-- ════════════════════════════════════════════════════════ -->
-        <section id="page-grade-cambridge" class="page-section">
-            <div class="section-header">
-                <h2><i class="fas fa-layer-group"></i> Cambridge</h2>
-                <span id="grade-cambridge-classes-badge" class="badge badge-blue">0 classes</span>
-            </div>
-            <div class="sub-tabs">
-                <button class="btn active" onclick="showGradeSubTab('grade-cambridge', 'quizzes')"><i class="fas fa-question-circle"></i> Quizzes</button>
-                <button class="btn" onclick="showGradeSubTab('grade-cambridge', 'unit-tests')"><i class="fas fa-pencil-alt"></i> Unit Tests</button>
-                <button class="btn" onclick="showGradeSubTab('grade-cambridge', 'exams')"><i class="fas fa-check-double"></i> Term Exams</button>
-            </div>
-
-            <div id="grade-cambridge-quizzes" class="sub-tab-content active">
-                <div class="section-header" style="margin-top:0;">
-                    <h3 style="font-size:1rem;">Quizzes</h3>
-                    <button class="btn btn-primary btn-sm" onclick="openModal('addQuizModal', 'Cambridge')"><i class="fas fa-plus"></i> Add Quiz</button>
-                </div>
-                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade-cambridge-quiz-table"></tbody></table></div></div>
-            </div>
-            <div id="grade-cambridge-unit-tests" class="sub-tab-content">
-                <div class="section-header" style="margin-top:0;">
-                    <h3 style="font-size:1rem;">Unit Tests</h3>
-                    <button class="btn btn-primary btn-sm" onclick="openModal('addUnitTestModal', 'Cambridge')"><i class="fas fa-plus"></i> Add Unit Test</button>
-                </div>
-                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade-cambridge-unit-test-table"></tbody></table></div></div>
-            </div>
-            <div id="grade-cambridge-exams" class="sub-tab-content">
-                <div class="section-header" style="margin-top:0;">
-                    <h3 style="font-size:1rem;">Term Exams</h3>
-                    <button class="btn btn-primary btn-sm" onclick="openModal('addTermExamModal', 'Cambridge')"><i class="fas fa-plus"></i> Add Term Exam</button>
-                </div>
-                <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="grade-cambridge-exam-table"></tbody></table></div></div>
-            </div>
+            <div class="sub-tabs" id="cambridge-grade-tabs"></div>
+            <div class="sub-tab-content-container" id="cambridge-grade-content"></div>
         </section>
 
     </main>
@@ -903,17 +769,27 @@
             <p class="sub">Create a new math class section.</p>
             <div class="form-group">
                 <label>Class Name</label>
-                <input id="newClassName" placeholder="e.g. Grade 10A" />
+                <input id="newClassName" placeholder="e.g. Grade 9 - Sinhala" />
+            </div>
+            <div class="form-group" id="mediumFieldGroup">
+                <label>Medium</label>
+                <select id="newClassMedium">
+                    <option value="Sinhala">Sinhala</option>
+                    <option value="English">English</option>
+                </select>
             </div>
             <div class="form-group">
                 <label>Level</label>
-                <select id="newClassLevel">
+                <select id="newClassLevel" onchange="toggleMediumField()">
                     <option value="Grade 9">Grade 9</option>
                     <option value="Grade 10">Grade 10</option>
                     <option value="Grade 11">Grade 11</option>
                     <option value="Cambridge">Cambridge</option>
                 </select>
             </div>
+            <p id="cambridgeNote" style="font-size:0.75rem; color:var(--gray-500); margin-top:-8px; display:none;">
+                <i class="fas fa-info-circle"></i> Cambridge is only available in English medium.
+            </p>
             <div class="form-actions">
                 <button class="btn btn-outline" onclick="closeModal('addClassModal')">Cancel</button>
                 <button class="btn btn-primary" onclick="addClass()">Create Class</button>
@@ -1278,12 +1154,12 @@
             return Math.floor(Math.random() * (max - min + 1)) + min;
         }
 
-        function getClassesByLevel(level) {
-            return classes.filter(c => c.level === level);
+        function getClassIdsByMediumAndLevel(medium, level) {
+            return classes.filter(c => c.medium === medium && c.level === level).map(c => c.id);
         }
 
-        function getClassIdsByLevel(level) {
-            return getClassesByLevel(level).map(c => c.id);
+        function getClassIdsByCategory(medium) {
+            return classes.filter(c => c.medium === medium).map(c => c.id);
         }
 
         function getStudentAvg(studentId) {
@@ -1325,17 +1201,21 @@
             return count > 0 ? total / count : null;
         }
 
-        function getAssessmentAvg(scores, items, idKey) {
-            let total = 0,
-                count = 0;
-            scores.forEach(sc => {
-                const item = items.find(i => i.id === sc[idKey]);
-                if (item) {
-                    total += (sc.score / item.totalPoints) * 100;
-                    count++;
-                }
-            });
-            return count > 0 ? total / count : null;
+        // ── Toggle medium field for Cambridge ──
+        function toggleMediumField() {
+            const level = document.getElementById('newClassLevel').value;
+            const mediumGroup = document.getElementById('mediumFieldGroup');
+            const cambridgeNote = document.getElementById('cambridgeNote');
+            const mediumSelect = document.getElementById('newClassMedium');
+
+            if (level === 'Cambridge') {
+                mediumGroup.style.display = 'none';
+                cambridgeNote.style.display = 'block';
+                mediumSelect.value = 'English'; // Auto-set to English
+            } else {
+                mediumGroup.style.display = 'block';
+                cambridgeNote.style.display = 'none';
+            }
         }
 
         // ── Navigation ──
@@ -1353,45 +1233,77 @@
                 classes: 'Classes <small>manage sections</small>',
                 students: 'Students <small>roster</small>',
                 gradebook: 'Gradebook <small>all assessments</small>',
-                'grade-9': 'Grade 9 <small>assessments</small>',
-                'grade-10': 'Grade 10 <small>assessments</small>',
-                'grade-11': 'Grade 11 <small>assessments</small>',
-                'grade-cambridge': 'Cambridge <small>assessments</small>'
+                sinhala: 'Sinhala Medium <small>assessments by grade</small>',
+                english: 'English Medium <small>assessments by grade</small>',
+                cambridge: 'Cambridge <small>assessments</small>'
             };
             document.getElementById('pageTitle').innerHTML = titles[page] || 'Dashboard';
             document.getElementById('sidebar').classList.remove('open');
 
-            // If navigating to a grade page, render it
-            if (page.startsWith('grade-')) {
-                const level = page.replace('grade-', '').replace('-', ' ');
-                renderGradePage(level);
-            }
+            if (page === 'sinhala') renderMediumPage('Sinhala');
+            if (page === 'english') renderMediumPage('English');
+            if (page === 'cambridge') renderCambridgePage();
             if (page === 'gradebook') renderGradebook();
+            if (page === 'classes') renderClasses();
+            if (page === 'students') renderStudents();
         }
 
-        // ── Sub-tab switching within grade pages ──
-        function showGradeSubTab(gradeId, tab) {
-            const container = document.getElementById('page-' + gradeId);
+        // ── Sub-tab switching within medium pages ──
+        function showMediumSubTab(medium, grade) {
+            const container = document.getElementById('page-' + medium.toLowerCase());
             if (!container) return;
 
-            // Update button states
             const buttons = container.querySelectorAll('.sub-tabs .btn');
             buttons.forEach(btn => btn.classList.remove('active'));
 
-            // Find and activate the correct button
-            const tabMap = { 'quizzes': 0, 'unit-tests': 1, 'exams': 2 };
-            if (buttons[tabMap[tab]]) buttons[tabMap[tab]].classList.add('active');
+            const gradeMap = { 'Grade 9': 0, 'Grade 10': 1, 'Grade 11': 2 };
+            if (buttons[gradeMap[grade]]) buttons[gradeMap[grade]].classList.add('active');
 
-            // Show/hide content
             const contents = container.querySelectorAll('.sub-tab-content');
             contents.forEach(el => el.classList.remove('active'));
 
-            const targetContent = document.getElementById(`${gradeId}-${tab}`);
-            if (targetContent) targetContent.classList.add('active');
+            const gradeId = medium.toLowerCase() + '-' + grade.replace(' ', '-').toLowerCase();
+            const target = document.getElementById(gradeId);
+            if (target) target.classList.add('active');
+
+            renderAssessmentTables(medium, grade);
+        }
+
+        // ── Cambridge sub-tab switching ──
+        function showCambridgeSubTab(tab) {
+            const container = document.getElementById('page-cambridge');
+            if (!container) return;
+
+            const buttons = container.querySelectorAll('.sub-tabs .btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            const tabMap = { 'quizzes': 0, 'unit-tests': 1, 'exams': 2 };
+            if (buttons[tabMap[tab]]) buttons[tabMap[tab]].classList.add('active');
+
+            const contents = container.querySelectorAll('.sub-tab-content');
+            contents.forEach(el => el.classList.remove('active'));
+
+            const target = document.getElementById('cambridge-' + tab);
+            if (target) target.classList.add('active');
+
+            renderCambridgeTables();
+        }
+
+        function showAssessmentSubTab(gradeId, type) {
+            const container = document.getElementById(gradeId);
+            if (!container) return;
+            const buttons = container.querySelectorAll('.sub-sub-tabs .btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            const tabMap = { 'quizzes': 0, 'unit-tests': 1, 'exams': 2 };
+            if (buttons[tabMap[type]]) buttons[tabMap[type]].classList.add('active');
+
+            const contents = container.querySelectorAll('.sub-sub-tab-content');
+            contents.forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(gradeId + '-' + type);
+            if (target) target.classList.add('active');
         }
 
         // ── Modal controls ──
-        function openModal(id, filterLevel) {
+        function openModal(id, filterMedium, filterLevel) {
             document.getElementById(id).classList.add('open');
 
             if (id === 'addStudentModal') populateClassSelect('newStudentClass');
@@ -1399,7 +1311,7 @@
 
             if (id === 'addQuizModal' || id === 'addUnitTestModal' || id === 'addTermExamModal') {
                 const classSelect = document.getElementById(id.replace('add', 'new').replace('Modal', 'Class'));
-                populateClassSelect(classSelect.id, filterLevel);
+                populateClassSelect(classSelect.id, filterMedium, filterLevel);
             }
             if (id === 'editQuizModal') populateClassSelect('editQuizClass');
             if (id === 'editUnitTestModal') populateClassSelect('editUnitTestClass');
@@ -1408,6 +1320,9 @@
             if (id === 'addQuizScoreModal') populateQuizScoreDropdowns();
             if (id === 'addUnitTestScoreModal') populateUnitTestScoreDropdowns();
             if (id === 'addTermExamScoreModal') populateTermExamScoreDropdowns();
+
+            // Toggle medium field for Cambridge
+            if (id === 'addClassModal') toggleMediumField();
         }
 
         function closeModal(id) {
@@ -1420,14 +1335,14 @@
             });
         });
 
-        function populateClassSelect(id, filterLevel) {
+        function populateClassSelect(id, filterMedium, filterLevel) {
             const sel = document.getElementById(id);
             if (!sel) return;
             sel.innerHTML = '';
             let classList = classes;
-            if (filterLevel) {
-                classList = classes.filter(c => c.level === filterLevel);
-            }
+            if (filterMedium) classList = classList.filter(c => c.medium === filterMedium);
+            if (filterLevel) classList = classList.filter(c => c.level === filterLevel);
+
             if (classList.length === 0) {
                 sel.innerHTML = '<option value="">— No classes —</option>';
                 return;
@@ -1435,7 +1350,7 @@
             classList.forEach(c => {
                 const opt = document.createElement('option');
                 opt.value = c.id;
-                opt.textContent = c.name + ' (' + c.level + ')';
+                opt.textContent = c.name + (c.medium ? ' (' + c.medium + ')' : ' (Cambridge)');
                 sel.appendChild(opt);
             });
         }
@@ -1532,8 +1447,13 @@
         function addClass() {
             const name = document.getElementById('newClassName').value.trim();
             const level = document.getElementById('newClassLevel').value;
+            let medium = document.getElementById('newClassMedium').value;
+
+            // If Cambridge, force medium to English
+            if (level === 'Cambridge') medium = 'English';
+
             if (!name) { alert('Please enter a class name.'); return; }
-            const newClass = { id: uid(), name, level };
+            const newClass = { id: uid(), name, medium, level };
             classes.push(newClass);
             logActivity('Created class: ' + name);
             document.getElementById('newClassName').value = '';
@@ -1962,13 +1882,11 @@
             renderClasses();
             renderStudents();
             renderGradebook();
-            renderGradePage('Grade 9');
-            renderGradePage('Grade 10');
-            renderGradePage('Grade 11');
-            renderGradePage('Cambridge');
+            renderMediumPage('Sinhala');
+            renderMediumPage('English');
+            renderCambridgePage();
             renderActivity();
 
-            // Populate dropdowns
             populateClassSelect('newStudentClass');
             populateClassSelect('editStudentClass');
             populateClassSelect('newQuizClass');
@@ -1978,14 +1896,13 @@
             populateClassSelect('editUnitTestClass');
             populateClassSelect('editTermExamClass');
 
-            // Update class filter in gradebook
             const filterSel = document.getElementById('gradeFilterClass');
             const currentVal = filterSel.value;
             filterSel.innerHTML = '<option value="all">All Classes</option>';
             classes.forEach(c => {
                 const opt = document.createElement('option');
                 opt.value = c.id;
-                opt.textContent = c.name + ' (' + c.level + ')';
+                opt.textContent = c.name + (c.medium ? ' (' + c.medium + ')' : ' (Cambridge)');
                 filterSel.appendChild(opt);
             });
             if (currentVal) filterSel.value = currentVal;
@@ -2002,7 +1919,7 @@
             const tbody = document.getElementById('classTableBody');
             if (classes.length === 0) {
                 tbody.innerHTML =
-                    '<tr><td colspan="7" class="text-center text-muted" style="padding:24px 0;">No classes yet. Create one!</td></tr>';
+                    '<tr><td colspan="8" class="text-center text-muted" style="padding:24px 0;">No classes yet. Create one!</td></tr>';
                 return;
             }
             tbody.innerHTML = classes.map(c => {
@@ -2012,8 +1929,18 @@
                 const termExamCount = termExams.filter(e => e.classId === c.id).length;
                 const avg = getClassAverage(c.id);
                 const avgStr = avg !== null ? avg.toFixed(1) + '%' : '—';
+                let categoryBadge;
+                if (c.level === 'Cambridge') {
+                    categoryBadge = 'badge-cambridge';
+                } else if (c.medium === 'Sinhala') {
+                    categoryBadge = 'badge-sinhala';
+                } else {
+                    categoryBadge = 'badge-english';
+                }
+                const categoryDisplay = c.level === 'Cambridge' ? 'Cambridge' : c.medium + ' Medium';
                 return `<tr>
               <td><span class="fw-600">${c.name}</span></td>
+              <td><span class="badge ${categoryBadge}">${categoryDisplay}</span></td>
               <td><span class="badge badge-blue">${c.level}</span></td>
               <td>${studentCount}</td>
               <td>${quizCount}</td>
@@ -2085,20 +2012,122 @@
             }).join('');
         }
 
-        function renderGradePage(level) {
-            const pageId = 'page-grade-' + level.replace(' ', '-').toLowerCase();
+        // ── Render Medium Page (Sinhala / English) ──
+        function renderMediumPage(medium) {
+            const pageId = 'page-' + medium.toLowerCase();
             const container = document.getElementById(pageId);
             if (!container) return;
 
-            const gradeClasses = getClassesByLevel(level);
-            const classIds = gradeClasses.map(c => c.id);
+            const grades = ['Grade 9', 'Grade 10', 'Grade 11'];
+            const classIds = getClassIdsByCategory(medium);
 
-            // Update badge
             const badge = container.querySelector('.section-header .badge');
-            if (badge) badge.textContent = gradeClasses.length + ' classes';
+            if (badge) badge.textContent = classIds.length + ' classes';
+
+            let tabsHtml = '';
+            let contentHtml = '';
+            grades.forEach((grade, index) => {
+                const activeClass = index === 0 ? 'active' : '';
+                const gradeId = medium.toLowerCase() + '-' + grade.replace(' ', '-').toLowerCase();
+                tabsHtml += `<button class="btn ${activeClass}" onclick="showMediumSubTab('${medium}', '${grade}')">${grade}</button>`;
+
+                contentHtml += `
+                    <div id="${gradeId}" class="sub-tab-content ${activeClass}">
+                        <div class="sub-sub-tabs" style="display:flex; gap:6px; margin-top:10px; margin-bottom:16px; border-bottom:2px solid var(--gray-200); padding-bottom:10px; flex-wrap:wrap;">
+                            <button class="btn active" onclick="showAssessmentSubTab('${gradeId}', 'quizzes')"><i class="fas fa-question-circle"></i> Quizzes</button>
+                            <button class="btn" onclick="showAssessmentSubTab('${gradeId}', 'unit-tests')"><i class="fas fa-pencil-alt"></i> Unit Tests</button>
+                            <button class="btn" onclick="showAssessmentSubTab('${gradeId}', 'exams')"><i class="fas fa-check-double"></i> Term Exams</button>
+                        </div>
+                        <div id="${gradeId}-quizzes" class="sub-sub-tab-content active">
+                            <div class="section-header" style="margin-top:0;">
+                                <h3 style="font-size:1rem;">Quizzes</h3>
+                                <button class="btn btn-primary btn-sm" onclick="openModal('addQuizModal', '${medium}', '${grade}')"><i class="fas fa-plus"></i> Add Quiz</button>
+                            </div>
+                            <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="${gradeId}-quiz-table"></tbody></table></div></div>
+                        </div>
+                        <div id="${gradeId}-unit-tests" class="sub-sub-tab-content">
+                            <div class="section-header" style="margin-top:0;">
+                                <h3 style="font-size:1rem;">Unit Tests</h3>
+                                <button class="btn btn-primary btn-sm" onclick="openModal('addUnitTestModal', '${medium}', '${grade}')"><i class="fas fa-plus"></i> Add Unit Test</button>
+                            </div>
+                            <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="${gradeId}-unit-test-table"></tbody></table></div></div>
+                        </div>
+                        <div id="${gradeId}-exams" class="sub-sub-tab-content">
+                            <div class="section-header" style="margin-top:0;">
+                                <h3 style="font-size:1rem;">Term Exams</h3>
+                                <button class="btn btn-primary btn-sm" onclick="openModal('addTermExamModal', '${medium}', '${grade}')"><i class="fas fa-plus"></i> Add Term Exam</button>
+                            </div>
+                            <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="${gradeId}-exam-table"></tbody></table></div></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const subTabsDiv = container.querySelector('.sub-tabs');
+            const contentDiv = container.querySelector('.sub-tab-content-container');
+            if (subTabsDiv) subTabsDiv.innerHTML = tabsHtml;
+            if (contentDiv) contentDiv.innerHTML = contentHtml;
+
+            const defaultGrade = grades[0];
+            renderAssessmentTables(medium, defaultGrade);
+        }
+
+        // ── Render Cambridge Page ──
+        function renderCambridgePage() {
+            const container = document.getElementById('page-cambridge');
+            if (!container) return;
+
+            const classIds = classes.filter(c => c.level === 'Cambridge').map(c => c.id);
+
+            const badge = container.querySelector('.section-header .badge');
+            if (badge) badge.textContent = classIds.length + ' classes';
+
+            // Build tabs: Quizzes, Unit Tests, Term Exams for Cambridge
+            const tabsHtml = `
+                <button class="btn active" onclick="showCambridgeSubTab('quizzes')"><i class="fas fa-question-circle"></i> Quizzes</button>
+                <button class="btn" onclick="showCambridgeSubTab('unit-tests')"><i class="fas fa-pencil-alt"></i> Unit Tests</button>
+                <button class="btn" onclick="showCambridgeSubTab('exams')"><i class="fas fa-check-double"></i> Term Exams</button>
+            `;
+
+            const contentHtml = `
+                <div id="cambridge-quizzes" class="sub-tab-content active">
+                    <div class="section-header" style="margin-top:0;">
+                        <h3 style="font-size:1rem;">Cambridge Quizzes</h3>
+                        <button class="btn btn-primary btn-sm" onclick="openModal('addQuizModal', 'English', 'Cambridge')"><i class="fas fa-plus"></i> Add Quiz</button>
+                    </div>
+                    <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="cambridge-quiz-table"></tbody></table></div></div>
+                </div>
+                <div id="cambridge-unit-tests" class="sub-tab-content">
+                    <div class="section-header" style="margin-top:0;">
+                        <h3 style="font-size:1rem;">Cambridge Unit Tests</h3>
+                        <button class="btn btn-primary btn-sm" onclick="openModal('addUnitTestModal', 'English', 'Cambridge')"><i class="fas fa-plus"></i> Add Unit Test</button>
+                    </div>
+                    <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="cambridge-unit-test-table"></tbody></table></div></div>
+                </div>
+                <div id="cambridge-exams" class="sub-tab-content">
+                    <div class="section-header" style="margin-top:0;">
+                        <h3 style="font-size:1rem;">Cambridge Term Exams</h3>
+                        <button class="btn btn-primary btn-sm" onclick="openModal('addTermExamModal', 'English', 'Cambridge')"><i class="fas fa-plus"></i> Add Term Exam</button>
+                    </div>
+                    <div class="card"><div class="card-body"><table><thead><tr><th>Title</th><th>Class</th><th>Date</th><th>Total Pts</th><th>Students</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody id="cambridge-exam-table"></tbody></table></div></div>
+                </div>
+            `;
+
+            const subTabsDiv = container.querySelector('.sub-tabs');
+            const contentDiv = container.querySelector('.sub-tab-content-container');
+            if (subTabsDiv) subTabsDiv.innerHTML = tabsHtml;
+            if (contentDiv) contentDiv.innerHTML = contentHtml;
+
+            renderCambridgeTables();
+        }
+
+        // ── Render Assessment Tables for a specific Medium and Grade ──
+        function renderAssessmentTables(medium, grade) {
+            const gradeId = medium.toLowerCase() + '-' + grade.replace(' ', '-').toLowerCase();
+            const classIds = classes.filter(c => c.medium === medium && c.level === grade).map(c => c.id);
 
             // Quizzes
-            const quizTable = document.getElementById(pageId.replace('page-', '') + '-quiz-table');
+            const quizTable = document.getElementById(gradeId + '-quiz-table');
             if (quizTable) {
                 const gradeQuizzes = quizzes.filter(q => classIds.includes(q.classId));
                 if (gradeQuizzes.length === 0) {
@@ -2130,7 +2159,7 @@
             }
 
             // Unit Tests
-            const unitTestTable = document.getElementById(pageId.replace('page-', '') + '-unit-test-table');
+            const unitTestTable = document.getElementById(gradeId + '-unit-test-table');
             if (unitTestTable) {
                 const gradeTests = unitTests.filter(t => classIds.includes(t.classId));
                 if (gradeTests.length === 0) {
@@ -2162,7 +2191,7 @@
             }
 
             // Term Exams
-            const examTable = document.getElementById(pageId.replace('page-', '') + '-exam-table');
+            const examTable = document.getElementById(gradeId + '-exam-table');
             if (examTable) {
                 const gradeExams = termExams.filter(e => classIds.includes(e.classId));
                 if (gradeExams.length === 0) {
@@ -2194,6 +2223,108 @@
             }
         }
 
+        // ── Render Cambridge Tables ──
+        function renderCambridgeTables() {
+            const classIds = classes.filter(c => c.level === 'Cambridge').map(c => c.id);
+
+            // Quizzes
+            const quizTable = document.getElementById('cambridge-quiz-table');
+            if (quizTable) {
+                const cambridgeQuizzes = quizzes.filter(q => classIds.includes(q.classId));
+                if (cambridgeQuizzes.length === 0) {
+                    quizTable.innerHTML =
+                        '<tr><td colspan="7" class="text-center text-muted" style="padding:24px 0;">No Cambridge quizzes.</td></tr>';
+                } else {
+                    quizTable.innerHTML = cambridgeQuizzes.map(q => {
+                        const cls = classes.find(c => c.id === q.classId);
+                        const enrolled = students.filter(s => s.classId === q.classId).length;
+                        const scores = quizScores.filter(qs => qs.quizId === q.id);
+                        const avg = scores.length ? (scores.reduce((a, b) => a + b.score, 0) / scores.length)
+                            .toFixed(1) : '—';
+                        const scoreDisplay = scores.length ? avg + '/' + q.totalPoints : '—';
+                        const studentsWithScores = new Set(scores.map(qs => qs.studentId)).size;
+                        return `<tr>
+                      <td><span class="fw-600">${q.title}</span></td>
+                      <td>${cls ? cls.name : '—'}</td>
+                      <td>${formatDate(q.date)}</td>
+                      <td><span class="badge badge-blue">${q.totalPoints}</span></td>
+                      <td>${studentsWithScores}/${enrolled}</td>
+                      <td>${scoreDisplay}</td>
+                      <td>
+                        <button class="btn btn-primary btn-sm" onclick="editQuiz('${q.id}')" style="margin-right:4px;"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteQuiz('${q.id}')"><i class="fas fa-trash"></i></button>
+                      </td>
+                    </tr>`;
+                    }).join('');
+                }
+            }
+
+            // Unit Tests
+            const unitTestTable = document.getElementById('cambridge-unit-test-table');
+            if (unitTestTable) {
+                const cambridgeTests = unitTests.filter(t => classIds.includes(t.classId));
+                if (cambridgeTests.length === 0) {
+                    unitTestTable.innerHTML =
+                        '<tr><td colspan="7" class="text-center text-muted" style="padding:24px 0;">No Cambridge unit tests.</td></tr>';
+                } else {
+                    unitTestTable.innerHTML = cambridgeTests.map(t => {
+                        const cls = classes.find(c => c.id === t.classId);
+                        const enrolled = students.filter(s => s.classId === t.classId).length;
+                        const scores = unitTestScores.filter(us => us.unitTestId === t.id);
+                        const avg = scores.length ? (scores.reduce((a, b) => a + b.score, 0) / scores.length)
+                            .toFixed(1) : '—';
+                        const scoreDisplay = scores.length ? avg + '/' + t.totalPoints : '—';
+                        const studentsWithScores = new Set(scores.map(us => us.studentId)).size;
+                        return `<tr>
+                      <td><span class="fw-600">${t.title}</span></td>
+                      <td>${cls ? cls.name : '—'}</td>
+                      <td>${formatDate(t.date)}</td>
+                      <td><span class="badge badge-blue">${t.totalPoints}</span></td>
+                      <td>${studentsWithScores}/${enrolled}</td>
+                      <td>${scoreDisplay}</td>
+                      <td>
+                        <button class="btn btn-primary btn-sm" onclick="editUnitTest('${t.id}')" style="margin-right:4px;"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteUnitTest('${t.id}')"><i class="fas fa-trash"></i></button>
+                      </td>
+                    </tr>`;
+                    }).join('');
+                }
+            }
+
+            // Term Exams
+            const examTable = document.getElementById('cambridge-exam-table');
+            if (examTable) {
+                const cambridgeExams = termExams.filter(e => classIds.includes(e.classId));
+                if (cambridgeExams.length === 0) {
+                    examTable.innerHTML =
+                        '<tr><td colspan="7" class="text-center text-muted" style="padding:24px 0;">No Cambridge term exams.</td></tr>';
+                } else {
+                    examTable.innerHTML = cambridgeExams.map(e => {
+                        const cls = classes.find(c => c.id === e.classId);
+                        const enrolled = students.filter(s => s.classId === e.classId).length;
+                        const scores = termExamScores.filter(es => es.termExamId === e.id);
+                        const avg = scores.length ? (scores.reduce((a, b) => a + b.score, 0) / scores.length)
+                            .toFixed(1) : '—';
+                        const scoreDisplay = scores.length ? avg + '/' + e.totalPoints : '—';
+                        const studentsWithScores = new Set(scores.map(es => es.studentId)).size;
+                        return `<tr>
+                      <td><span class="fw-600">${e.title}</span></td>
+                      <td>${cls ? cls.name : '—'}</td>
+                      <td>${formatDate(e.date)}</td>
+                      <td><span class="badge badge-blue">${e.totalPoints}</span></td>
+                      <td>${studentsWithScores}/${enrolled}</td>
+                      <td>${scoreDisplay}</td>
+                      <td>
+                        <button class="btn btn-primary btn-sm" onclick="editTermExam('${e.id}')" style="margin-right:4px;"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteTermExam('${e.id}')"><i class="fas fa-trash"></i></button>
+                      </td>
+                    </tr>`;
+                    }).join('');
+                }
+            }
+        }
+
+        // ── Render Gradebook ──
         function renderGradebook() {
             const tbody = document.getElementById('gradebookTableBody');
             const filterClass = document.getElementById('gradeFilterClass').value;
@@ -2310,14 +2441,13 @@
                 return;
             }
 
-            // Add sample students if none
             if (students.length === 0) {
                 const classIds = classes.map(c => c.id);
                 classIds.forEach(cid => {
                     const cls = classes.find(c => c.id === cid);
                     const names = ['Emma', 'Liam', 'Sophia', 'Noah', 'Ava', 'Ethan', 'Mia', 'James'];
                     const surnames = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis'];
-                    for (let i = 0; i < 3; i++) {
+                    for (let i = 0; i < 2; i++) {
                         const name = names[i % names.length] + ' ' + surnames[i % surnames.length];
                         students.push({ id: uid(), name, classId: cid, status: null });
                     }
@@ -2325,10 +2455,8 @@
                 logActivity('Added sample students');
             }
 
-            // Add sample assessments if none
             const classIds = classes.map(c => c.id);
             classIds.forEach(cid => {
-                const cls = classes.find(c => c.id === cid);
                 if (quizzes.filter(q => q.classId === cid).length === 0) {
                     const q = { id: uid(), title: 'Quiz 1', classId: cid, date: today(), totalPoints: 20,
                         desc: 'Sample quiz' };
@@ -2346,7 +2474,6 @@
                 }
             });
 
-            // Generate random scores
             const allStudents = students;
             quizzes.forEach(q => {
                 allStudents.forEach(s => {
@@ -2385,48 +2512,60 @@
         // ── Seed initial data ──
         function seedInitialData() {
             if (classes.length > 0) return;
-            const c1 = { id: uid(), name: 'Grade 9A', level: 'Grade 9' };
-            const c2 = { id: uid(), name: 'Grade 9B', level: 'Grade 9' };
-            const c3 = { id: uid(), name: 'Grade 10A', level: 'Grade 10' };
-            const c4 = { id: uid(), name: 'Grade 10B', level: 'Grade 10' };
-            const c5 = { id: uid(), name: 'Grade 11A', level: 'Grade 11' };
-            const c6 = { id: uid(), name: 'Cambridge AS', level: 'Cambridge' };
-            classes.push(c1, c2, c3, c4, c5, c6);
+
+            // Sinhala Medium classes
+            const c1 = { id: uid(), name: 'Grade 9 - Sinhala', medium: 'Sinhala', level: 'Grade 9' };
+            const c2 = { id: uid(), name: 'Grade 10 - Sinhala', medium: 'Sinhala', level: 'Grade 10' };
+            const c3 = { id: uid(), name: 'Grade 11 - Sinhala', medium: 'Sinhala', level: 'Grade 11' };
+
+            // English Medium classes
+            const c4 = { id: uid(), name: 'Grade 9 - English', medium: 'English', level: 'Grade 9' };
+            const c5 = { id: uid(), name: 'Grade 10 - English', medium: 'English', level: 'Grade 10' };
+            const c6 = { id: uid(), name: 'Grade 11 - English', medium: 'English', level: 'Grade 11' };
+
+            // Cambridge classes (only English, no medium selection)
+            const c7 = { id: uid(), name: 'Cambridge AS', medium: 'English', level: 'Cambridge' };
+            const c8 = { id: uid(), name: 'Cambridge A2', medium: 'English', level: 'Cambridge' };
+
+            classes.push(c1, c2, c3, c4, c5, c6, c7, c8);
 
             const s1 = { id: uid(), name: 'Mia Chen', classId: c1.id, status: null };
-            const s2 = { id: uid(), name: 'Liam O\'Brien', classId: c1.id, status: null };
-            const s3 = { id: uid(), name: 'Sophia Patel', classId: c3.id, status: null };
-            const s4 = { id: uid(), name: 'Noah Kim', classId: c3.id, status: null };
-            const s5 = { id: uid(), name: 'Ava Martinez', classId: c5.id, status: null };
-            const s6 = { id: uid(), name: 'Ethan Williams', classId: c6.id, status: null };
-            students.push(s1, s2, s3, s4, s5, s6);
+            const s2 = { id: uid(), name: 'Liam O\'Brien', classId: c4.id, status: null };
+            const s3 = { id: uid(), name: 'Sophia Patel', classId: c2.id, status: null };
+            const s4 = { id: uid(), name: 'Noah Kim', classId: c5.id, status: null };
+            const s5 = { id: uid(), name: 'Ava Martinez', classId: c3.id, status: null };
+            const s6 = { id: uid(), name: 'Ethan Williams', classId: c7.id, status: null };
+            const s7 = { id: uid(), name: 'Isabella Garcia', classId: c8.id, status: null };
+            students.push(s1, s2, s3, s4, s5, s6, s7);
 
             const q1 = { id: uid(), title: 'Chapter 1 Quiz', classId: c1.id, date: '2026-09-08', totalPoints: 15,
                 desc: '' };
-            const q2 = { id: uid(), title: 'Chapter 2 Quiz', classId: c3.id, date: '2026-09-15', totalPoints: 20,
+            const q2 = { id: uid(), title: 'Chapter 2 Quiz', classId: c4.id, date: '2026-09-15', totalPoints: 20,
                 desc: '' };
-            const q3 = { id: uid(), title: 'Mid-term Quiz', classId: c5.id, date: '2026-09-20', totalPoints: 25,
+            const q3 = { id: uid(), title: 'Mid-term Quiz', classId: c2.id, date: '2026-09-20', totalPoints: 25,
                 desc: '' };
-            const q4 = { id: uid(), title: 'Trig Quiz', classId: c6.id, date: '2026-09-28', totalPoints: 15, desc: '' };
-            quizzes.push(q1, q2, q3, q4);
+            const q4 = { id: uid(), title: 'Trig Quiz', classId: c7.id, date: '2026-09-28', totalPoints: 15, desc: '' };
+            const q5 = { id: uid(), title: 'Integration Quiz', classId: c8.id, date: '2026-10-05', totalPoints: 20,
+                desc: '' };
+            quizzes.push(q1, q2, q3, q4, q5);
 
             const t1 = { id: uid(), title: 'Unit 1 Test', classId: c1.id, date: '2026-09-12', totalPoints: 50, desc: '' };
-            const t2 = { id: uid(), title: 'Unit 2 Test', classId: c3.id, date: '2026-09-19', totalPoints: 50, desc: '' };
-            const t3 = { id: uid(), title: 'Unit 3 Test', classId: c5.id, date: '2026-09-25', totalPoints: 60, desc: '' };
-            const t4 = { id: uid(), title: 'Unit 4 Test', classId: c6.id, date: '2026-10-02', totalPoints: 60, desc: '' };
+            const t2 = { id: uid(), title: 'Unit 2 Test', classId: c4.id, date: '2026-09-19', totalPoints: 50, desc: '' };
+            const t3 = { id: uid(), title: 'Unit 3 Test', classId: c2.id, date: '2026-09-25', totalPoints: 60, desc: '' };
+            const t4 = { id: uid(), title: 'Unit 4 Test', classId: c7.id, date: '2026-10-02', totalPoints: 60, desc: '' };
             unitTests.push(t1, t2, t3, t4);
 
             const e1 = { id: uid(), title: 'Mid-Term Exam', classId: c1.id, date: '2026-10-01', totalPoints: 100,
                 desc: '' };
-            const e2 = { id: uid(), title: 'Mid-Term Exam', classId: c3.id, date: '2026-10-05', totalPoints: 100,
+            const e2 = { id: uid(), title: 'Mid-Term Exam', classId: c4.id, date: '2026-10-05', totalPoints: 100,
                 desc: '' };
-            const e3 = { id: uid(), title: 'Mid-Term Exam', classId: c5.id, date: '2026-10-10', totalPoints: 100,
+            const e3 = { id: uid(), title: 'Mid-Term Exam', classId: c2.id, date: '2026-10-10', totalPoints: 100,
                 desc: '' };
-            const e4 = { id: uid(), title: 'Mid-Term Exam', classId: c6.id, date: '2026-10-12', totalPoints: 100,
+            const e4 = { id: uid(), title: 'Mid-Term Exam', classId: c7.id, date: '2026-10-12', totalPoints: 100,
                 desc: '' };
             termExams.push(e1, e2, e3, e4);
 
-            const allStudents = [s1, s2, s3, s4, s5, s6];
+            const allStudents = [s1, s2, s3, s4, s5, s6, s7];
             quizzes.forEach(q => {
                 allStudents.forEach(s => {
                     if (s.classId === q.classId && Math.random() < 0.7) {
