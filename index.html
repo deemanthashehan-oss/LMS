@@ -11,7 +11,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet"/>
 
     <style>
-        /* ── Reset & base ── */
         *,
         *::before,
         *::after {
@@ -534,6 +533,16 @@
         .sub-sub-tab-content.active { display: block; }
         .sub-tab-content { display: none; animation: fadeUp 0.25s ease; }
         .sub-tab-content.active { display: block; }
+
+        .hint {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hint i { color: var(--primary-light); }
     </style>
 </head>
 <body>
@@ -792,7 +801,10 @@
             </div>
             <div class="form-group">
                 <label>Class</label>
-                <select id="newStudentClass"></select>
+                <select id="newStudentClass">
+                    <option value="">— No classes available —</option>
+                </select>
+                <div class="hint"><i class="fas fa-info-circle"></i> You need to <a href="#" onclick="closeModal('addStudentModal'); setTimeout(()=>openModal('addClassModal'),100); return false;" style="color:var(--primary); text-decoration:underline;">create a class</a> first.</div>
             </div>
             <div class="form-actions">
                 <button class="btn btn-outline" onclick="closeModal('addStudentModal')">Cancel</button>
@@ -1301,7 +1313,16 @@
                 populateClassSelect(classSelectId, filterMedium, filterLevel);
             }
 
-            if (id === 'addStudentModal') populateClassSelect('newStudentClass');
+            if (id === 'addStudentModal') {
+                populateClassSelect('newStudentClass');
+                // Show hint if no classes
+                const hint = document.querySelector('#addStudentModal .hint');
+                if (classes.length === 0) {
+                    hint.style.display = 'flex';
+                } else {
+                    hint.style.display = 'none';
+                }
+            }
             if (id === 'editStudentModal') populateClassSelect('editStudentClass');
             if (id === 'editQuizModal') populateClassSelect('editQuizClass');
             if (id === 'editUnitTestModal') populateClassSelect('editUnitTestClass');
@@ -1477,6 +1498,12 @@
 
         // ── CRUD: Students ──
         function addStudent() {
+            // Check if any classes exist
+            if (classes.length === 0) {
+                alert('⚠️ Please create a class first before enrolling students.\n\nClick "New Class" in the sidebar or go to the Classes tab.');
+                return;
+            }
+
             const name = document.getElementById('newStudentName').value.trim();
             const classId = document.getElementById('newStudentClass').value;
             if (!name) { alert('Enter student name.'); return; }
