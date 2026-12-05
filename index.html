@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Dee Academy | Mathematics Classes — Local Syllabus</title>
-<meta name="description" content="Dee Academy — Mathematics classes for the local syllabus. Expert teaching for Grade 6–11 and A/L, with theory, revision, paper classes and exam-focused practice." />
-<meta name="keywords" content="Dee Academy, mathematics classes, local syllabus maths, O/L maths, A/L combined maths, maths tuition" />
+<title>Dee Academy | Grade 9–11 Mathematics — English &amp; Sinhala Medium</title>
+<meta name="description" content="Dee Academy — local syllabus mathematics classes for Grade 9, 10 and 11 in English and Sinhala medium. Theory, revision and paper classes with expert teaching." />
+<meta name="keywords" content="Dee Academy, mathematics classes, local syllabus maths, Grade 9 maths, Grade 10 maths, Grade 11 maths, O/L maths, English medium maths, Sinhala medium maths" />
 <meta name="author" content="Dee Academy" />
 
 <!-- Open Graph (nice preview when the link is shared) -->
-<meta property="og:title" content="Dee Academy | Mathematics Classes — Local Syllabus" />
-<meta property="og:description" content="Build real mathematical understanding with Dee Academy. Theory, revision and paper classes for local syllabus students." />
+<meta property="og:title" content="Dee Academy | Grade 9–11 Mathematics — English &amp; Sinhala Medium" />
+<meta property="og:description" content="Local syllabus mathematics classes for Grade 9, 10 and 11 — available in English and Sinhala medium. Theory, revision and paper classes." />
 <meta property="og:type" content="website" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -206,10 +206,10 @@ section{padding:88px 0}
 @keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(14px,-20px) rotate(9deg)}}
 
 /* ============================================================
-   5. STATS STRIP
+   5. STATS STRIP (factual items only)
    ============================================================ */
 .stats{background:#fff;border-bottom:1px solid var(--line);padding:0}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
 .stat{
   text-align:center;padding:38px 16px;
   border-right:1px solid var(--line);
@@ -288,8 +288,8 @@ section{padding:88px 0}
 .ic-violet{background:rgba(139,92,246,.12);color:#6d28d9}
 
 .class-card h3{font-size:1.14rem;font-weight:700;margin-bottom:8px}
-.class-card > p{font-size:.9rem;color:var(--muted);margin-bottom:18px}
-.class-list{display:grid;gap:8px;margin-bottom:22px;flex:1}
+.class-card > p{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+.class-list{display:grid;gap:8px;margin-bottom:18px;flex:1}
 .class-list li{font-size:.86rem;color:#475569;display:flex;gap:9px;align-items:flex-start}
 .class-list li::before{content:"✓";color:var(--mint);font-weight:800;font-size:.8rem;margin-top:2px}
 .class-link{
@@ -297,6 +297,25 @@ section{padding:88px 0}
   display:inline-flex;align-items:center;gap:6px;transition:gap .25s ease;
 }
 .class-link:hover{gap:12px}
+
+/* Medium badges */
+.medium-badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.medium-badge{
+  font-family:'Poppins',sans-serif;font-size:.66rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;white-space:nowrap;
+}
+.mb-en{background:rgba(37,99,235,.11);color:#1d4ed8}
+.mb-si{background:rgba(16,185,129,.13);color:#047857}
+.mb-both{background:rgba(245,158,11,.15);color:#b45309}
+
+.medium-note{
+  max-width:760px;margin:36px auto 0;text-align:center;
+  background:rgba(37,99,235,.06);border:1px dashed rgba(37,99,235,.3);
+  border-radius:14px;padding:18px 24px;
+  font-size:.92rem;color:#334155;
+}
+.medium-note strong{color:var(--navy)}
 
 /* ============================================================
    8. WHY US
@@ -315,29 +334,43 @@ section{padding:88px 0}
 .why-card p{font-size:.89rem;color:var(--muted)}
 
 /* ============================================================
-   9. TESTIMONIALS
+   9. REVIEWS (placeholder for real feedback)
    ============================================================ */
 .testimonials{background:linear-gradient(170deg,#0a1a3c,#122a5c);color:#fff}
 .testimonials .section-head h2{color:#fff}
 .testimonials .section-head p{color:rgba(203,213,225,.85)}
 .testimonials .eyebrow{color:#fbbf24;background:rgba(245,158,11,.16)}
 .test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.test-card{
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
-  border-radius:var(--radius);padding:30px 28px;
-  transition:transform .3s ease, background .3s ease;
+
+/* Placeholder review card */
+.review-placeholder{
+  background:rgba(255,255,255,.06);
+  border:1px dashed rgba(255,255,255,.25);
+  border-radius:var(--radius);
+  padding:44px 34px;
+  text-align:center;
+  max-width:680px;
+  margin:0 auto;
 }
-.test-card:hover{transform:translateY(-5px);background:rgba(255,255,255,.1)}
-.stars{color:var(--accent);font-size:.95rem;letter-spacing:2px;margin-bottom:14px}
-.test-card blockquote{font-size:.94rem;color:rgba(226,232,240,.92);margin-bottom:22px;font-style:italic}
-.test-person{display:flex;align-items:center;gap:12px}
-.avatar{
-  width:44px;height:44px;border-radius:50%;flex-shrink:0;
-  display:grid;place-items:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:.95rem;
-  background:linear-gradient(135deg,var(--primary),#7c3aed);color:#fff;
+.review-placeholder .placeholder-icon{
+  font-size:2.4rem;
+  margin-bottom:18px;
+  opacity:.7;
 }
-.test-person b{display:block;font-family:'Poppins',sans-serif;font-size:.92rem;color:#fff}
-.test-person span{font-size:.79rem;color:rgba(148,163,184,.95)}
+.review-placeholder h3{
+  color:#fff;
+  font-size:1.25rem;
+  margin-bottom:12px;
+}
+.review-placeholder p{
+  color:rgba(226,232,240,.75);
+  font-size:.95rem;
+  line-height:1.7;
+  margin-bottom:20px;
+}
+.review-placeholder .btn-ghost{
+  border-color:rgba(255,255,255,.4);
+}
 
 /* ============================================================
    10. CONTACT
@@ -488,8 +521,6 @@ section{padding:88px 0}
   .nav a{padding:13px 14px;font-size:.95rem;border-radius:10px}
   .nav a.btn-primary{margin-left:0;justify-content:center;margin-top:8px}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(2){border-right:none}
-  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
   section{padding:68px 0}
   .cta-band{padding:44px 26px;border-radius:20px}
 }
@@ -505,6 +536,7 @@ section{padding:88px 0}
   .footer-bottom{flex-direction:column;text-align:center;align-items:center}
   .math-card{padding:26px 22px}
   .sym{display:none}
+  .medium-note{padding:16px 18px;font-size:.87rem}
 }
 
 /* Respect reduced-motion preferences */
@@ -527,7 +559,7 @@ section{padding:88px 0}
       <span class="brand-mark">D</span>
       <span class="brand-text">
         <strong>Dee Academy</strong>
-        <small>Mathematics • Local Syllabus</small>
+        <small>Mathematics • Grade 9–11 • English &amp; Sinhala</small>
       </span>
     </a>
 
@@ -536,7 +568,7 @@ section{padding:88px 0}
       <a href="#about">About</a>
       <a href="#classes">Classes</a>
       <a href="#why">Why Us</a>
-      <a href="#testimonials">Results</a>
+      <a href="#testimonials">Reviews</a>
       <a href="#contact" class="btn btn-primary btn-sm">Join Now</a>
     </nav>
 
@@ -557,11 +589,12 @@ section{padding:88px 0}
 
   <div class="container hero-grid">
     <div class="hero-copy">
-      <h1>Mathematics made <span class="hl">clear</span>, confident and exam-ready.</h1>
+      <h1>Grade 9–11 Mathematics made <span class="hl">clear</span>, confident and exam-ready.</h1>
       <p class="lead">
-        Dee Academy is a dedicated mathematics academy for the local syllabus.
+        Dee Academy teaches local syllabus mathematics for Grade 9, 10 and 11 —
+        in both <strong>English medium</strong> and <strong>Sinhala medium</strong>.
         We build strong fundamentals, sharpen problem-solving skills, and prepare
-        students for their school tests, term exams and national examinations.
+        students for school tests, term exams and the O/Level examination.
       </p>
 
       <div class="hero-actions">
@@ -570,9 +603,9 @@ section{padding:88px 0}
       </div>
 
       <div class="hero-badges">
+        <div class="hero-badge"><span class="dot">✓</span> English &amp; Sinhala medium</div>
+        <div class="hero-badge"><span class="dot">✓</span> Grade 9, 10 &amp; 11</div>
         <div class="hero-badge"><span class="dot">✓</span> Local syllabus focused</div>
-        <div class="hero-badge"><span class="dot">✓</span> Small group classes</div>
-        <div class="hero-badge"><span class="dot">✓</span> Past paper practice</div>
       </div>
     </div>
 
@@ -591,26 +624,18 @@ section{padding:88px 0}
 </section>
 
 <!-- ============================================================
-     STATS
+     STATS (factual only)
      ============================================================ -->
 <div class="stats">
   <div class="container">
     <div class="stats-grid">
       <div class="stat">
-        <div class="num" data-count="850" data-suffix="+">0</div>
-        <p>Students Taught</p>
+        <div class="num" data-count="3">0</div>
+        <p>Grade Levels (9–11)</p>
       </div>
       <div class="stat">
-        <div class="num" data-count="96" data-suffix="%">0</div>
-        <p>Exam Pass Rate</p>
-      </div>
-      <div class="stat">
-        <div class="num" data-count="12" data-suffix="+">0</div>
-        <p>Years Experience</p>
-      </div>
-      <div class="stat">
-        <div class="num" data-count="30" data-suffix="+">0</div>
-        <p>Classes Per Week</p>
+        <div class="num" data-count="2">0</div>
+        <p>Mediums (English &amp; Sinhala)</p>
       </div>
     </div>
   </div>
@@ -630,17 +655,25 @@ section{padding:88px 0}
         Dee Academy exists to fix exactly that.
       </p>
       <p>
-        We follow the local syllabus closely, teaching each lesson from the ground up with
-        clear explanations, worked examples and plenty of guided practice. Every student
-        is treated as an individual, not a number in a crowd.
+        We teach <strong>local syllabus mathematics for Grade 9, 10 and 11</strong> in
+        <strong>English medium and Sinhala medium</strong>. Each lesson is taught from the
+        ground up with clear explanations, worked examples and plenty of guided practice.
+        Every student is treated as an individual, not a number in a crowd.
       </p>
 
       <div class="about-points">
         <div class="about-point">
           <span class="check">✓</span>
           <div>
-            <b>Syllabus-aligned curriculum</b>
-            <span>Every lesson maps directly to the local syllabus and school term content.</span>
+            <b>Grade 9–11 local syllabus</b>
+            <span>Lessons mapped directly to the school syllabus and term content for Grades 9, 10 and 11.</span>
+          </div>
+        </div>
+        <div class="about-point">
+          <span class="check">✓</span>
+          <div>
+            <b>English &amp; Sinhala medium</b>
+            <span>Separate medium classes so every student learns comfortably in their preferred language.</span>
           </div>
         </div>
         <div class="about-point">
@@ -703,66 +736,89 @@ section{padding:88px 0}
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">Our Classes</span>
-      <h2>Programmes for every stage</h2>
-      <p>Structured mathematics courses designed around the local syllabus — from junior grades right through to advanced level.</p>
+      <h2>Grade 9 to 11 — English &amp; Sinhala medium</h2>
+      <p>Structured mathematics classes for each grade, taught separately in English medium and Sinhala medium, following the local syllabus.</p>
     </div>
 
     <div class="class-grid">
-      <!-- Card 1 -->
+      <!-- Card 1: Grade 9 -->
       <article class="class-card reveal">
-        <div class="class-icon ic-blue">6–9</div>
-        <h3>Junior Mathematics</h3>
-        <p>Foundations for Grade 6 to 9 students.</p>
+        <div class="class-icon ic-blue">G9</div>
+        <h3>Grade 9 Mathematics</h3>
+        <p>Build a strong foundation before entering the O/Level years.</p>
+        <div class="medium-badges">
+          <span class="medium-badge mb-en">English Medium</span>
+          <span class="medium-badge mb-si">Sinhala Medium</span>
+        </div>
         <ul class="class-list">
           <li>Number, fractions &amp; decimals</li>
           <li>Algebra basics &amp; equations</li>
-          <li>Geometry &amp; measurement</li>
-          <li>Weekly homework support</li>
+          <li>Geometry, angles &amp; measurement</li>
+          <li>Statistics &amp; probability introduction</li>
+          <li>Term test &amp; school exam preparation</li>
         </ul>
         <a href="#contact" class="class-link">Enrol now →</a>
       </article>
 
-      <!-- Card 2 -->
+      <!-- Card 2: Grade 10 (featured) -->
       <article class="class-card featured reveal">
-        <div class="class-icon ic-amber">10–11</div>
-        <h3>O/Level Mathematics</h3>
-        <p>Complete preparation for the national O/Level exam.</p>
+        <div class="class-icon ic-amber">G10</div>
+        <h3>Grade 10 Mathematics</h3>
+        <p>Complete O/Level syllabus coverage with a focus on understanding.</p>
+        <div class="medium-badges">
+          <span class="medium-badge mb-en">English Medium</span>
+          <span class="medium-badge mb-si">Sinhala Medium</span>
+        </div>
         <ul class="class-list">
-          <li>Full syllabus theory coverage</li>
+          <li>Full Grade 10 syllabus theory</li>
+          <li>Algebra, graphs &amp; simultaneous equations</li>
+          <li>Geometry, constructions &amp; proofs</li>
+          <li>Trigonometry &amp; statistics</li>
+          <li>Term test &amp; model paper practice</li>
+        </ul>
+        <a href="#contact" class="class-link">Enrol now →</a>
+      </article>
+
+      <!-- Card 3: Grade 11 -->
+      <article class="class-card reveal">
+        <div class="class-icon ic-mint">G11</div>
+        <h3>Grade 11 Mathematics</h3>
+        <p>Exam-focused preparation for the O/Level examination.</p>
+        <div class="medium-badges">
+          <span class="medium-badge mb-en">English Medium</span>
+          <span class="medium-badge mb-si">Sinhala Medium</span>
+        </div>
+        <ul class="class-list">
+          <li>Rapid revision of the full syllabus</li>
           <li>Past paper &amp; model paper classes</li>
           <li>Timed mock examinations</li>
+          <li>Common exam mistakes covered</li>
           <li>Individual weakness analysis</li>
         </ul>
         <a href="#contact" class="class-link">Enrol now →</a>
       </article>
 
-      <!-- Card 3 -->
-      <article class="class-card reveal">
-        <div class="class-icon ic-mint">A/L</div>
-        <h3>Advanced Level Maths</h3>
-        <p>Combined Mathematics for A/Level students.</p>
-        <ul class="class-list">
-          <li>Pure mathematics — full coverage</li>
-          <li>Applied mathematics &amp; statistics</li>
-          <li>Structured past paper discussion</li>
-          <li>Exam technique coaching</li>
-        </ul>
-        <a href="#contact" class="class-link">Enrol now →</a>
-      </article>
-
-      <!-- Card 4 -->
+      <!-- Card 4: Revision & Paper -->
       <article class="class-card reveal">
         <div class="class-icon ic-violet">★</div>
         <h3>Revision &amp; Paper Classes</h3>
-        <p>Short, intensive courses before exams.</p>
+        <p>Short, intensive courses for Grade 10 and 11 students before exams.</p>
+        <div class="medium-badges">
+          <span class="medium-badge mb-both">Both Mediums</span>
+        </div>
         <ul class="class-list">
-          <li>Rapid syllabus revision</li>
+          <li>Topic-wise rapid revision</li>
           <li>Full model paper walkthroughs</li>
-          <li>Common exam mistakes covered</li>
+          <li>Exam time-management techniques</li>
           <li>Ideal for last-minute preparation</li>
         </ul>
         <a href="#contact" class="class-link">Enrol now →</a>
       </article>
+    </div>
+
+    <div class="medium-note reveal">
+      <strong>Please note:</strong> English medium and Sinhala medium classes are conducted separately.
+      When you enquire, let us know which medium and grade you need, and we'll share the available batch schedule.
     </div>
   </div>
 </section>
@@ -774,7 +830,7 @@ section{padding:88px 0}
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">Why Dee Academy</span>
-      <h2>Why students improve with us</h2>
+      <h2>Why Grade 9–11 students improve with us</h2>
       <p>More than a tuition class — a structured learning system built around how students actually learn mathematics.</p>
     </div>
 
@@ -782,12 +838,17 @@ section{padding:88px 0}
       <div class="why-card reveal">
         <div class="why-icon">🎯</div>
         <h3>Exam-Focused Teaching</h3>
-        <p>Every lesson connects directly to what appears in school tests and national exams.</p>
+        <p>Every lesson connects directly to what appears in school tests and the O/Level exam.</p>
       </div>
       <div class="why-card reveal">
         <div class="why-icon">👥</div>
         <h3>Small Group Classes</h3>
         <p>Limited class sizes mean every student gets attention and can ask questions freely.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🌐</div>
+        <h3>English &amp; Sinhala Medium</h3>
+        <p>Learn in the language you're most comfortable with — separate classes for each medium.</p>
       </div>
       <div class="why-card reveal">
         <div class="why-icon">📊</div>
@@ -800,11 +861,6 @@ section{padding:88px 0}
         <p>Carefully prepared notes, worksheets and model papers provided for every topic.</p>
       </div>
       <div class="why-card reveal">
-        <div class="why-icon">🧠</div>
-        <h3>Concept-Based Learning</h3>
-        <p>We teach understanding, not memorisation — so knowledge lasts beyond the exam.</p>
-      </div>
-      <div class="why-card reveal">
         <div class="why-icon">🕒</div>
         <h3>Flexible Timings</h3>
         <p>Weekday and weekend batches to fit around school schedules and other commitments.</p>
@@ -814,61 +870,24 @@ section{padding:88px 0}
 </section>
 
 <!-- ============================================================
-     TESTIMONIALS
+     REVIEWS (placeholder for real feedback)
      ============================================================ -->
 <section id="testimonials" class="testimonials">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Student Results</span>
-      <h2>What our students say</h2>
-      <p>Real feedback from students and parents who have studied with Dee Academy.</p>
+      <span class="eyebrow">Reviews</span>
+      <h2>Student &amp; Parent Reviews</h2>
+      <p>We're gathering genuine feedback from our students and parents. Real reviews will appear here soon.</p>
     </div>
 
-    <div class="test-grid">
-      <div class="test-card reveal">
-        <div class="stars">★★★★★</div>
-        <blockquote>
-          "I used to be scared of maths. The way concepts were explained at Dee Academy
-          made everything click. I went from failing to getting an A in my O/Level exam."
-        </blockquote>
-        <div class="test-person">
-          <div class="avatar">SA</div>
-          <div>
-            <b>S. Abeywickrama</b>
-            <span>O/Level Student</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="test-card reveal">
-        <div class="stars">★★★★★</div>
-        <blockquote>
-          "The paper classes were excellent. Doing timed model papers every week gave my
-          son the confidence and speed he needed for the real exam."
-        </blockquote>
-        <div class="test-person">
-          <div class="avatar">MP</div>
-          <div>
-            <b>M. Perera</b>
-            <span>Parent of Grade 11 Student</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="test-card reveal">
-        <div class="stars">★★★★★</div>
-        <blockquote>
-          "Advanced Level Combined Maths felt impossible until I joined. Clear notes,
-          patient teaching, and endless practice questions made all the difference."
-        </blockquote>
-        <div class="test-person">
-          <div class="avatar">KJ</div>
-          <div>
-            <b>K. Jayasinghe</b>
-            <span>A/Level Student</span>
-          </div>
-        </div>
-      </div>
+    <div class="review-placeholder reveal">
+      <div class="placeholder-icon">💬</div>
+      <h3>Your review could be here</h3>
+      <p>
+        Have you studied at Dee Academy? We'd love to hear about your experience.
+        Send us a message and we'll feature your feedback on this page.
+      </p>
+      <a href="#contact" class="btn btn-ghost btn-sm">Share Your Experience →</a>
     </div>
   </div>
 </section>
@@ -881,7 +900,7 @@ section{padding:88px 0}
     <div class="section-head reveal">
       <span class="eyebrow">Get Started</span>
       <h2>Join a class or book a free trial</h2>
-      <p>Send us a message and we'll get back to you with class schedules, fees and available batches.</p>
+      <p>Send us a message with your grade and medium, and we'll get back to you with class schedules, fees and available batches.</p>
     </div>
 
     <div class="contact-grid">
@@ -889,8 +908,8 @@ section{padding:88px 0}
       <div class="contact-info reveal">
         <h2>Let's talk about your child's maths.</h2>
         <p>
-          Whether you're looking for full syllabus coverage, revision support or a single
-          topic booster, we'll help you find the right class.
+          Whether you're looking for full syllabus coverage for Grade 9, 10 or 11,
+          revision support, or a paper class, we'll help you find the right batch.
         </p>
 
         <div class="info-list">
@@ -925,6 +944,14 @@ section{padding:88px 0}
               <span>Weekdays 3.00 PM – 8.00 PM · Saturday 8.00 AM – 5.00 PM</span>
             </div>
           </div>
+
+          <div class="info-item">
+            <div class="info-icon">🌐</div>
+            <div>
+              <b>Mediums Available</b>
+              <span>English Medium &amp; Sinhala Medium</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -956,15 +983,26 @@ section{padding:88px 0}
             <input type="email" id="email" name="email" placeholder="you@example.com" />
           </div>
 
-          <div class="field">
-            <label for="grade">Class Interested In <span class="req">*</span></label>
-            <select id="grade" name="grade" required>
-              <option value="">Select a programme</option>
-              <option>Grade 6 – 9 (Junior Mathematics)</option>
-              <option>Grade 10 – 11 (O/Level Mathematics)</option>
-              <option>A/Level Combined Mathematics</option>
-              <option>Revision &amp; Paper Classes</option>
-            </select>
+          <div class="form-row">
+            <div class="field">
+              <label for="grade">Grade / Class <span class="req">*</span></label>
+              <select id="grade" name="grade" required>
+                <option value="">Select grade</option>
+                <option>Grade 9</option>
+                <option>Grade 10</option>
+                <option>Grade 11</option>
+                <option>Revision &amp; Paper Classes</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="medium">Medium <span class="req">*</span></label>
+              <select id="medium" name="medium" required>
+                <option value="">Select medium</option>
+                <option>English Medium</option>
+                <option>Sinhala Medium</option>
+              </select>
+            </div>
           </div>
 
           <div class="field">
@@ -989,7 +1027,7 @@ section{padding:88px 0}
 <div class="container">
   <div class="cta-band reveal">
     <h2>Ready to make maths your strongest subject?</h2>
-    <p>Join Dee Academy and build the understanding, practice and confidence that lead to real results.</p>
+    <p>Join Dee Academy for Grade 9–11 mathematics in English or Sinhala medium — and build the understanding, practice and confidence that lead to real results.</p>
     <a href="#contact" class="btn btn-accent">Reserve Your Seat →</a>
   </div>
 </div>
@@ -1005,12 +1043,13 @@ section{padding:88px 0}
           <span class="brand-mark">D</span>
           <span class="brand-text">
             <strong>Dee Academy</strong>
-            <small>Mathematics • Local Syllabus</small>
+            <small>Mathematics • Grade 9–11 • English &amp; Sinhala</small>
           </span>
         </a>
         <p>
-          A dedicated mathematics academy helping local syllabus students master
-          concepts, build confidence and achieve their best exam results.
+          A dedicated mathematics academy helping Grade 9–11 local syllabus students
+          master concepts, build confidence and achieve their best exam results —
+          in English and Sinhala medium.
         </p>
         <div class="socials">
           <a href="#" aria-label="Facebook">Fb</a>
@@ -1027,18 +1066,19 @@ section{padding:88px 0}
           <li><a href="#about">About Us</a></li>
           <li><a href="#classes">Classes</a></li>
           <li><a href="#why">Why Us</a></li>
-          <li><a href="#testimonials">Results</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Programmes</h4>
         <ul>
-          <li><a href="#classes">Junior Mathematics</a></li>
-          <li><a href="#classes">O/Level Mathematics</a></li>
-          <li><a href="#classes">A/Level Combined Maths</a></li>
-          <li><a href="#classes">Revision Classes</a></li>
-          <li><a href="#classes">Paper Classes</a></li>
+          <li><a href="#classes">Grade 9 Mathematics</a></li>
+          <li><a href="#classes">Grade 10 Mathematics</a></li>
+          <li><a href="#classes">Grade 11 Mathematics</a></li>
+          <li><a href="#classes">Revision &amp; Paper Classes</a></li>
+          <li><a href="#classes">English Medium</a></li>
+          <li><a href="#classes">Sinhala Medium</a></li>
         </ul>
       </div>
 
@@ -1049,6 +1089,7 @@ section{padding:88px 0}
           <li><a href="mailto:info@deeacademy.com">info@deeacademy.com</a></li>
           <li><a href="#contact">No. 25, Main Street, Your City</a></li>
           <li><a href="#contact">Weekdays 3 PM – 8 PM</a></li>
+          <li><a href="#contact">English &amp; Sinhala Medium</a></li>
         </ul>
       </div>
     </div>
@@ -1170,13 +1211,14 @@ section{padding:88px 0}
   form.addEventListener('submit', function (e) {
     e.preventDefault();
 
-    // Simple validation
-    const name = form.name.value.trim();
-    const phone = form.phone.value.trim();
-    const grade = form.grade.value;
+    // Simple validation — use IDs to avoid conflict with form.name
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const grade = document.getElementById('grade').value;
+    const medium = document.getElementById('medium').value;
 
-    if (!name || !phone || !grade) {
-      alert('Please fill in your name, phone number and the class you are interested in.');
+    if (!name || !phone || !grade || !medium) {
+      alert('Please fill in your name, phone number, grade and medium.');
       return;
     }
 
